@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lampiran 1–3 Makalah — Sistem Informasi Reservasi Perpustakaan & Galeri Kota Bogor</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.55;
+    padding: 28px 18px 60px;
+  }
+  .toolbar {
+    max-width: 1020px;
+    margin: 0 auto 18px;
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-blue { background: #2563eb; color: #ffffff; }
+  .btn-light { background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); }
+  .page {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding: 36px 42px;
+  }
+  .doc-head {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  .doc-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    color: #2563eb;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+  h1 { font-size: 22px; font-weight: 800; color: #0f172a; margin: 4px 0 6px; }
+  .doc-sub { font-size: 13px; color: #475569; }
+  h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 28px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  h3 { font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 18px 0 8px; }
+  p { font-size: 13px; color: #334155; margin-bottom: 10px; }
+  .spec-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #1e293b;
+    margin-bottom: 10px;
+    white-space: pre-line;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 16px;
+    font-size: 12px;
+  }
+  th, td {
+    border: 1px solid #94a3b8;
+    padding: 6px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #3b6ea5;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+  }
+  .note-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 14px;
+    font-size: 12.2px;
+    color: #1e3a8a;
+    margin: 10px 0 16px;
+  }
+  ul, ol { margin: 8px 0 14px 20px; font-size: 12.5px; color: #334155; }
+  li { margin-bottom: 5px; }
+  .shot-frame {
+    margin: 14px 0 20px;
+    text-align: center;
+  }
+  .shot-frame img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+  }
+  .shot-cap {
+    font-size: 12px;
+    font-style: italic;
+    color: #475569;
+    margin-top: 6px;
+  }
+  .pill-pass {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 11px;
+  }
+  .copy-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 4px 0 4px;
+  }
+  .copy-btn {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .copy-btn:hover { background: #dbeafe; }
+  .copy-btn.ok { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .page-break { page-break-before: always; }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .toolbar, .copy-bar { display: none !important; }
+    .page { box-shadow: none; padding: 12px 16px; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="font-size:13px;font-weight:700;">Lampiran 1–3 Makalah (1-Klik Salin ke Word &amp; Cetak PDF)</div>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn btn-light">&larr; Portal</a>
+      <button type="button" class="btn btn-light" onclick="copySectionToWord('lampiran-1', this)">📋 Salin Lampiran 1</button>
+      <button type="button" class="btn btn-light" onclick="copySectionToWord('lampiran-2', this)">📋 Salin Lampiran 2</button>
+      <button type="button" class="btn btn-light" onclick="copySectionToWord('lampiran-3', this)">📋 Salin Lampiran 3</button>
+      <button type="button" class="btn btn-blue" onclick="window.print()">🖨️ Cetak PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="doc-head">
+      <div class="doc-kicker">Lampiran Laporan Tugas Akhir Digital Creative &bull; UBSI Kota Bogor 2026</div>
+      <h1>LAMPIRAN: Struktur Database, Matriks Hak Akses (RBAC) &amp; Pengujian PHPUnit</h1>
+      <div class="doc-sub">Sistem Informasi Reservasi Ruangan dan Fasilitas Berbasis Web pada Dinas Arsip dan Perpustakaan Kota Bogor</div>
+    </div>
+
+    <!-- LAMPIRAN 1 -->
+    <section id="lampiran-1">
+      <h2>LAMPIRAN 1 &mdash; Spesifikasi File &amp; Struktur Lengkap 8 Tabel Basis Data MySQL (<code>booking_perpus</code>)</h2>
+      <p>Seluruh tabel inti pada skema <code>booking_perpus</code> menggunakan penyandian <code>utf8mb4_unicode_ci</code>, mode SQL <em>strict</em>, serta <strong>Primary Key terstruktur non-auto-increment</strong> (dikelola melalui <code>App\Support\StructuredCodeGenerator</code> &amp; trait <code>HasStructuredCode</code>) dengan relasi Foreign Key ternormalisasi (3NF).</p>
+
+      <h3>Ringkasan Format Kode Primary Key Terstruktur</h3>
+      <table>
+        <thead>
+          <tr><th>Nama Tabel</th><th>Kolom PK</th><th>Tipe Data</th><th>Format Kode</th><th>Contoh Nilai</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>users</code></td><td><code>user_id</code></td><td><code>varchar(16)</code></td><td><code>SAD-XXXX</code> / <code>ADM-XXXX</code> / <code>USR-XXXX</code></td><td><code>SAD-0001</code>, <code>ADM-0001</code>, <code>USR-0001</code></td></tr>
+          <tr><td><code>facility_categories</code></td><td><code>category_code</code></td><td><code>varchar(15)</code></td><td><code>KAT-XXX</code></td><td><code>KAT-RNG</code>, <code>KAT-OUT</code></td></tr>
+          <tr><td><code>rooms</code></td><td><code>room_code</code></td><td><code>varchar(15)</code></td><td>Kode fasilitas (<code>AUD-01</code>, <code>FAC-XXX</code>)</td><td><code>AUD-01</code>, <code>RMM-01</code>, <code>RRP-01</code>, <code>LOB-01</code></td></tr>
+          <tr><td><code>bookings</code></td><td><code>booking_code</code></td><td><code>varchar(25)</code></td><td><code>BKG-YYYYMMDD-XXX</code></td><td><code>BKG-20261110-001</code></td></tr>
+          <tr><td><code>booking_status_logs</code></td><td><code>log_id</code></td><td><code>varchar(20)</code></td><td><code>LOG-YYYYMMDD-XXXX</code></td><td><code>LOG-20261110-0001</code></td></tr>
+          <tr><td><code>chat_conversations</code></td><td><code>conversation_id</code></td><td><code>varchar(16)</code></td><td><code>CHT-XXXX</code></td><td><code>CHT-0001</code></td></tr>
+          <tr><td><code>chat_messages</code></td><td><code>message_id</code></td><td><code>varchar(20)</code></td><td><code>MSG-XXXXX</code></td><td><code>MSG-00001</code></td></tr>
+          <tr><td><code>password_reset_tokens</code></td><td><code>email</code></td><td><code>varchar(120)</code></td><td>Alamat email terdaftar</td><td><code>budi.pratama@gmail.com</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1. Tabel <code>users</code></h3>
+      <div class="spec-box">Nama File : Users | Akronim : users.MYD | Tipe File : File Master | Akses File : Random | Panjang Record : 805 bytes | Field Key : user_id | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ID Pengguna</td><td><code>user_id</code></td><td>Varchar</td><td>16</td><td>Primary Key</td></tr>
+          <tr><td>2</td><td>Nama Lengkap</td><td><code>name</code></td><td>Varchar</td><td>100</td><td>&mdash;</td></tr>
+          <tr><td>3</td><td>Email</td><td><code>email</code></td><td>Varchar</td><td>120</td><td>Unique</td></tr>
+          <tr><td>4</td><td>Google ID</td><td><code>google_id</code></td><td>Varchar</td><td>64</td><td>Nullable (OAuth 2.0)</td></tr>
+          <tr><td>5</td><td>Nomor Identitas</td><td><code>identity_number</code></td><td>Varchar</td><td>30</td><td>NIM / NIP / No. KTP</td></tr>
+          <tr><td>6</td><td>Nomor HP</td><td><code>phone_number</code></td><td>Varchar</td><td>20</td><td>Nomor WhatsApp / Telepon</td></tr>
+          <tr><td>7</td><td>Foto Profil</td><td><code>avatar</code></td><td>Varchar</td><td>255</td><td>Path foto atau URL Google</td></tr>
+          <tr><td>8</td><td>Peran Akun</td><td><code>role</code></td><td>Enum</td><td>-</td><td><code>super_admin</code>, <code>admin</code>, <code>petugas</code>, <code>customer</code>, <code>user</code></td></tr>
+          <tr><td>9</td><td>Verifikasi Email</td><td><code>email_verified_at</code></td><td>Timestamp</td><td>-</td><td>Nullable</td></tr>
+          <tr><td>10</td><td>Password</td><td><code>password</code></td><td>Varchar</td><td>100</td><td>Hash Bcrypt</td></tr>
+          <tr><td>11</td><td>Remember Token</td><td><code>remember_token</code></td><td>Varchar</td><td>100</td><td>Token sesi <em>Remember Me</em></td></tr>
+          <tr><td>12</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>13</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2. Tabel <code>facility_categories</code></h3>
+      <div class="spec-box">Nama File : Kategori Fasilitas | Akronim : facility_categories.MYD | Tipe File : File Master | Akses File : Random | Panjang Record : 105 bytes | Field Key : category_code | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kode Kategori</td><td><code>category_code</code></td><td>Varchar</td><td>15</td><td>Primary Key</td></tr>
+          <tr><td>2</td><td>Slug Kategori</td><td><code>slug</code></td><td>Varchar</td><td>30</td><td>Unique</td></tr>
+          <tr><td>3</td><td>Nama Kategori</td><td><code>name</code></td><td>Varchar</td><td>60</td><td>&mdash;</td></tr>
+          <tr><td>4</td><td>Deskripsi</td><td><code>description</code></td><td>Text</td><td>-</td><td>Nullable</td></tr>
+          <tr><td>5</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>6</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. Tabel <code>rooms</code></h3>
+      <div class="spec-box">Nama File : Fasilitas Ruangan | Akronim : rooms.MYD | Tipe File : File Master | Akses File : Random | Panjang Record : 400 bytes | Field Key : room_code | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kode Ruangan</td><td><code>room_code</code></td><td>Varchar</td><td>15</td><td>Primary Key</td></tr>
+          <tr><td>2</td><td>Kode Kategori</td><td><code>category_code</code></td><td>Varchar</td><td>15</td><td>Foreign Key &rarr; <code>facility_categories.category_code</code></td></tr>
+          <tr><td>3</td><td>Nama Ruangan</td><td><code>name</code></td><td>Varchar</td><td>80</td><td>&mdash;</td></tr>
+          <tr><td>4</td><td>Lokasi Lantai</td><td><code>floor</code></td><td>Varchar</td><td>30</td><td>&mdash;</td></tr>
+          <tr><td>5</td><td>Kapasitas</td><td><code>capacity</code></td><td>Smallint</td><td>5</td><td>Jumlah peserta maksimal</td></tr>
+          <tr><td>6</td><td>Daftar Perlengkapan</td><td><code>facilities</code></td><td>Text</td><td>-</td><td>Sarana pendukung ruangan</td></tr>
+          <tr><td>7</td><td>Deskripsi</td><td><code>description</code></td><td>Text</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>8</td><td>Foto Utama</td><td><code>image</code></td><td>Varchar</td><td>255</td><td>&mdash;</td></tr>
+          <tr><td>9</td><td>Status Fasilitas</td><td><code>status</code></td><td>Enum</td><td>-</td><td>Status ketersediaan ruangan</td></tr>
+          <tr><td>10</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>11</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4. Tabel <code>bookings</code></h3>
+      <div class="spec-box">Nama File : Bookings | Akronim : bookings.MYD | Tipe File : File Transaksi | Akses File : Random | Panjang Record : 227 bytes | Field Key : booking_code | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kode Booking</td><td><code>booking_code</code></td><td>Varchar</td><td>25</td><td>Primary Key (<code>BKG-YYYYMMDD-XXX</code>)</td></tr>
+          <tr><td>2</td><td>ID Pemohon</td><td><code>user_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
+          <tr><td>3</td><td>Kode Ruangan</td><td><code>room_code</code></td><td>Varchar</td><td>15</td><td>Foreign Key &rarr; <code>rooms.room_code</code></td></tr>
+          <tr><td>4</td><td>Tanggal Peminjaman</td><td><code>booking_date</code></td><td>Date</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>5</td><td>Tanggal Selesai</td><td><code>end_date</code></td><td>Date</td><td>-</td><td>Nullable</td></tr>
+          <tr><td>6</td><td>Jam Mulai</td><td><code>start_time</code></td><td>Time</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>7</td><td>Jam Selesai</td><td><code>end_time</code></td><td>Time</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>8</td><td>Jumlah Peserta</td><td><code>participant_count</code></td><td>Smallint</td><td>5</td><td>&mdash;</td></tr>
+          <tr><td>9</td><td>Keperluan Acara</td><td><code>purpose</code></td><td>Text</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>10</td><td>Lampiran Surat</td><td><code>attachment</code></td><td>Varchar</td><td>150</td><td>Nullable (PDF/JPG/PNG maks. 10 MB)</td></tr>
+          <tr><td>11</td><td>Status Reservasi</td><td><code>status</code></td><td>Enum</td><td>-</td><td><code>menunggu</code>, <code>disetujui</code>, <code>ditolak</code>, <code>selesai</code>, <code>dibatalkan</code></td></tr>
+          <tr><td>12</td><td>Catatan Admin</td><td><code>admin_notes</code></td><td>Text</td><td>-</td><td>Nullable</td></tr>
+          <tr><td>13</td><td>ID Verifikator</td><td><code>verified_by</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code> (Nullable)</td></tr>
+          <tr><td>14</td><td>Waktu Verifikasi</td><td><code>verified_at</code></td><td>Timestamp</td><td>-</td><td>Nullable</td></tr>
+          <tr><td>15</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>16</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5. Tabel <code>booking_status_logs</code></h3>
+      <div class="spec-box">Nama File : Log Status Reservasi | Akronim : booking_status_logs.MYD | Tipe File : File Log / Transaksi | Akses File : Random | Panjang Record : 561 bytes | Field Key : log_id | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ID Log Status</td><td><code>log_id</code></td><td>Varchar</td><td>20</td><td>Primary Key</td></tr>
+          <tr><td>2</td><td>Kode Booking</td><td><code>booking_code</code></td><td>Varchar</td><td>25</td><td>Foreign Key &rarr; <code>bookings.booking_code</code></td></tr>
+          <tr><td>3</td><td>ID Pelaku Aksi</td><td><code>actor_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
+          <tr><td>4</td><td>Status Sebelumnya</td><td><code>previous_status</code></td><td>Enum</td><td>-</td><td>Nullable saat pengajuan awal</td></tr>
+          <tr><td>5</td><td>Status Terbaru</td><td><code>new_status</code></td><td>Enum</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>6</td><td>Catatan Perubahan</td><td><code>notes</code></td><td>Varchar</td><td>500</td><td>Nullable</td></tr>
+          <tr><td>7</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6. Tabel <code>chat_conversations</code></h3>
+      <div class="spec-box">Nama File : Chat Conversations | Akronim : chat_conversations.MYD | Tipe File : File Transaksi | Akses File : Random | Panjang Record : 32 bytes | Field Key : conversation_id | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ID Percakapan</td><td><code>conversation_id</code></td><td>Varchar</td><td>16</td><td>Primary Key (<code>CHT-*</code>)</td></tr>
+          <tr><td>2</td><td>ID Pelanggan</td><td><code>user_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
+          <tr><td>3</td><td>Status Sesi</td><td><code>status</code></td><td>Enum</td><td>-</td><td>Status percakapan</td></tr>
+          <tr><td>4</td><td>Waktu Pesan Terakhir</td><td><code>last_message_at</code></td><td>Timestamp</td><td>-</td><td>Nullable</td></tr>
+          <tr><td>5</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>6</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>7. Tabel <code>chat_messages</code></h3>
+      <div class="spec-box">Nama File : Chat Messages | Akronim : chat_messages.MYD | Tipe File : File Transaksi | Akses File : Random | Panjang Record : 53 bytes | Field Key : message_id | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ID Pesan</td><td><code>message_id</code></td><td>Varchar</td><td>20</td><td>Primary Key (<code>MSG-*</code>)</td></tr>
+          <tr><td>2</td><td>ID Percakapan</td><td><code>conversation_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>chat_conversations.conversation_id</code></td></tr>
+          <tr><td>3</td><td>ID Pengirim</td><td><code>sender_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
+          <tr><td>4</td><td>Isi Pesan</td><td><code>message</code></td><td>Text</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>5</td><td>Status Dibaca</td><td><code>is_read</code></td><td>Tinyint</td><td>1</td><td><code>0</code> (belum dibaca) / <code>1</code> (dibaca)</td></tr>
+          <tr><td>6</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>7</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>8. Tabel <code>password_reset_tokens</code></h3>
+      <div class="spec-box">Nama File : Password Reset Tokens | Akronim : password_reset_tokens.MYD | Tipe File : File Keamanan / Token | Akses File : Random | Panjang Record : 220 bytes | Field Key : email | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Email Akun</td><td><code>email</code></td><td>Varchar</td><td>120</td><td>Primary Key</td></tr>
+          <tr><td>2</td><td>Hash Token / OTP</td><td><code>token</code></td><td>Varchar</td><td>100</td><td>Hash kode OTP 6 digit</td></tr>
+          <tr><td>3</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>Acuan masa berlaku OTP (10 menit)</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>Catatan:</strong> Selain 8 tabel inti di atas, sistem juga menyimpan 3 tabel utilitas bawaan Laravel yakni <code>personal_access_tokens</code>, <code>failed_jobs</code>, dan <code>migrations</code>.</div>
+    </section>
+
+    <!-- LAMPIRAN 2 -->
+    <section id="lampiran-2" class="page-break">
+      <h2>LAMPIRAN 2 &mdash; Matriks Pembagian Hak Akses Pengguna (<em>Role-Based Access Control</em> / RBAC)</h2>
+      <p>Pengendalian hak akses pengguna diimplementasikan melalui middleware Laravel (<code>auth</code>, <code>admin</code> / <code>App\Http\Middleware\EnsureAdmin</code>), metode model <code>User::isAdmin()</code>, <code>User::isSuperAdmin()</code>, <code>User::isCustomer()</code>, serta pengecekan <code>AdminController::checkSuperAdmin()</code> pada 16 modul sistem berikut.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px;">No</th>
+            <th>Modul / Fitur &amp; Endpoint</th>
+            <th style="width:70px;">Tamu</th>
+            <th style="width:82px;">Pelanggan</th>
+            <th style="width:92px;">Admin / Petugas</th>
+            <th style="width:86px;">Super Admin</th>
+            <th>Keterangan Kontrol Akses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Halaman Utama &amp; Katalog Fasilitas (<code>GET /beranda</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Terbuka untuk publik</td></tr>
+          <tr><td>2</td><td>Cek Slot Jadwal &amp; Ketersediaan Real-Time (<code>GET /api/room-slots</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Terbuka untuk publik</td></tr>
+          <tr><td>3</td><td>Pengajuan Reservasi Fasilitas (<code>POST /booking</code>)</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Wajib login (middleware <code>auth</code>); Tamu diarahkan ke <code>/pelanggan/login</code>; menerbitkan <code>BKG-YYYYMMDD-XXX</code> &amp; log awal</td></tr>
+          <tr><td>4</td><td>Cek Status, Riwayat &amp; Cetak Bukti Resmi (<code>/cek-booking</code>, <code>/riwayat</code>, <code>/booking/cetak/{code}</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Pelacakan via kode booking, email, HP, atau NIM/NIP</td></tr>
+          <tr><td>5</td><td>Jendela Notifikasi Persetujuan (<code>/api/customer-notifications</code>)</td><td>Terbatas*</td><td>Ya</td><td>Tidak</td><td>Tidak</td><td>*Tamu via kode booking tersimpan pada <code>localStorage</code>; pelanggan via akun aktif</td></tr>
+          <tr><td>6</td><td>Registrasi, Login Pelanggan &amp; Google OAuth (<code>/pelanggan/daftar</code>, <code>/pelanggan/login</code>, <code>/auth/google</code>)</td><td>Ya</td><td>Ya</td><td>Dialihkan</td><td>Dialihkan</td><td>Akun staf diarahkan ke <code>/admin/dashboard</code></td></tr>
+          <tr><td>7</td><td>Lupa &amp; Reset Kata Sandi via OTP Email (<code>/lupa-password</code>, <code>/verifikasi-otp</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Verifikasi OTP 6 digit berlaku 10 menit</td></tr>
+          <tr><td>8</td><td>Portal Pelanggan &amp; Edit Profil + OTP Sandi (<code>/pelanggan</code>, <code>/pelanggan/profil</code>)</td><td>Tidak</td><td>Ya</td><td>Dialihkan</td><td>Dialihkan</td><td>Dilindungi <code>auth</code>; Admin dialihkan ke panel admin</td></tr>
+          <tr><td>9</td><td>Live Chat Pelanggan (<code>/chat/conversation</code>, <code>/chat/send</code>)</td><td>Tidak</td><td>Ya</td><td>Tidak*</td><td>Tidak*</td><td>Dilindungi <code>auth</code>; *Admin membalas melalui inbox panel admin</td></tr>
+          <tr><td>10</td><td>Login Panel Pegawai (<code>/admin/login</code>, <code>POST /login/email</code>)</td><td>Tidak</td><td>Ditolak</td><td>Ya</td><td>Ya</td><td>Wajib status <code>isAdmin()</code> &amp; verifikasi Google reCAPTCHA</td></tr>
+          <tr><td>11</td><td>Dashboard Pegawai &amp; KPI Operasional (<code>GET /admin/dashboard</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Dilindungi middleware <code>auth</code> &amp; <code>admin</code> (<code>EnsureAdmin</code>)</td></tr>
+          <tr><td>12</td><td>Kelola &amp; Verifikasi Reservasi: Setujui, Tolak, Selesai, Batal (<code>/admin/bookings</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Mencatat <code>verified_by</code>, <code>verified_at</code>, &amp; <code>booking_status_logs</code></td></tr>
+          <tr><td>13</td><td>Inbox, Mulai Chat &amp; Balas Chat Pelanggan (<code>/admin/chats</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Dilindungi middleware <code>auth</code> &amp; <code>admin</code></td></tr>
+          <tr><td>14</td><td>Laporan Rekapitulasi &amp; Cetak PDF (<code>/admin/reports</code>, <code>/admin/reports/print</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Filter harian, mingguan, bulanan, tahunan, &amp; kustom</td></tr>
+          <tr><td>15</td><td>Pemantauan Katalog &amp; Okupansi Fasilitas (<code>/admin/rooms</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Dilindungi middleware <code>auth</code> &amp; <code>admin</code></td></tr>
+          <tr><td>16</td><td>Kelola Anggota Admin &amp; Hak Akses RBAC (<code>/admin/users</code>)</td><td>Tidak</td><td>Tidak</td><td>Tidak</td><td><strong>Ya</strong></td><td><strong>Eksklusif Super Admin</strong> (<code>checkSuperAdmin()</code>); larangan hapus diri sendiri &amp; Super Admin terakhir</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- LAMPIRAN 3 -->
+    <section id="lampiran-3" class="page-break">
+      <h2>LAMPIRAN 3 &mdash; Rincian Skenario Pengujian PHPUnit (Unit Testing &amp; Feature Testing)</h2>
+      <p>Pengujian otomatis dijalankan pada lingkungan <em>testing</em> menggunakan PHPUnit (<code>php artisan test</code>) terhadap 2 lapisan uji: <strong>Unit Testing</strong> (<code>tests/Unit/</code>: 12 test) dan <strong>Feature Testing</strong> (<code>tests/Feature/</code>: 67 test).</p>
+
+      <h3>A. Rekapitulasi Hasil Eksekusi PHPUnit</h3>
+      <table>
+        <thead>
+          <tr><th>Jenis Pengujian</th><th style="width:110px;">Jumlah Test</th><th style="width:130px;">Jumlah Assertion</th><th style="width:110px;">Durasi</th><th style="width:90px;">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Unit Testing</strong> (<code>--testsuite=Unit</code>)</td><td>12 test</td><td>53 assertions</td><td>13,65 detik*</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td><strong>Feature Testing</strong> (<code>--testsuite=Feature</code>)</td><td>67 test</td><td>271 assertions</td><td>26,48 detik*</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td><strong>Total Gabungan</strong> (<code>php artisan test --compact</code>)</td><td><strong>79 test</strong></td><td><strong>324 assertions</strong></td><td><strong>5,06 detik</strong></td><td><span class="pill-pass">Lulus</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.8px;color:#475569;"><em>*Eksekusi berulang <code>php artisan test</code> menghasilkan total gabungan 79 passed (324 assertions) dalam 5,06–5,09 detik tanpa satu pun kasus uji berstatus skipped atau incomplete.</em></p>
+
+      <h3>B. Rincian Skenario Pengujian Unit Testing (12 Test pada 3 Berkas Uji)</h3>
+      <table>
+        <thead><tr><th style="width:36px;">No</th><th>Fungsi / Aturan</th><th>Skenario yang Diuji</th><th>Hasil yang Diharapkan</th><th style="width:72px;">Status</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Libur Layanan Jumat</td><td>Validasi hari Jumat tutup pada seluruh fasilitas</td><td><code>is_open = false</code> dan error pada <code>booking_date</code></td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>2</td><td>Tutup Akhir Pekan</td><td>Validasi Sabtu/Minggu untuk Multimedia/Rapat vs Auditorium/Lobi</td><td><code>RMM</code>/<code>RRP</code> ditolak; <code>AUD-01</code> &amp; <code>LOB-01</code> lolos aturan jadwal service</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>3</td><td>Batas Jam Layanan</td><td>Validasi jam &lt; 08:00, &gt; 15:00, serta jam selesai &le; mulai</td><td>Validasi ditolak pada field <code>end_time</code> / <code>start_time</code></td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>4</td><td>Jeda Istirahat</td><td>Validasi jam kustom 11:00–13:00 vs sesi pagi/siang &amp; Full Day</td><td>Kustom bentrok ditolak; sesi split &amp; Full Day valid</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>5</td><td>Deteksi Bentrok Jam</td><td>Fungsi <code>hasTimeOverlap()</code> pada jam beririsan vs bersebelahan</td><td>Beririsan = <code>true</code>; bersebelahan = <code>false</code></td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>6</td><td>Validasi reCAPTCHA</td><td>Rule <code>Recaptcha</code> via <code>Http::fake()</code> &amp; tampilan widget form login</td><td>Token valid lolos &amp; invalid ditolak; widget tampil</td><td><span class="pill-pass">Lulus</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.8px;color:#475569;">Sumber berkas: <code>BookingScheduleServiceTest.php</code> (6 test), <code>RecaptchaRuleTest.php</code> (5 test), <code>Unit/ExampleTest.php</code> (1 test).</p>
+
+      <h3>C. Rincian Skenario Pengujian Feature Testing (67 Test pada 5 Berkas Uji)</h3>
+      <table>
+        <thead><tr><th style="width:36px;">No</th><th>Fitur / Modul</th><th>Skenario yang Diuji</th><th>Hasil yang Diharapkan</th><th style="width:72px;">Status</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Registrasi dan Login</td><td>Validasi daftar akun pelanggan, login email/sandi, dan ubah sandi OTP</td><td>Akun <code>USR-*</code> terdaftar &amp; login berhasil; input/sandi salah ditolak</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>2</td><td>Google OAuth</td><td>Pengalihan login Google serta callback akun baru maupun akun lama</td><td>Redirect Google berhasil; akun baru dibuat tanpa duplikasi data</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>3</td><td>Reservasi</td><td>Pengajuan data valid (pelanggan login), data tidak lengkap, &amp; akses Tamu</td><td>Data valid terbit <code>BKG-*</code>; data invalid &amp; Tamu tanpa login ditolak</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>4</td><td>Ketersediaan Jadwal</td><td>Cek slot kosong/terisi via <code>/api/room-slots</code> &amp; tolak pengajuan jam bentrok</td><td>Status tersedia/menunggu/terisi akurat; jadwal bentrok ditolak (422)</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>5</td><td>Jam Operasional</td><td>Validasi Jumat libur, akhir pekan RMM/RRP, jam 08:00–15:00, &amp; istirahat</td><td>Pelanggaran hari/jam operasional ditolak; jadwal sesuai aturan diterima</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>6</td><td>Verifikasi</td><td>Persetujuan/penolakan reservasi admin &amp; pencegahan setujui jadwal bentrok</td><td>Status &amp; log audit tercatat; persetujuan bentrok final ditolak</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>7</td><td>Hak Akses</td><td>Pembatasan akses lintas peran Tamu, Pelanggan, Admin, dan Super Admin</td><td>Setiap peran hanya dapat mengakses rute/fitur sesuai hak akses RBAC</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>8</td><td>Live Chat</td><td>Kirim pesan pelanggan, balasan admin, status terbaca, &amp; tolak pesan kosong</td><td>Pesan <code>MSG-*</code> tersimpan &amp; <code>is_read</code> diperbarui; pesan kosong ditolak</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>9</td><td>Dashboard</td><td>Ketepatan angka statistik KPI pengajuan, jadwal hari ini, &amp; pesan baru</td><td>Jumlah menunggu, disetujui, total, &amp; chat belum dibaca cocok dengan DB</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td>10</td><td>Laporan</td><td>Filter laporan rekapitulasi, cetak laporan dinas, cek status, &amp; cetak bukti</td><td>Laporan periode, surat bukti <code>/booking/cetak</code>, &amp; lampiran tampil valid</td><td><span class="pill-pass">Lulus</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.8px;color:#475569;">Sumber berkas: <code>AdminPanelTest.php</code> (24 test), <code>GoogleAuthAndChatTest.php</code> (19 test), <code>NewScheduleRulesAndUuidTest.php</code> (12 test), <code>CustomerProfileOtpTest.php</code> (8 test), <code>Feature/ExampleTest.php</code> (4 test).</p>
+
+      <h3>D. Catatan Batasan Cakupan Pengujian</h3>
+      <ul>
+        <li><strong>Simulasi layanan eksternal:</strong> Google OAuth disimulasikan dengan <code>Mockery</code>, rule <code>Recaptcha</code> memakai <code>Http::fake()</code>, dan pengiriman email memakai driver <code>array</code>.</li>
+        <li><strong>Code coverage &amp; reset sandi publik:</strong> Belum dilakukan pengukuran persentase <em>code coverage</em> dan rute <code>PasswordResetController</code> publik belum memiliki feature test tersendiri.</li>
+        <li><strong>Interaksi browser &amp; konkurensi:</strong> Perilaku JavaScript/<code>localStorage</code> serta <em>race condition</em> pemesanan slot identik bersamaan memerlukan pengujian peramban dan beban lanjutan.</li>
+      </ul>
+
+      <h3>E. Bukti Tangkapan Layar Eksekusi PHPUnit</h3>
+      <div class="shot-frame">
+        <img src="screenshots/laporan_semifinal/Hasil_PHPUnit_Ringkas.png" alt="Ringkasan Eksekusi PHPUnit Unit, Feature, dan Gabungan">
+        <div class="shot-cap">Gambar L3.1 — Tangkapan layar eksekusi <code>php artisan test</code> (Unit 12/12, Feature 67/67, Gabungan 79/79 passed — 324 assertions).</div>
+      </div>
+      <div class="shot-frame">
+        <img src="screenshots/laporan_semifinal/Hasil_PHPUnit_Detail_79_Test.png" alt="Rincian 79 Kasus Uji PHPUnit">
+        <div class="shot-cap">Gambar L3.2 — Tangkapan layar rincian daftar seluruh 79 kasus uji PHPUnit pada berkas Unit &amp; Feature Testing.</div>
+      </div>
+    </section>
+  </main>
+
+<script>
+function buildWordTableHtml(tableEl) {
+  const clone = tableEl.cloneNode(true);
+  clone.setAttribute('border', '1');
+  clone.setAttribute('cellspacing', '0');
+  clone.setAttribute('cellpadding', '5');
+  clone.style.cssText = "border-collapse:collapse;width:100%;font-family:'Times New Roman',serif;font-size:10.5pt;color:#000000;margin:6pt 0 10pt;";
+
+  clone.querySelectorAll('th').forEach(th => {
+    th.style.cssText = "border:1px solid #000000;background-color:#4472c4;color:#ffffff;font-weight:bold;padding:5px 7px;text-align:left;vertical-align:top;";
+  });
+  clone.querySelectorAll('tbody tr').forEach((tr, idx) => {
+    const bg = (idx % 2 === 1) ? '#f2f5fa' : '#ffffff';
+    tr.querySelectorAll('td').forEach(td => {
+      td.style.cssText = `border:1px solid #000000;background-color:${bg};color:#000000;padding:4px 7px;text-align:left;vertical-align:top;`;
+    });
+  });
+  clone.querySelectorAll('code').forEach(c => {
+    c.style.cssText = "font-family:Consolas,monospace;font-size:9.5pt;background:transparent;color:#000000;padding:0;";
+  });
+  clone.querySelectorAll('.pill-pass').forEach(s => {
+    s.style.cssText = "font-weight:bold;color:#15803d;background:transparent;padding:0;";
+  });
+  return clone.outerHTML;
+}
+
+function tableToTsv(tableEl) {
+  return Array.from(tableEl.querySelectorAll('tr')).map(tr =>
+    Array.from(tr.querySelectorAll('th, td')).map(cell =>
+      cell.innerText.replace(/\s+/g, ' ').trim()
+    ).join('\t')
+  ).join('\n');
+}
+
+async function copyRichHtml(htmlContent, plainText, btnEl, successLabel) {
+  const origText = btnEl.textContent;
+  let copied = false;
+
+  if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+    try {
+      const htmlBlob = new Blob([htmlContent], { type: 'text/html' });
+      const textBlob = new Blob([plainText], { type: 'text/plain' });
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })]);
+      copied = true;
+    } catch (_) {}
+  }
+
+  if (!copied) {
+    const holder = document.createElement('div');
+    holder.style.position = 'fixed';
+    holder.style.left = '-99999px';
+    holder.style.top = '0';
+    holder.innerHTML = htmlContent;
+    document.body.appendChild(holder);
+    const range = document.createRange();
+    range.selectNodeContents(holder);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try {
+      copied = document.execCommand('copy');
+    } catch (_) {
+      copied = false;
+    }
+    sel.removeAllRanges();
+    document.body.removeChild(holder);
+  }
+
+  if (copied) {
+    btnEl.textContent = successLabel || '✓ Tersalin ke Clipboard!';
+    btnEl.classList.add('ok');
+    setTimeout(() => {
+      btnEl.textContent = origText;
+      btnEl.classList.remove('ok');
+    }, 1800);
+  }
+}
+
+function copySingleTable(tableEl, btnEl) {
+  const html = buildWordTableHtml(tableEl);
+  const tsv = tableToTsv(tableEl);
+  copyRichHtml(html, tsv, btnEl, '✓ Tabel Tersalin (Ctrl+V di Word)');
+}
+
+function copyTableTsv(tableEl, btnEl) {
+  const tsv = tableToTsv(tableEl);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).then(() => {
+      const orig = btnEl.textContent;
+      btnEl.textContent = '✓ Teks TSV Tersalin!';
+      btnEl.classList.add('ok');
+      setTimeout(() => { btnEl.textContent = orig; btnEl.classList.remove('ok'); }, 1800);
+    }).catch(() => copyRichHtml(`<pre>${tsv}</pre>`, tsv, btnEl, '✓ Teks TSV Tersalin!'));
+  } else {
+    copyRichHtml(`<pre>${tsv}</pre>`, tsv, btnEl, '✓ Teks TSV Tersalin!');
+  }
+}
+
+function copySectionToWord(sectionId, btnEl) {
+  const sec = document.getElementById(sectionId);
+  if (!sec) return;
+  const clone = sec.cloneNode(true);
+  clone.querySelectorAll('.copy-bar, .shot-frame').forEach(el => el.remove());
+  clone.querySelectorAll('table').forEach(tbl => {
+    const wrapped = document.createElement('div');
+    wrapped.innerHTML = buildWordTableHtml(tbl);
+    tbl.replaceWith(wrapped.firstChild);
+  });
+  clone.querySelectorAll('h2, h3, p, li, .spec-box').forEach(el => {
+    if (el.tagName === 'H2') el.style.cssText = "font-family:'Times New Roman',serif;font-size:13pt;font-weight:bold;color:#000000;margin:12pt 0 6pt;";
+    else if (el.tagName === 'H3') el.style.cssText = "font-family:'Times New Roman',serif;font-size:11.5pt;font-weight:bold;color:#000000;margin:10pt 0 4pt;";
+    else if (el.classList.contains('spec-box')) el.style.cssText = "font-family:Consolas,monospace;font-size:9.5pt;border:1px solid #999;padding:4pt 6pt;margin:4pt 0 6pt;background:#f8fafc;";
+    else el.style.cssText = "font-family:'Times New Roman',serif;font-size:11pt;color:#000000;";
+  });
+  copyRichHtml(clone.innerHTML, clone.innerText, btnEl, '✓ Seluruh Bagian Tersalin!');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('main.page table').forEach((tbl) => {
+    tbl.setAttribute('border', '1');
+    const bar = document.createElement('div');
+    bar.className = 'copy-bar';
+
+    const btnWord = document.createElement('button');
+    btnWord.type = 'button';
+    btnWord.className = 'copy-btn';
+    btnWord.textContent = '📋 Salin Tabel (Word)';
+    btnWord.onclick = () => copySingleTable(tbl, btnWord);
+
+    const btnTsv = document.createElement('button');
+    btnTsv.type = 'button';
+    btnTsv.className = 'copy-btn';
+    btnTsv.textContent = '📄 Salin TSV';
+    btnTsv.onclick = () => copyTableTsv(tbl, btnTsv);
+
+    bar.appendChild(btnWord);
+    bar.appendChild(btnTsv);
+    tbl.parentNode.insertBefore(bar, tbl);
+  });
+});
+</script>
+</body>
+</html>

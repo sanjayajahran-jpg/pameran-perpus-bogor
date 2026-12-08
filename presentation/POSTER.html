@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster Resmi — Sistem Reservasi Fasilitas Perpustakaan & Galeri Kota Bogor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     GLOBAL RESET & GRAPHIC POSTER FOUNDATION
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --navy-950: #050b18;
+    --navy-900: #0a162e;
+    --navy-850: #0e2042;
+    --navy-800: #132a56;
+    --blue-600: #2563eb;
+    --blue-500: #3b82f6;
+    --cyan-400: #22d3ee;
+    --cyan-500: #06b6d4;
+    --amber-400: #fbbf24;
+    --amber-500: #f59e0b;
+    --emerald-400: #34d399;
+    --emerald-500: #10b981;
+    --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-tech: 'Space Grotesk', monospace, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-main);
+    background-color: #030712;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    color: #f8fafc;
+    line-height: 1.45;
+    padding: 24px 12px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ==========================================================================
+     STUDIO TOOLBAR (Screen Only)
+     ========================================================================== */
+  .studio-bar {
+    width: 100%;
+    max-width: 880px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 12px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+    position: sticky;
+    top: 14px;
+    z-index: 100;
+  }
+
+  .studio-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tag-pill {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+  }
+
+  .studio-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .studio-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+  }
+
+  .btn-print {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.5);
+  }
+  .btn-print:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.7);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  /* ==========================================================================
+     POSTER ARTBOARD (A4 / A3 Proportion Canvas)
+     Dimensions: 840px wide x 1188px tall (~1:1.414 ratio)
+     ========================================================================== */
+  .poster-artboard {
+    width: 840px;
+    height: 1188px;
+    max-height: 1188px;
+    background: #ffffff;
+    box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #0f172a;
+    transform-origin: top center;
+  }
+
+  /* Corner Technical Registration Ticks */
+  .tech-mark {
+    position: absolute;
+    font-family: var(--font-tech);
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .tech-mark-tl { top: 12px; left: 16px; }
+  .tech-mark-tr { top: 12px; right: 16px; }
+
+  /* Floating Sticker Badge */
+  .poster-sticker {
+    position: absolute;
+    top: 86px;
+    right: 28px;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 50px;
+    transform: rotate(3deg);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45);
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid #ffffff;
+    letter-spacing: 0.5px;
+  }
+
+  /* ==========================================================================
+     HERO EDITORIAL MASTHEAD (TOP)
+     ========================================================================== */
+  .poster-masthead {
+    background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-850) 100%);
+    padding: 24px 32px 24px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--blue-500);
+  }
+
+  .poster-masthead::before {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, rgba(6, 182, 212, 0.15) 50%, transparent 70%);
+    top: -140px;
+    right: -60px;
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .civic-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .civic-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .civic-emblem-box {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan-400);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .civic-kicker {
+    font-family: var(--font-tech);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--amber-400);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .civic-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .civic-badge-pill {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    background: #34d399;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #34d399;
+    animation: livePulse 2s infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* Editorial Title */
+  .hero-block {
+    position: relative;
+    z-index: 2;
+  }
+
+  .editorial-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37, 99, 235, 0.35);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    color: #bfdbfe;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .hero-headline {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+  }
+
+  .text-glow {
+    background: linear-gradient(135deg, #ffffff 20%, #93c5fd 60%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-amber {
+    color: var(--amber-400);
+  }
+
+  .hero-caption {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    max-width: 680px;
+  }
+
+  /* Feature Badges Strip */
+  .hero-features-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .feature-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(8px);
+  }
+
+  .chip-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(6, 182, 212, 0.3));
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan-400);
+    flex-shrink: 0;
+  }
+
+  .chip-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .chip-sub {
+    font-size: 9.5px;
+    color: var(--slate-400);
+  }
+
+  /* ==========================================================================
+     FACILITY SHOWCASE (BENTO GRID - 4 ACTIVE ROOMS)
+     ========================================================================== */
+  .poster-catalog {
+    padding: 18px 32px 14px;
+    background: #f8fafc;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catalog-top-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .catalog-kicker {
+    font-family: var(--font-tech);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--blue-600);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .catalog-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+
+  .room-box {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .room-thumb-wrap {
+    position: relative;
+    background: #0f172a;
+    overflow: hidden;
+  }
+
+  .room-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.95);
+  }
+
+  .thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+  }
+
+  .room-code-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--cyan-400);
+    font-family: var(--font-tech);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+  }
+
+  .room-cap-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: var(--blue-600);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+  }
+
+  .room-content {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .room-cat {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--blue-600);
+    text-transform: uppercase;
+  }
+
+  .room-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .amenities-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .amenity-pill {
+    font-size: 9px;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .room-desc {
+    font-size: 9.5px;
+    color: #64748b;
+    line-height: 1.35;
+  }
+
+  /* ==========================================================================
+     ALUR & JADWAL MATRIX (INFOGRAPHIC SPLIT)
+     ========================================================================== */
+  .poster-infographic-strip {
+    padding: 14px 32px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+  }
+
+  .flow-mini-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .flow-mini-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .flow-mini-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  .mini-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--blue-600);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 4px;
+  }
+
+  .mini-step-text {
+    font-size: 9px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.2;
+  }
+
+  /* Right Mini Rules */
+  .rules-mini-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .rules-mini-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rules-mini-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mini-rule-item {
+    font-size: 9.5px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-rule-item strong {
+    color: #0f172a;
+  }
+
+  /* ==========================================================================
+     POSTER FOOTER & QR STRIP
+     ========================================================================== */
+  .poster-footer {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    padding: 16px 32px 18px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-cta {
+    flex: 1;
+  }
+
+  .footer-kicker {
+    font-family: var(--font-tech);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--cyan-400);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .footer-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .footer-address {
+    font-size: 10.5px;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+  .footer-qr-container {
+    background: #ffffff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+  }
+
+  .qr-code-svg {
+    width: 62px;
+    height: 62px;
+  }
+
+  .qr-meta-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .qr-strong {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .qr-hint {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--blue-600);
+    letter-spacing: 0.5px;
+  }
+
+  /* Academic Base Ribbon */
+  .poster-ribbon {
+    background: #020617;
+    color: #64748b;
+    font-size: 9.5px;
+    padding: 6px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* ==========================================================================
+     PRINT STYLES (@media print)
+     ========================================================================== */
+  @media print {
+    body {
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .no-print, .studio-bar {
+      display: none !important;
+    }
+
+    .poster-artboard {
+      width: 100% !important;
+      height: 100vh !important;
+      max-height: 297mm !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      page-break-inside: avoid;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STUDIO CONTROLS (SCREEN ONLY) -->
+<div class="studio-bar no-print">
+  <div class="studio-meta">
+    <span class="tag-pill">Civic Agency Edition</span>
+    <span class="studio-title">Poster Resmi — Sistem Reservasi Gedung Perpustakaan &amp; Galeri</span>
+  </div>
+  <div class="studio-tools">
+    <a href="MANUAL_BOOK.html" class="btn btn-secondary" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">📖 Manual Book</a>
+    <a href="FLYER.html" class="btn btn-secondary">Buka Flyer (2 Sisi) &rarr;</a>
+    <a href="POSTER_DAN_FLYER.html" class="btn btn-secondary">Showcase Hub</a>
+    <button type="button" class="btn btn-print" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Cetak Poster / Simpan PDF
+    </button>
+  </div>
+</div>
+
+<!-- POSTER ARTBOARD (A4 / A3 PROPORTION) -->
+<div class="poster-artboard">
+  <!-- Technical Marks -->
+  <span class="tech-mark tech-mark-tl">BGR &bull; PSI-2026 &bull; OFFICIAL POSTER</span>
+  <span class="tech-mark tech-mark-tr">GOVTECH PUBLIC CAMPAIGN</span>
+
+  <!-- Graphic Tilted Sticker -->
+  <div class="poster-sticker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+    100% BEBAS BIAYA
+  </div>
+
+  <!-- 1. HERO EDITORIAL MASTHEAD -->
+  <header class="poster-masthead">
+    <div class="civic-brand-row">
+      <div class="civic-brand-left">
+        <div class="civic-emblem-box">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <line x1="12" y1="6" x2="16" y2="6"></line>
+            <line x1="12" y1="10" x2="16" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="civic-kicker">PEMERINTAH KOTA BOGOR &bull; DISARPUS</span>
+          <h1 class="civic-title">Perpustakaan &amp; Galeri Kota Bogor</h1>
+        </div>
+      </div>
+
+      <div class="civic-badge-pill">
+        <span class="live-dot"></span>
+        Layanan Resmi Aktif
+      </div>
+    </div>
+
+    <div class="hero-block">
+      <div class="editorial-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        Kemudahan Layanan Digital
+      </div>
+      <h2 class="hero-headline">
+        Reservasi Fasilitas Ruangan Gedung <br>
+        Kini <span class="text-glow">Lebih Cepat, Transparan</span> &amp; <span class="text-amber">100% Online</span>
+      </h2>
+      <p class="hero-caption">
+        Pemerintah Kota Bogor menyediakan ruang representatif bagi komunitas literasi, kegiatan edukasi, dan kedinasan. Cek ketersediaan jadwal secara real-time dan ajukan permohonan secara mandiri melalui web.
+      </p>
+    </div>
+
+    <!-- 4 Features Bar -->
+    <div class="hero-features-bar">
+      <div class="feature-chip">
+        <div class="chip-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="chip-title">Cek Jadwal 24/7</div>
+          <div class="chip-sub">Kalender transparan</div>
+        </div>
+      </div>
+
+      <div class="feature-chip">
+        <div class="chip-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="chip-title">Anti Bentrok</div>
+          <div class="chip-sub">Validasi otomatis</div>
+        </div>
+      </div>
+
+      <div class="feature-chip">
+        <div class="chip-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="chip-title">Login Google</div>
+          <div class="chip-sub">Akses cepat 1-klik</div>
+        </div>
+      </div>
+
+      <div class="feature-chip">
+        <div class="chip-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="chip-title">Tiket PDF Resmi</div>
+          <div class="chip-sub">Barcode izin masuk</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. BENTO GRID FACILITY SHOWCASE -->
+  <section class="poster-catalog">
+    <div class="catalog-top-row">
+      <div>
+        <span class="catalog-kicker">Katalog Fasilitas Representatif</span>
+        <h3 class="catalog-title">4 Pilihan Ruangan Berstandar Modern di Jantung Kota Bogor</h3>
+      </div>
+      <span style="font-size: 11px; font-weight: 600; color: #64748b;">Dikelola Resmi &bull; Fasilitas Gratis</span>
+    </div>
+
+    <div class="catalog-grid">
+      <!-- Auditorium -->
+      <div class="room-box">
+        <div class="room-thumb-wrap">
+          <img src="../public/images/rooms/auditorium/auditorium2.jpg" alt="Auditorium" onerror="this.onerror=null;this.src='screenshots/hasil_informasi_fasilitas.png';this.style.objectPosition='10% 30%'">
+          <div class="thumb-overlay"></div>
+          <span class="room-code-tag">AUD-01</span>
+          <span class="room-cap-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            72 Kursi
+          </span>
+        </div>
+        <div class="room-content">
+          <div>
+            <span class="room-cat">Lantai 2 &bull; Hall Utama</span>
+            <h4 class="room-name">Auditorium Utama</h4>
+            <div class="amenities-row">
+              <span class="amenity-pill">Sound System Pro</span>
+              <span class="amenity-pill">Laser Projector</span>
+              <span class="amenity-pill">AC Central</span>
+            </div>
+          </div>
+          <p class="room-desc">
+            Seminar skala besar, bedah buku, kuliah umum, dan pementasan teater berkapasitas tinggi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lobi Luar -->
+      <div class="room-box">
+        <div class="room-thumb-wrap">
+          <img src="../public/images/gedung-perpus-bogor-real.jpg" alt="Lobi Luar" onerror="this.onerror=null;this.src='screenshots/hasil_informasi_fasilitas.png';this.style.objectPosition='38% 30%'">
+          <div class="thumb-overlay"></div>
+          <span class="room-code-tag">LOB-01</span>
+          <span class="room-cap-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            50 Orang
+          </span>
+        </div>
+        <div class="room-content">
+          <div>
+            <span class="room-cat">Semi-Outdoor &bull; Luas</span>
+            <h4 class="room-name">Lobi Luar Galeri</h4>
+            <div class="amenities-row">
+              <span class="amenity-pill">Area Terbuka</span>
+              <span class="amenity-pill">Cahaya Alami</span>
+              <span class="amenity-pill">Mini Stage</span>
+            </div>
+          </div>
+          <p class="room-desc">
+            Pameran lukisan &amp; seni rupa, bazar buku komunitas, dan festival literasi Kota Bogor.
+          </p>
+        </div>
+      </div>
+
+      <!-- Multimedia -->
+      <div class="room-box">
+        <div class="room-thumb-wrap">
+          <img src="../public/images/rooms/multimedia/multimedia1.jpeg" alt="Multimedia" onerror="this.onerror=null;this.src='screenshots/hasil_informasi_fasilitas.png';this.style.objectPosition='65% 30%'">
+          <div class="thumb-overlay"></div>
+          <span class="room-code-tag">RMM-01</span>
+          <span class="room-cap-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            30 Orang
+          </span>
+        </div>
+        <div class="room-content">
+          <div>
+            <span class="room-cat">Lab Komputer Digital</span>
+            <h4 class="room-name">Ruang Multimedia</h4>
+            <div class="amenities-row">
+              <span class="amenity-pill">PC Workstation</span>
+              <span class="amenity-pill">WiFi Gigabit</span>
+              <span class="amenity-pill">Smart Display</span>
+            </div>
+          </div>
+          <p class="room-desc">
+            Pelatihan IT, kelas koding, workshop desain, webinar interaktif, serta riset literasi digital.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ruang Rapat -->
+      <div class="room-box">
+        <div class="room-thumb-wrap">
+          <img src="../public/images/rooms/rapat/ruangrapat1.jpg" alt="Ruang Rapat" onerror="this.onerror=null;this.src='screenshots/hasil_informasi_fasilitas.png';this.style.objectPosition='95% 30%'">
+          <div class="thumb-overlay"></div>
+          <span class="room-code-tag">RRP-01</span>
+          <span class="room-cap-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            16 Orang
+          </span>
+        </div>
+        <div class="room-content">
+          <div>
+            <span class="room-cat">VIP Eksekutif &bull; Kedap Suara</span>
+            <h4 class="room-name">Ruang Rapat Khusus</h4>
+            <div class="amenities-row">
+              <span class="amenity-pill">Meja Konferensi</span>
+              <span class="amenity-pill">Video Conf</span>
+              <span class="amenity-pill">Smart Board</span>
+            </div>
+          </div>
+          <p class="room-desc">
+            Rapat dinas, Focus Group Discussion (FGD), sidang dewan, dan koordinasi audiensi pimpinan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INFOGRAPHIC MINI STRIP (ALUR & ATURAN JAM) -->
+  <section class="poster-infographic-strip">
+    <div class="flow-mini-box">
+      <h4 class="flow-mini-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--blue-600);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+        Alur Pengajuan 4 Langkah Cepat
+      </h4>
+      <div class="flow-mini-steps">
+        <div>
+          <div class="mini-step-num">1</div>
+          <div class="mini-step-text">Login Akun Google</div>
+        </div>
+        <div>
+          <div class="mini-step-num">2</div>
+          <div class="mini-step-text">Pilih Ruang &amp; Waktu</div>
+        </div>
+        <div>
+          <div class="mini-step-num">3</div>
+          <div class="mini-step-text">Unggah Surat PDF</div>
+        </div>
+        <div>
+          <div class="mini-step-num" style="background: #10b981;">✓</div>
+          <div class="mini-step-text">Unduh Tiket Resmi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-mini-box">
+      <h4 class="rules-mini-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: #059669;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Ketentuan Jam &amp; Operasional
+      </h4>
+      <div class="rules-mini-pills">
+        <div class="mini-rule-item">
+          <span>&bull;</span>
+          <span><strong>Senin–Kamis:</strong> 08:00–15:00 WIB (Semua Ruang)</span>
+        </div>
+        <div class="mini-rule-item">
+          <span>&bull;</span>
+          <span><strong>Sabtu–Minggu:</strong> Khusus AUD-01 &amp; LOB-01</span>
+        </div>
+        <div class="mini-rule-item">
+          <span>&bull;</span>
+          <span><strong>Jumat:</strong> Libur Pemeliharaan &bull; <strong>Batas:</strong> Min H-7</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MODERN GLASS CTA FOOTER -->
+  <footer class="poster-footer">
+    <div class="footer-cta">
+      <span class="footer-kicker">AKSES SISTEM SEKARANG</span>
+      <h3 class="footer-title">Siap Mengadakan Acara Berkualitas?</h3>
+      <p class="footer-address">
+        Dinas Kearsipan dan Perpustakaan Kota Bogor &bull; Jl. Kapten Muslihat No. 21, Kel. Pabaton, Kec. Bogor Tengah, Kota Bogor
+      </p>
+    </div>
+
+    <div class="footer-qr-container">
+      <svg class="qr-code-svg" viewBox="0 0 100 100" fill="#0f172a">
+        <rect x="5" y="5" width="28" height="28" rx="4" fill="#0f172a"/>
+        <rect x="9" y="9" width="20" height="20" rx="2" fill="#ffffff"/>
+        <rect x="13" y="13" width="12" height="12" rx="1" fill="#2563eb"/>
+        <rect x="67" y="5" width="28" height="28" rx="4" fill="#0f172a"/>
+        <rect x="71" y="9" width="20" height="20" rx="2" fill="#ffffff"/>
+        <rect x="75" y="13" width="12" height="12" rx="1" fill="#2563eb"/>
+        <rect x="5" y="67" width="28" height="28" rx="4" fill="#0f172a"/>
+        <rect x="9" y="71" width="20" height="20" rx="2" fill="#ffffff"/>
+        <rect x="13" y="75" width="12" height="12" rx="1" fill="#2563eb"/>
+        <rect x="38" y="8" width="8" height="8" rx="1"/>
+        <rect x="50" y="8" width="12" height="8" rx="1"/>
+        <rect x="38" y="20" width="12" height="8" rx="1"/>
+        <rect x="54" y="20" width="8" height="8" rx="1"/>
+        <rect x="8" y="38" width="8" height="12" rx="1"/>
+        <rect x="20" y="38" width="8" height="8" rx="1"/>
+        <rect x="32" y="38" width="16" height="8" rx="1"/>
+        <rect x="52" y="38" width="8" height="12" rx="1"/>
+        <rect x="64" y="38" width="12" height="8" rx="1"/>
+        <rect x="80" y="38" width="12" height="12" rx="1"/>
+        <rect x="8" y="54" width="12" height="8" rx="1"/>
+        <rect x="24" y="50" width="8" height="12" rx="1"/>
+        <rect x="36" y="50" width="12" height="8" rx="1"/>
+        <rect x="52" y="54" width="20" height="8" rx="1"/>
+        <rect x="76" y="54" width="16" height="8" rx="1"/>
+        <rect x="38" y="66" width="10" height="8" rx="1"/>
+        <rect x="52" y="66" width="8" height="12" rx="1"/>
+        <rect x="64" y="66" width="16" height="8" rx="1"/>
+        <rect x="84" y="70" width="8" height="22" rx="1"/>
+        <rect x="38" y="78" width="10" height="14" rx="1"/>
+        <rect x="52" y="82" width="12" height="10" rx="1"/>
+        <rect x="68" y="78" width="12" height="14" rx="1"/>
+      </svg>
+      <div class="qr-meta-text">
+        <span class="qr-strong">PINDAI QR</span>
+        <span class="qr-hint">Reservasi 24/7 &rarr;</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Academic Base Ribbon -->
+  <div class="poster-ribbon">
+    <span>Proyek Perancangan Sistem Informasi (PSI) Semester 5 &bull; Universitas Bina Sarana Informatika</span>
+    <span>Poster Publikasi Resmi (A4/A3 Ready) &bull; Format Vektor Tajam</span>
+  </div>
+</div>
+
+</body>
+</html>

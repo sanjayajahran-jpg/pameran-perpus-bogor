@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvest Moon Presentation — Sistem Reservasi Perpustakaan & Galeri Kota Bogor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wood-dark: #4a2810;
+    --wood-mid: #7c471e;
+    --wood-light: #b8763e;
+    --wood-trim: #e4b577;
+    --cream-bg: #fff9eb;
+    --cream-card: #fffdf7;
+    --cream-border: #d9b88c;
+    --ink: #1e293b;
+    --ink-muted: #475569;
+    --royal-blue: #2563eb;
+    --emerald: #16a34a;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --pixel-font: 'Press Start 2P', monospace;
+    --retro-font: 'VT323', monospace;
+    --sans-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #142213;
+    font-family: var(--sans-font);
+    color: var(--ink);
+    user-select: none;
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* ==========================================================================
+     LAYOUT SHELL
+     ========================================================================== */
+  #appShell {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: radial-gradient(circle at center, #2c5228 0%, #111d10 100%);
+  }
+
+  /* ==========================================================================
+     TOP HUD BAR (HARVEST MOON STYLE)
+     ========================================================================== */
+  .hm-topbar {
+    height: 54px;
+    background: linear-gradient(180deg, #6e3f1b 0%, #4e2b10 100%);
+    border-bottom: 4px solid #2b1607;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  .hud-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .season-badge {
+    background: #fff9eb;
+    border: 3px solid #d49b4b;
+    border-radius: 10px;
+    padding: 4px 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: inset 0 2px 0 #ffffff, 0 2px 0 #2b1607;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+
+  .season-badge:hover { filter: brightness(1.05); transform: translateY(-1px); }
+  .season-badge:active { transform: translateY(1px); }
+
+  .season-badge.sunset {
+    background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+    border-color: #ea580c;
+  }
+
+  .season-badge.night {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-color: #eab308;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 0 #020617;
+  }
+
+  .season-badge.night .season-text { color: #fef08a; }
+
+  .season-emoji {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .season-text {
+    font-family: var(--pixel-font);
+    font-size: 8.5px;
+    color: #5c3112;
+    letter-spacing: 0.3px;
+  }
+
+  .villager-menu-wrap {
+    position: relative;
+  }
+
+  .progress-pill {
+    background: rgba(0, 0, 0, 0.38);
+    border: 2px solid #9d6230;
+    border-radius: 999px;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff6dc;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans-font);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .progress-pill:hover {
+    background: rgba(0, 0, 0, 0.55);
+    border-color: #fbbf24;
+  }
+
+  .villager-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 548px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    background: #fff9eb;
+    border: 4px solid #7c471e;
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #e4b577;
+    padding: 11px;
+    z-index: 95;
+    display: none;
+  }
+
+  .villager-dropdown.open {
+    display: block;
+    animation: fadeSlideIn 0.16s ease-out;
+  }
+
+  .dropdown-title {
+    font-size: 11px;
+    font-weight: 900;
+    color: #7c471e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .villager-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .progress-hearts {
+    display: flex;
+    gap: 3px;
+  }
+
+  .heart-pip {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: all 0.25s ease;
+  }
+
+  .heart-pip.visited {
+    background: #f43f5e;
+    border-color: #fda4af;
+    box-shadow: 0 0 6px rgba(244, 63, 94, 0.8);
+  }
+
+  .heart-pip.current {
+    background: #fbbf24;
+    border-color: #fef08a;
+    transform: scale(1.18);
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .hm-btn {
+    font-family: var(--sans-font);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 2px solid #2b1607;
+    background: linear-gradient(180deg, #fff5d6 0%, #f3d799 100%);
+    color: #4a2810;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: inset 0 2px 0 #ffffff, 0 2px 0 #2b1607;
+    text-decoration: none;
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+
+  .hm-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .hm-btn:active { transform: translateY(1px); box-shadow: none; }
+
+  .hm-btn.green {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color: #ffffff;
+    border-color: #14532d;
+    box-shadow: inset 0 2px 0 #bbf7d0, 0 2px 0 #14532d;
+  }
+
+  .hm-btn.blue {
+    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+    color: #ffffff;
+    border-color: #1e3a8a;
+    box-shadow: inset 0 2px 0 #bfdbfe, 0 2px 0 #1e3a8a;
+  }
+
+  .hm-btn.sunset {
+    background: linear-gradient(180deg, #fdba74 0%, #ea580c 100%);
+    color: #ffffff;
+    border-color: #7c2d12;
+  }
+
+  .hm-btn.night {
+    background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+    color: #fef08a;
+    border-color: #020617;
+  }
+
+  /* ==========================================================================
+     MAIN GAME VIEWPORT
+     ========================================================================== */
+  .stage-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px;
+  }
+
+  #worldCanvas {
+    width: 100%;
+    height: 100%;
+    max-width: 1360px;
+    max-height: 765px;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 5px solid #5c3214;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), inset 0 0 0 2px #d49b4b;
+    background: #58a846;
+    cursor: pointer;
+    image-rendering: pixelated;
+  }
+
+  .controls-toast {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 34, 19, 0.84);
+    backdrop-filter: blur(6px);
+    border: 2px solid #d49b4b;
+    color: #fff8e7;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 15;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .kbd {
+    background: #fff8e7;
+    color: #4a2810;
+    font-family: var(--pixel-font);
+    font-size: 8px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    border: 1px solid #b8763e;
+  }
+
+  .villager-chip {
+    background: #ffffff;
+    border: 2px solid #d9b88c;
+    border-radius: 10px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4a2810;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    width: 100%;
+  }
+
+  .villager-chip:hover {
+    background: #fef3c7;
+    border-color: #d97706;
+    transform: translateY(-1px);
+  }
+
+  .villager-chip.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1e3a8a;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  }
+
+  .villager-chip.visited:not(.active) {
+    border-color: #4ade80;
+    background: #f0fdf4;
+    color: #166534;
+  }
+
+  .chip-avatar {
+    width: 32px;
+    height: 36px;
+    border-radius: 6px;
+    background: #e9d5aa;
+    border: 1.5px solid #8b5a2b;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chip-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    image-rendering: pixelated;
+  }
+
+  .chip-meta {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .chip-num {
+    font-family: var(--pixel-font);
+    font-size: 7.5px;
+    opacity: 0.85;
+  }
+
+  .chip-name {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .dock-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ==========================================================================
+     TITLE SCREEN OVERLAY (START MENU)
+     ========================================================================== */
+  #titleOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: linear-gradient(180deg, #6ec6ff 0%, #b5e8ff 48%, #63b548 48.1%, #3d852b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.4s ease;
+  }
+
+  #titleOverlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 6px 0 rgba(173, 216, 230, 0.6);
+    animation: drift 26s linear infinite;
+  }
+
+  @keyframes drift {
+    from { transform: translateX(-180px); }
+    to { transform: translateX(calc(100vw + 180px)); }
+  }
+
+  .title-card {
+    width: 100%;
+    max-width: 980px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    background: #fff9eb;
+    border: 6px solid #7c471e;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 4px #e4b577;
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    gap: 24px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .team-box {
+    background: #ffffff;
+    border: 2px solid #d4a373;
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+    color: #4a2810;
+    line-height: 1.45;
+  }
+
+  .title-hero-art {
+    background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+    border: 4px solid #8b5a2b;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 4px 12px rgba(22, 163, 74, 0.15);
+  }
+
+  .title-logo-mini {
+    width: 150px;
+    height: auto;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.2));
+  }
+
+  .title-pete-art {
+    width: 175px;
+    height: auto;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
+    animation: floatHero 2.8s ease-in-out infinite;
+  }
+
+  @keyframes floatHero {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .title-kicker {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: var(--pixel-font);
+    font-size: 9px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .title-heading {
+    font-size: 27px;
+    font-weight: 900;
+    color: #4a2810;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .title-sub {
+    font-size: 14px;
+    color: #5c3a1e;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .title-cast-preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #f5ebd1;
+    border: 2px solid #d4a373;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+  }
+
+  .title-cast-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #7c471e;
+    margin-right: 4px;
+  }
+
+  .cast-mini {
+    width: 34px;
+    height: 38px;
+    border-radius: 6px;
+    border: 2px solid #8b5a2b;
+    background: #ffffff;
+    object-fit: cover;
+    object-position: top;
+    image-rendering: pixelated;
+  }
+
+  .title-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .start-btn-lg {
+    font-family: var(--sans-font);
+    font-size: 14px;
+    font-weight: 900;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 3px solid #14532d;
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: inset 0 2px 0 #bbf7d0, 0 4px 0 #14532d;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.12s ease;
+  }
+
+  .start-btn-lg:hover { transform: translateY(-2px); }
+
+  /* ==========================================================================
+     CONVERSATION + SLIDE PRESENTATION OVERLAY (FULL SPACE + FLOATING MESSAGE)
+     ========================================================================== */
+  #dialogueOverlay {
+    position: fixed;
+    inset: 54px 0 0 0;
+    z-index: 60;
+    background: rgba(12, 24, 12, 0.66);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    padding: 14px 24px 16px;
+  }
+
+  #dialogueOverlay.open {
+    display: flex;
+    animation: fadeSlideIn 0.22s ease-out;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-board {
+    flex: 1;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--cream-card);
+    border: 5px solid var(--wood-mid);
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 3px var(--wood-trim);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .slide-board-header {
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 75%, #0284c7 100%);
+    color: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 3px solid #1e293b;
+    flex-shrink: 0;
+  }
+
+  .slide-badge {
+    font-family: var(--pixel-font);
+    font-size: 9px;
+    background: #fbbf24;
+    color: #451a03;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 #92400e;
+  }
+
+  .slide-title-group { flex: 1; }
+
+  .slide-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    color: #bae6fd;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  .slide-main-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .slide-close-btn {
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .slide-close-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+  .slide-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 26px;
+    background: radial-gradient(circle at top right, #eff6ff 0%, #fffdf7 60%);
+  }
+
+  .slide-subtle-footer {
+    padding: 7px 22px;
+    background: #faf5e8;
+    border-top: 1px solid #e7d7bd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .subtle-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .subtle-btn {
+    font-family: var(--sans-font);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #d6c3a5;
+    background: rgba(255, 255, 255, 0.72);
+    color: #5c3a1e;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .subtle-btn:hover {
+    background: #ffffff;
+    border-color: #9d6230;
+    color: #2b1607;
+  }
+
+  .subtle-counter {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8b5a2b;
+    padding: 0 6px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  .info-card {
+    background: #ffffff;
+    border: 2px solid #dbe4f0;
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  .info-card.highlight { border-color: #93c5fd; background: #f0f7ff; }
+  .info-card.amber { border-color: #fcd34d; background: #fffbeb; }
+  .info-card.green { border-color: #86efac; background: #f0fdf4; }
+  .info-card.rose { border-color: #fda4af; background: #fff1f2; }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .card-text { font-size: 12.8px; color: #334155; line-height: 1.5; }
+  .stat-num { font-size: 26px; font-weight: 900; color: #1d4ed8; line-height: 1.1; margin-bottom: 4px; }
+
+  .room-mini-card {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .room-mini-card img { width: 100%; height: 112px; object-fit: cover; }
+  .room-mini-body { padding: 10px 12px; }
+  .room-code-pill {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    background: #1e3a8a; color: #ffffff; padding: 2px 7px; border-radius: 5px; margin-bottom: 4px;
+  }
+
+  .shot-card {
+    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+    cursor: zoom-in; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .shot-card:hover { transform: translateY(-2px); border-color: #2563eb; }
+  .shot-card img { width: 100%; height: 155px; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid #e2e8f0; }
+  .shot-card.contain img { object-fit: contain; object-position: center; background: #f8fafc; padding: 6px; height: 215px; }
+  .shot-cap { padding: 7px 10px; font-size: 11.5px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; align-items: center; }
+
+  .hm-table {
+    width: 100%; border-collapse: collapse; font-size: 12.2px; background: #ffffff;
+    border-radius: 10px; overflow: hidden; border: 1.5px solid #cbd5e1;
+  }
+  .hm-table th { background: #1e3a8a; color: #ffffff; text-align: left; padding: 8px 11px; font-weight: 800; }
+  .hm-table td { padding: 7px 11px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .hm-table tr:last-child td { border-bottom: none; }
+  .hm-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .pill-ok { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
+  .hm-dialogue-box {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 88px);
+    max-width: 1060px;
+    height: 138px;
+    z-index: 30;
+    background: linear-gradient(180deg, #fffdf5 0%, #f9ebd0 100%);
+    border: 5px solid #7c471e; border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 0 0 3px #e4b577;
+    padding: 12px 16px; display: flex; align-items: stretch; gap: 16px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .hm-dialogue-box.msg-hidden {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    pointer-events: none;
+  }
+
+  .portrait-frame {
+    width: 112px; background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+    border: 4px solid #7c471e; border-radius: 12px; box-shadow: inset 0 0 0 2px #ffffff;
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden; flex-shrink: 0;
+  }
+  .portrait-frame img { width: 92px; height: auto; max-height: 110px; object-fit: contain; image-rendering: pixelated; }
+  .dialogue-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .speaker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .speaker-nameplate {
+    display: inline-flex; align-items: center; gap: 8px; background: #7c471e; color: #fff8e7;
+    padding: 3px 12px; border-radius: 8px; font-size: 13px; font-weight: 900; box-shadow: 0 2px 0 #4a2810;
+  }
+  .speaker-role { font-size: 11px; font-weight: 700; color: #fde68a; }
+  .dialogue-text { font-size: 15.5px; font-weight: 700; color: #3b1f0b; line-height: 1.48; min-height: 46px; }
+  .dialogue-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .dialogue-hint { font-size: 11px; font-weight: 700; color: #8b5a2b; display: flex; align-items: center; gap: 6px; }
+  .bounce-arrow { display: inline-block; color: #dc2626; animation: bounceArrow 0.8s infinite; }
+  @keyframes bounceArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+  #lightbox {
+    position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 23, 0.9);
+    display: none; align-items: center; justify-content: center; padding: 28px; cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 94%; max-height: 90vh; border-radius: 12px; border: 4px solid #e4b577; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8); }
+
+  #demoModal {
+    position: fixed; inset: 0; z-index: 115; background: rgba(12, 24, 12, 0.72);
+    backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #demoModal.open { display: flex; animation: fadeSlideIn 0.2s ease-out; }
+  .demo-modal-card {
+    width: 100%; max-width: 780px; max-height: calc(100vh - 36px); overflow-y: auto;
+    background: var(--cream-card); border: 5px solid var(--wood-mid); border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65), inset 0 0 0 3px var(--wood-trim);
+    overflow-x: hidden;
+  }
+  .demo-modal-head {
+    background: linear-gradient(90deg, #14532d 0%, #16a34a 70%, #0284c7 100%);
+    color: #ffffff; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 3px solid #14532d;
+  }
+  .demo-modal-body { padding: 16px 20px; color: #1e293b; }
+  .demo-url-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .demo-url-input {
+    flex: 1; min-width: 220px; padding: 8px 12px; border-radius: 8px;
+    border: 2px solid #cbd5e1; font-family: monospace; font-size: 13px; color: #0f172a; background: #ffffff;
+  }
+  .demo-url-input:focus { outline: none; border-color: #2563eb; }
+  .demo-preset-btn {
+    background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 6px;
+    padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .demo-preset-btn:hover { background: #dbeafe; }
+  .copy-chip {
+    background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 8px;
+    font-size: 11px; font-weight: 700; color: #0f172a; cursor: pointer;
+  }
+  .copy-chip:hover { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+
+  #printDeck { display: none; }
+  @media print {
+    html, body { overflow: visible !important; height: auto !important; background: #ffffff !important; }
+    #appShell, #titleOverlay, #dialogueOverlay, #lightbox { display: none !important; }
+    #printDeck { display: block !important; padding: 0; }
+    .print-slide { page-break-after: always; border: 3px solid #7c471e; border-radius: 14px; padding: 20px; margin-bottom: 18px; background: #fffdf7; }
+    .print-slide:last-child { page-break-after: auto; }
+    .print-head { display: flex; align-items: center; gap: 14px; background: #1e3a8a; color: #ffffff; padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; }
+    .print-head img { width: 56px; height: 64px; object-fit: contain; background: #dbeafe; border-radius: 8px; padding: 3px; image-rendering: pixelated; }
+    .print-quote { background: #fef3c7; border-left: 4px solid #d97706; padding: 10px 14px; font-style: italic; margin-bottom: 14px; font-size: 13px; color: #451a03; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TITLE SCREEN -->
+<div id="titleOverlay">
+  <div class="cloud" style="width:140px;height:40px;top:10%;left:5%;animation-duration:30s;"></div>
+  <div class="cloud" style="width:190px;height:52px;top:18%;left:35%;animation-duration:38s;"></div>
+  <div class="cloud" style="width:120px;height:36px;top:8%;left:70%;animation-duration:24s;"></div>
+
+  <div class="title-card">
+    <div class="title-hero-art">
+      <img src="assets/hm/FoMT_Logo.png" alt="Harvest Moon Style" class="title-logo-mini" onerror="this.style.display='none'">
+      <img src="assets/hm/FoMT_Pete.png" alt="Pete Protagonis" class="title-pete-art">
+      <span style="margin-top:8px;font-family:var(--pixel-font);font-size:8px;color:#14532d;">PEMERAN UTAMA: PETE</span>
+    </div>
+
+    <div>
+      <span class="title-kicker">TUGAS AKHIR DIGITAL CREATIVE &bull; PRODI SISTEM INFORMASI (D3) UBSI KOTA BOGOR 2026</span>
+      <h1 class="title-heading" style="font-size:23px;">Perancangan Sistem Informasi Reservasi Ruangan &amp; Fasilitas Berbasis Web Pada Dinas Arsip dan Perpustakaan Kota Bogor</h1>
+      <p class="title-sub" style="margin-bottom:11px;font-size:13px;">
+        Presentasi interaktif bergaya <strong>Harvest Moon: Friends of Mineral Town</strong> mengikuti urutan makalah (Bab I–II), ditambah aspek <strong>Digital Creative</strong> serta penutup bersama <strong>12 Warga Desa</strong>.
+      </p>
+
+      <div class="team-box">
+        <div><strong>Dosen Pengampu:</strong> Frans Edward Schaduw</div>
+        <div><strong>Tim Penulis:</strong> Adam Bayu Saputra (19232307) &bull; Azriel Fikri Saputra (19230873) &bull; Muhammad Nabil Indrawan (19240440) &bull; Muhammad Alif Riswandi (19240451) &bull; Muhammad Zahran Sanjaya (19240482)</div>
+      </div>
+
+      <div class="title-cast-preview" style="margin-bottom:14px;">
+        <span class="title-cast-label">12 Warga Pembicara:</span>
+        <img src="assets/hm/Th_Thomas.png" title="01. Thomas — Latar Belakang" class="cast-mini">
+        <img src="assets/hm/Mary_portrait_FoMT_.png" title="02. Mary — Fasilitas & Keunggulan" class="cast-mini">
+        <img src="assets/hm/Doctor_portrait_FoMT_.png" title="03. Doctor — Waterfall & Diagram Alur" class="cast-mini">
+        <img src="assets/hm/Gotz_portrait_FoMT_.png" title="04. Gotz — ERD, 8 Tabel & Tools" class="cast-mini">
+        <img src="assets/hm/Harris_portrait_FoMT_.png" title="05. Harris — Hak Akses RBAC" class="cast-mini">
+        <img src="assets/hm/Zack_portrait_FoMT_.png" title="06. Zack — Pemanfaatan AI" class="cast-mini">
+        <img src="assets/hm/Elli_portrait_FoMT_.png" title="07. Elli — Antarmuka & Pelanggan" class="cast-mini">
+        <img src="assets/hm/Ann_portrait_FoMT_.png" title="08. Ann — Panel Admin & Laporan" class="cast-mini">
+        <img src="assets/hm/Popuri_portrait_FoMT_.png" title="09. Popuri — Uji PHPUnit & Pemeliharaan" class="cast-mini">
+        <img src="assets/hm/Karen_portrait_FoMT_.png" title="10. Karen — Visual & Warna (Kreatif)" class="cast-mini">
+        <img src="assets/hm/Gray_portrait_FoMT_.png" title="11. Gray — UI/UX & Media Promosi" class="cast-mini">
+        <img src="assets/hm/Harvest_Goddess_portrait_FoMT_.png" title="12. Dewi Panen — Status, Kesimpulan & Saran" class="cast-mini">
+      </div>
+
+      <div class="title-buttons">
+        <button type="button" class="start-btn-lg" onclick="startPresentation(false)">
+          ▶ Mulai Jelajah Desa (Interaktif)
+        </button>
+        <button type="button" class="hm-btn blue" style="padding:12px 18px;font-size:13px;" onclick="startPresentation(true)">
+          📖 Mulai Tur Otomatis (Slide 1)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN INTERACTIVE VILLAGE STAGE -->
+<div id="appShell">
+  <header class="hm-topbar">
+    <div class="hud-left">
+      <button type="button" class="season-badge" id="btnDayTime" onclick="cycleTimeOfDay()" title="Klik untuk ganti suasana Siang / Sore / Malam">
+        <span class="season-emoji" id="seasonEmoji">☀️</span>
+        <span class="season-text" id="timeBadgeText">MUSIM SEMI &bull; SIANG</span>
+      </button>
+
+      <div class="villager-menu-wrap" id="villagerMenuWrap">
+        <button type="button" class="progress-pill" id="btnVillagerMenu" onclick="toggleVillagerDropdown()" title="Klik untuk melihat & memilih 12 Warga Presentasi">
+          <span>Warga: <strong id="visitedCountText">0/12</strong></span>
+          <div class="progress-hearts" id="progressHearts"></div>
+          <span style="font-size:10px;opacity:0.9;">▾</span>
+        </button>
+        <div class="villager-dropdown" id="villagerDropdown">
+          <div class="dropdown-title">
+            <span>Pilih Warga / Topik Presentasi</span>
+            <span style="font-size:10px;opacity:0.75;">Klik untuk menemui</span>
+          </div>
+          <div class="villager-strip" id="villagerStrip"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button type="button" class="hm-btn green" onclick="openDemoModal()" title="Buka pintasan Demo Aplikasi Web Laravel &amp; Akun Seeder">🌐 Demo Web</button>
+      <button type="button" class="hm-btn" onclick="toggleFullscreen()">⛶ Layar Penuh</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="controls-toast">
+      <span><span class="kbd">WASD</span> / <span class="kbd">Panah</span> Jalan</span>
+      <span><span class="kbd">Spasi</span> / <span class="kbd">Klik Warga</span> Bicara</span>
+      <span><span class="kbd">Klik Hewan</span> Sapa Hewan</span>
+    </div>
+    <canvas id="worldCanvas" width="1280" height="720"></canvas>
+  </main>
+</div>
+
+<!-- DIALOGUE + SLIDE PRESENTATION OVERLAY -->
+<div id="dialogueOverlay">
+  <div class="slide-board">
+    <div class="slide-board-header">
+      <span class="slide-badge" id="slideBadge">TOPIK 01 / 12</span>
+      <div class="slide-title-group">
+        <div class="slide-kicker" id="slideKicker">PEMBAHASAN PRESENTASI</div>
+        <h2 class="slide-main-title" id="slideTitle">Judul Slide</h2>
+      </div>
+      <button type="button" class="slide-close-btn" onclick="closeDialogue()">✕ Kembali ke Desa (Esc)</button>
+    </div>
+    <div class="slide-body" id="slideBody"></div>
+    <div class="slide-subtle-footer">
+      <button type="button" class="subtle-btn" id="btnToggleMsg" onclick="showDialogueMessage()">💬 Pesan Warga</button>
+      <div class="subtle-nav-group">
+        <button type="button" class="subtle-btn" onclick="switchSlideDirectly(-1)">‹ Sebelumnya</button>
+        <span class="subtle-counter" id="subtlePageCounter">01 / 12</span>
+        <button type="button" class="subtle-btn" onclick="switchSlideDirectly(1)">Berikutnya ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hm-dialogue-box" id="hmDialogueBox">
+    <div class="portrait-frame">
+      <img id="dlgPortrait" src="assets/hm/Th_Thomas.png" alt="Potret Warga">
+    </div>
+    <div class="dialogue-main">
+      <div class="speaker-row">
+        <div class="speaker-nameplate">
+          <span id="dlgName">THOMAS</span>
+          <span class="speaker-role" id="dlgRole">&bull; Kepala Desa</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="hm-btn" onclick="prevDialogueLine()">◀ Kembali</button>
+          <button type="button" class="hm-btn green" id="btnDlgNext" onclick="nextDialogueLine()">Lanjut ▶</button>
+        </div>
+      </div>
+      <div class="dialogue-text" id="dlgText"></div>
+      <div class="dialogue-footer">
+        <span class="dialogue-hint">
+          <span class="bounce-arrow">▼</span>
+          <span id="dlgProgressHint">Pesan akan otomatis tertutup setelah dialog selesai</span>
+        </span>
+        <span style="font-size:11px;font-weight:700;color:#7c471e;" id="dlgPageCounter">Dialog 1/2</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="demoModal" onclick="if (event.target === this) closeDemoModal()">
+  <div class="demo-modal-card">
+    <div class="demo-modal-head">
+      <div>
+        <div style="font-size:10.5px;font-weight:700;color:#dcfce7;letter-spacing:0.6px;">LIVE APPLICATION DEMO &bull; PERPUSTAKAAN DAN GALERI KOTA BOGOR</div>
+        <div style="font-size:18px;font-weight:900;">Panel Peluncur Demo Web &amp; Akun Uji</div>
+      </div>
+      <button type="button" class="slide-close-btn" onclick="closeDemoModal()">✕ Tutup (Esc)</button>
+    </div>
+    <div class="demo-modal-body">
+      <div class="info-card highlight" style="margin-bottom:12px;">
+        <div class="card-title">1. Alamat Server Lokal / Publik Aplikasi Web</div>
+        <div class="demo-url-row">
+          <input type="text" id="demoBaseUrl" class="demo-url-input" value="http://127.0.0.1:8000" onchange="saveDemoUrl()" placeholder="http://127.0.0.1:8000">
+          <button type="button" class="hm-btn green" onclick="launchDemoRoute('/beranda')">▶ Buka Web Utama</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+          <span style="font-size:11px;font-weight:700;color:#475569;">Preset cepat:</span>
+          <button type="button" class="demo-preset-btn" onclick="setDemoUrl('http://127.0.0.1:8000')">php artisan serve (127.0.0.1:8000)</button>
+          <button type="button" class="demo-preset-btn" onclick="setDemoUrl('http://localhost')">Laragon / Apache (localhost)</button>
+          <button type="button" class="demo-preset-btn" onclick="setDemoUrl('http://localhost/PSI/public')">XAMPP (localhost/PSI/public)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="info-card green">
+          <div class="card-title">2. Pintasan Halaman Sesi Demo</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px;">
+            <button type="button" class="hm-btn blue" style="justify-content:center;" onclick="launchDemoRoute('/beranda')">🏠 Beranda Publik</button>
+            <button type="button" class="hm-btn" style="justify-content:center;" onclick="launchDemoRoute('/riwayat')">📋 Riwayat &amp; Cek Kode</button>
+            <button type="button" class="hm-btn green" style="justify-content:center;" onclick="launchDemoRoute('/pelanggan/login')">👤 Login Pelanggan</button>
+            <button type="button" class="hm-btn" style="justify-content:center;" onclick="launchDemoRoute('/admin/login')">🛡️ Login Admin / Pegawai</button>
+          </div>
+          <div style="font-size:11px;color:#166534;margin-top:8px;">
+            Tip: Pastikan server lokal aktif (<code>php artisan serve</code>) sebelum membuka tautan di atas.
+          </div>
+        </div>
+
+        <div class="info-card amber">
+          <div class="card-title">3. Akun Seeder Siap Pakai <span id="copyToast" style="font-size:10.5px;color:#15803d;margin-left:6px;"></span></div>
+          <table class="hm-table" style="font-size:11.2px;margin-top:4px;">
+            <thead><tr><th>Peran</th><th>Email (Klik Salin)</th><th>Sandi</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Pelanggan</strong></td>
+                <td><button type="button" class="copy-chip" onclick="copyDemoCred('budi.pratama@gmail.com')">budi.pratama@gmail.com</button></td>
+                <td><button type="button" class="copy-chip" onclick="copyDemoCred('password')">password</button></td>
+              </tr>
+              <tr>
+                <td><strong>Admin</strong></td>
+                <td><button type="button" class="copy-chip" onclick="copyDemoCred('admin@gmail.com')">admin@gmail.com</button></td>
+                <td><button type="button" class="copy-chip" onclick="copyDemoCred('password')">password</button></td>
+              </tr>
+              <tr>
+                <td><strong>Super Admin</strong></td>
+                <td><button type="button" class="copy-chip" onclick="copyDemoCred('superadmin@gmail.com')">superadmin@gmail.com</button></td>
+                <td><button type="button" class="copy-chip" onclick="copyDemoCred('password')">password</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">4. Skenario Alur Demo Singkat (Sosialisasi &amp; Tanya Jawab)</div>
+        <ol style="margin-left:18px;font-size:12px;color:#334155;line-height:1.55;">
+          <li><strong>Beranda &amp; Cek Slot:</strong> Tunjukkan 4 fasilitas (<code>AUD-01</code>, <code>LOB-01</code>, <code>RMM-01</code>, <code>RRP-01</code>) &amp; warna slot kalender.</li>
+          <li><strong>Pelanggan:</strong> Masuk lewat <code>/pelanggan/login</code> &rarr; isi form reservasi (<em>Custom</em> / <em>Full Day</em>) &rarr; lihat tiket kode <code>BKG-*</code>.</li>
+          <li><strong>Admin &amp; Live Chat:</strong> Masuk lewat <code>/admin/login</code> &rarr; setujui pengajuan, balas pesan Live Chat, &amp; tunjukkan rekap laporan PDF.</li>
+          <li><strong>Cetak Bukti:</strong> Tunjukkan pembaruan status disetujui &amp; surat bukti reservasi dari sisi pemohon.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Zoom Screenshot">
+</div>
+
+<div id="printDeck"></div>
+
+<script>
+/* ==========================================================================
+   1. SLIDE & VILLAGER DATA (12 CHAPTERS: MAKALAH BAB I–II + DIGITAL CREATIVE + PENUTUP)
+   ========================================================================== */
+const VILLAGERS = [
+  {
+    id: 0,
+    code: '01',
+    name: 'Thomas',
+    role: 'Kepala Desa',
+    topicShort: 'Latar Belakang',
+    building: 'Balai Kota Bogor',
+    x: 130, y: 232,
+    standX: 130, standY: 277,
+    spriteSrc: 'assets/hm/ThomasFoMT_Model.png',
+    portraitSrc: 'assets/hm/Th_Thomas.png',
+    moodIcon: '📜',
+    dialogues: [
+      "Pagi, Pete. Sejak diresmikan pada 17 Desember 2022, makin banyak warga dan komunitas yang memakai ruangan di Perpustakaan dan Galeri Kota Bogor.",
+      "Sebelumnya permohonan masih masuk lewat WhatsApp atau datang langsung lalu dicatat di Excel, jadi pemeriksaan jadwal sering berulang. Di sinilah proyek sistem reservasi terintegrasi ini hadir."
+    ],
+    slideKicker: 'BAGIAN 01 • BAB I (1.1): LATAR BELAKANG, PERMASALAHAN & IDE KARYA',
+    slideTitle: 'Latar Belakang, Permasalahan Layanan & Ide Pengembangan',
+    slideHtml: `
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="info-card rose">
+          <div class="card-title">Latar Belakang &amp; Masalah (Bab 1.1)</div>
+          <ul style="margin-left:18px;font-size:12px;color:#334155;line-height:1.58;">
+            <li>Gedung Perpus &amp; Galeri Kota Bogor diresmikan <strong>17 Des 2022</strong>.</li>
+            <li>Mendukung kebijakan <strong>SPBE (Perpres No. 95/2018)</strong>.</li>
+            <li>Pengajuan sebelumnya via <strong>WhatsApp / datang langsung</strong>.</li>
+            <li>Pendataan manual di <strong>Microsoft Excel</strong>.</li>
+            <li>Petugas harus cek jadwal berulang satu per satu.</li>
+            <li>Rentan salah catat &amp; potensi bentrok jadwal.</li>
+            <li>Sudah ada <em>SIANCEU</em> (EUCS 3,28) &amp; rujukan <em>SISERU</em> (2024).</li>
+            <li>Dibutuhkan sistem baru khusus 4 fasilitas secara terintegrasi.</li>
+          </ul>
+        </div>
+        <div class="info-card green">
+          <div class="card-title">Ide Karya &amp; Solusi (Bab 1.2.1)</div>
+          <ul style="margin-left:18px;font-size:12px;color:#334155;line-height:1.58;">
+            <li>Aplikasi reservasi <strong>berbasis web</strong> (tanpa instal aplikasi).</li>
+            <li>Fokus layanan <strong>gratis / tanpa pembayaran</strong>.</li>
+            <li>Katalog fasilitas lengkap (foto, lantai, kapasitas).</li>
+            <li>Cek ketersediaan jadwal <strong>real-time</strong>.</li>
+            <li>Validasi otomatis pencegah bentrok jam.</li>
+            <li>Dashboard admin &amp; cetak bukti dalam satu platform.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="info-card highlight">
+          <div class="stat-num">4 Ruang</div>
+          <ul style="margin-left:16px;font-size:11.5px;color:#334155;line-height:1.45;">
+            <li>Auditorium &amp; Lobi Luar</li>
+            <li>Ruang Multimedia &amp; Rapat</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="stat-num">3+1 Peran</div>
+          <ul style="margin-left:16px;font-size:11.5px;color:#334155;line-height:1.45;">
+            <li>Tamu &amp; Pelanggan (Pemohon)</li>
+            <li>Admin &amp; Super Admin</li>
+          </ul>
+        </div>
+        <div class="info-card amber">
+          <div class="card-title" style="font-size:12px;">Tim UBSI D3 SI &amp; Dosen</div>
+          <ul style="margin-left:16px;font-size:11px;color:#78350f;line-height:1.4;">
+            <li>Adam B. S. (19232307) &bull; Azriel F. S. (19230873)</li>
+            <li>M. Nabil I. (19240440) &bull; M. Alif R. (19240451)</li>
+            <li>M. Zahran S. (19240482)</li>
+            <li><strong>Dosen:</strong> Frans Edward Schaduw</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 1,
+    code: '02',
+    name: 'Mary',
+    role: 'Pustakawan Kota Bogor',
+    topicShort: 'Fasilitas & Keunggulan',
+    building: 'Perpustakaan Bogor',
+    x: 334, y: 232,
+    standX: 334, standY: 277,
+    spriteSrc: 'assets/hm/MaryFoMT_Model.png',
+    portraitSrc: 'assets/hm/Mary_portrait_FoMT_.png',
+    moodIcon: '📖',
+    dialogues: [
+      "Halo, Pete. Ada empat fasilitas aktif yang disajikan lengkap dengan foto, lokasi lantai, kapasitas, serta perlengkapan pendukungnya.",
+      "Pemohon bebas memilih durasi Kustom per jam atau Satu Hari Penuh dari jam 08.00 hingga 15.00 WIB, dengan pengecekan bentrok otomatis sesuai jadwal operasional perpustakaan."
+    ],
+    slideKicker: 'BAGIAN 02 • BAB I (1.2–1.4): TUJUAN, 4 FASILITAS & KEUNGGULAN KARYA',
+    slideTitle: '4 Fasilitas Aktif, Ketentuan Operasional & Keunggulan Karya',
+    slideHtml: `
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="room-mini-card">
+          <img src="../public/images/rooms/auditorium/auditorium2.jpg" onerror="this.src='screenshots/hasil_informasi_fasilitas.png'" alt="Auditorium">
+          <div class="room-mini-body">
+            <span class="room-code-pill">AUD-01</span>
+            <div style="font-weight:800;font-size:13px;">Auditorium</div>
+            <ul style="margin-left:14px;font-size:11px;color:#475569;line-height:1.45;">
+              <li>Kapasitas: <strong>72 orang</strong></li>
+              <li>Seminar, workshop, bedah buku</li>
+              <li>Buka: Senin–Minggu</li>
+            </ul>
+          </div>
+        </div>
+        <div class="room-mini-card">
+          <img src="../public/images/gedung-perpus-bogor-real.jpg" onerror="this.src='screenshots/hasil_informasi_fasilitas.png'" alt="Lobi Luar">
+          <div class="room-mini-body">
+            <span class="room-code-pill">LOB-01</span>
+            <div style="font-weight:800;font-size:13px;">Lobi Luar</div>
+            <ul style="margin-left:14px;font-size:11px;color:#475569;line-height:1.45;">
+              <li>Kapasitas: <strong>50 orang</strong></li>
+              <li>Pameran terbuka &amp; bazar</li>
+              <li>Buka: Senin–Minggu</li>
+            </ul>
+          </div>
+        </div>
+        <div class="room-mini-card">
+          <img src="../public/images/rooms/multimedia/multimedia1.jpeg" onerror="this.src='screenshots/hasil_informasi_fasilitas.png'" alt="Multimedia">
+          <div class="room-mini-body">
+            <span class="room-code-pill">RMM-01</span>
+            <div style="font-weight:800;font-size:13px;">Ruang Multimedia</div>
+            <ul style="margin-left:14px;font-size:11px;color:#475569;line-height:1.45;">
+              <li>Kapasitas: <strong>30 orang</strong></li>
+              <li>Pelatihan komputer &amp; kelas IT</li>
+              <li>Buka: Senin–Kamis</li>
+            </ul>
+          </div>
+        </div>
+        <div class="room-mini-card">
+          <img src="../public/images/rooms/rapat/ruangrapat1.jpg" onerror="this.src='screenshots/hasil_informasi_fasilitas.png'" alt="Ruang Rapat">
+          <div class="room-mini-body">
+            <span class="room-code-pill">RRP-01</span>
+            <div style="font-weight:800;font-size:13px;">Ruang Rapat</div>
+            <ul style="margin-left:14px;font-size:11px;color:#475569;line-height:1.45;">
+              <li>Kapasitas: <strong>16 orang</strong></li>
+              <li>Rapat koordinasi &amp; diskusi</li>
+              <li>Buka: Senin–Kamis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="info-card highlight">
+          <div class="card-title">Ketentuan &amp; 4 Keunggulan Karya (Bab 1.4)</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.52;">
+            <li><strong>Jam Layanan:</strong> 08:00–15:00 WIB (istirahat 12:00–13:00 WIB).</li>
+            <li><strong>Libur Rutin:</strong> Jumat tutup perawatan gedung.</li>
+            <li><strong>Akhir Pekan:</strong> Khusus <code>AUD-01</code> &amp; <code>LOB-01</code>.</li>
+            <li><strong>Katalog Terstruktur:</strong> Nama, lantai, foto, &amp; perlengkapan.</li>
+            <li><strong>Durasi Fleksibel:</strong> <em>Custom</em> per jam atau <em>Full Day</em> + surat opsional.</li>
+            <li><strong>Cek Slot Otomatis:</strong> Anti-bentrok (selaras Kurnia &amp; Maslihah, 2025).</li>
+            <li><strong>RBAC Terpusat:</strong> Pemohon, Admin verifikator, &amp; Super Admin.</li>
+          </ul>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/hasil_informasi_fasilitas.png')">
+          <img src="screenshots/hasil_informasi_fasilitas.png" style="height:185px;" alt="Katalog Fasilitas">
+          <div class="shot-cap"><span>Gambar 2.6. Katalog 4 Fasilitas di Website</span><span>Klik Perbesar</span></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 2,
+    code: '03',
+    name: 'Doctor',
+    role: 'Analis Sistem',
+    topicShort: 'Waterfall & Diagram',
+    building: 'Klinik Analisis',
+    x: 538, y: 232,
+    standX: 538, standY: 277,
+    spriteSrc: null,
+    portraitSrc: 'assets/hm/Doctor_portrait_FoMT_.png',
+    moodIcon: '🩺',
+    dialogues: [
+      "Halo, Pete. Proses pengembangan sistem ini mengikuti metode Waterfall secara berurutan, dimulai dari analisis kebutuhan hingga pemeliharaan.",
+      "Pada tahap perancangan alur kerja, kami menyusun Flowchart Reservasi, Activity Diagram tiga aktor, dan Use Case Diagram agar setiap aturan validasi jelas sebelum ditulis ke kode."
+    ],
+    slideKicker: 'BAGIAN 03 • BAB II (2.1.1–2.1.2.A): WATERFALL & PERANCANGAN ALUR',
+    slideTitle: 'Tahapan Waterfall, Analisis Kebutuhan & Diagram Alur Sistem',
+    slideHtml: `
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="info-card highlight">
+          <div class="card-title">5 Tahap Metode Waterfall (Bab 2.1)</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.5;">
+            <li><strong>1. Analisis Kebutuhan:</strong> Observasi alur WA/Excel &amp; aturan jam instansi.</li>
+            <li><strong>2. Perancangan Sistem:</strong> Flowchart, Activity, Use Case, ERD, &amp; RBAC.</li>
+            <li><strong>3. Implementasi:</strong> Frontend Blade/JS, backend Laravel, DB MySQL.</li>
+            <li><strong>4. Pengujian:</strong> PHPUnit (12 Unit Test &amp; 67 Feature Test).</li>
+            <li><strong>5. Pemeliharaan:</strong> Perbaikan bug, GitHub versioning, &amp; rencana operasi.</li>
+          </ul>
+        </div>
+        <div class="info-card green">
+          <div class="card-title">Fokus Perancangan Alur (Bab 2.1.2.A)</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.5;">
+            <li><strong>Flowchart:</strong> Cek login &rarr; cek hari/jam/jeda &rarr; cek bentrok &rarr; <code>BKG-*</code>.</li>
+            <li><strong>Activity Diagram:</strong> 3 <em>swimlane</em> (Pelanggan, Sistem Laravel, Admin).</li>
+            <li><strong>Use Case Diagram:</strong> 4 aktor (Tamu, Pelanggan, Admin, Super Admin).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="shot-card contain" onclick="openLightbox('diagrams/gambar_2_1_flowchart_reservasi.png')">
+          <img src="diagrams/gambar_2_1_flowchart_reservasi.png" style="height:170px;" alt="Flowchart Proses Reservasi">
+          <div class="shot-cap"><span>Gambar 2.1 Flowchart</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card contain" onclick="openLightbox('diagrams/gambar_2_2_activity_diagram.png')">
+          <img src="diagrams/gambar_2_2_activity_diagram.png" style="height:170px;" alt="Activity Diagram">
+          <div class="shot-cap"><span>Gambar 2.2 Activity</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card contain" onclick="openLightbox('diagrams/gambar_2_3_use_case_diagram.png')">
+          <img src="diagrams/gambar_2_3_use_case_diagram.png" style="height:170px;" alt="Use Case Diagram">
+          <div class="shot-cap"><span>Gambar 2.3 Use Case</span><span>Perbesar</span></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 3,
+    code: '04',
+    name: 'Gotz',
+    role: 'Arsitek Database & Teknis',
+    topicShort: 'ERD, 8 Tabel & Tools',
+    building: 'Bengkel Sistem',
+    x: 742, y: 232,
+    standX: 742, standY: 277,
+    spriteSrc: 'assets/hm/GotzFoMT_Model.png',
+    portraitSrc: 'assets/hm/Gotz_portrait_FoMT_.png',
+    moodIcon: '🔨',
+    dialogues: [
+      "Halo, Pete. Di bengkel teknis ini kami merancang basis data MySQL booking_perpus dengan delapan tabel inti yang saling terhubung lewat Primary Key terstruktur.",
+      "Untuk pembangunannya, tim memadukan HTML/CSS/JavaScript di frontend, Laravel PHP di backend, Antigravity sebagai code editor, serta Git v2.53.0 dan GitHub."
+    ],
+    slideKicker: 'BAGIAN 04 • BAB II (2.1.2.B & 2.2): BASIS DATA 8 TABEL & TEKNOLOGI',
+    slideTitle: 'Perancangan ERD, 8 Tabel MySQL (booking_perpus) & Tools Sistem',
+    slideHtml: `
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="shot-card contain" onclick="openLightbox('diagrams/gambar_2_4_erd.png')">
+            <img src="diagrams/gambar_2_4_erd.png" style="height:132px;" alt="ERD Basis Data">
+            <div class="shot-cap"><span>Gambar 2.4 ERD Basis Data <code>booking_perpus</code></span><span>Perbesar</span></div>
+          </div>
+          <table class="hm-table" style="font-size:11.3px;">
+            <thead><tr><th>Lapisan / Alat</th><th>Teknologi (Bab 2.2)</th><th>Fungsi Utama</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Frontend</strong></td><td>HTML5, CSS3, JS, Blade</td><td>Tampilan, form, cek slot Fetch API.</td></tr>
+              <tr><td><strong>Backend</strong></td><td>PHP &amp; Laravel</td><td>Routing, RBAC, <code>BookingScheduleService</code>.</td></tr>
+              <tr><td><strong>Database</strong></td><td>MySQL (<code>pdo_mysql</code>)</td><td><code>utf8mb4_unicode_ci</code>, SQL strict, Eloquent ORM.</td></tr>
+              <tr><td><strong>Editor &amp; VCS</strong></td><td>Antigravity, Git 2.53, GitHub</td><td>Coding terpusat, artisan/PHPUnit, repo <code>booking-perpus</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">8 Tabel Inti MySQL <code>booking_perpus</code> (Tabel 2.1–2.8)</div>
+          <ol style="margin-left:18px;font-size:11.6px;color:#334155;line-height:1.58;">
+            <li><code>users</code> (PK: <code>user_id</code> / <code>USR-*</code>) &mdash; Akun pemohon, Google ID, &amp; staf.</li>
+            <li><code>facility_categories</code> (PK: <code>category_code</code>) &mdash; Kategori fasilitas.</li>
+            <li><code>rooms</code> (PK: <code>room_code</code>) &mdash; Data 4 ruangan &amp; kapasitas.</li>
+            <li><code>bookings</code> (PK: <code>booking_code</code>) &mdash; Transaksi &amp; verifikasi.</li>
+            <li><code>booking_status_logs</code> (PK: <code>log_id</code>) &mdash; Log perubahan status.</li>
+            <li><code>chat_conversations</code> (PK: <code>conversation_id</code>) &mdash; Sesi Live Chat.</li>
+            <li><code>chat_messages</code> (PK: <code>message_id</code>) &mdash; Isi pesan &amp; status <code>is_read</code>.</li>
+            <li><code>password_reset_tokens</code> (PK: <code>email</code>) &mdash; Token OTP sandi.</li>
+          </ol>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 4,
+    code: '05',
+    name: 'Harris',
+    role: 'Petugas Keamanan',
+    topicShort: 'Hak Akses RBAC',
+    building: 'Pos Keamanan',
+    x: 946, y: 232,
+    standX: 946, standY: 277,
+    spriteSrc: 'assets/hm/HarrisFoMT_Model.png',
+    portraitSrc: 'assets/hm/Harris_portrait_FoMT_.png',
+    moodIcon: '🛡️',
+    dialogues: [
+      "Pagi, Pete. Keamanan sistem dijaga dengan pembagian hak akses berbasis peran atau Role-Based Access Control untuk empat kelompok pengguna.",
+      "Setiap fitur punya batasan jelas: login pegawai dilindungi Google reCAPTCHA, reset sandi memakai OTP 10 menit, dan kelola akun admin khusus untuk Super Admin."
+    ],
+    slideKicker: 'BAGIAN 05 • BAB II (2.1.2.C): PEMBAGIAN HAK AKSES PENGGUNA',
+    slideTitle: 'Matriks Hak Akses (RBAC 4 Peran) & Mekanisme Pengamanan',
+    slideHtml: `
+      <table class="hm-table" style="margin-bottom:12px;font-size:11.6px;">
+        <thead>
+          <tr><th>Kelompok Modul / Fitur (Tabel 2.9)</th><th>Tamu</th><th>Pelanggan</th><th>Admin</th><th>Super Admin</th><th>Kontrol Akses</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Beranda, Katalog &amp; Cek Slot (<code>/api/room-slots</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Terbuka publik</td></tr>
+          <tr><td>Cek Status, Riwayat &amp; Cetak Bukti</td><td>Ya*</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Cari kode / <code>localStorage</code></td></tr>
+          <tr><td>Registrasi, Google OAuth &amp; Reset OTP</td><td>Ya</td><td>Ya</td><td>Dialihkan</td><td>Dialihkan</td><td>OTP 6-digit (10 menit)</td></tr>
+          <tr><td>Ajukan Reservasi, Profil &amp; Live Chat</td><td>Tidak</td><td>Ya</td><td>—</td><td>—</td><td>Wajib login (<code>auth</code>)</td></tr>
+          <tr><td>Login Pegawai, Dashboard, Verifikasi, Chat, PDF &amp; Ruang</td><td>Tidak</td><td>Ditolak</td><td>Ya</td><td>Ya</td><td><code>EnsureAdmin</code> &amp; reCAPTCHA</td></tr>
+          <tr><td>Kelola Anggota Admin &amp; Role RBAC (<code>/admin/users</code>)</td><td>Tidak</td><td>Tidak</td><td>Tidak</td><td><strong>Ya</strong></td><td><code>checkSuperAdmin()</code></td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2">
+        <div class="info-card amber">
+          <div class="card-title">Kontrol Keamanan Akun</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#78350f;line-height:1.52;">
+            <li><strong>Login Pegawai:</strong> Wajib lolos <strong>Google reCAPTCHA</strong>.</li>
+            <li><strong>Reset Sandi:</strong> OTP 6-digit via email (berlaku 10 menit).</li>
+            <li><strong>Middleware:</strong> Blokir akses lintas peran secara otomatis.</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">Audit &amp; Tanggung Jawab Data</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.52;">
+            <li>Verifikasi mencatat <code>verified_by</code> &amp; <code>verified_at</code>.</li>
+            <li>Setiap ubah status masuk tabel <code>booking_status_logs</code>.</li>
+            <li>Hanya <strong>Super Admin</strong> dapat tambah/ubah/hapus akun admin.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 5,
+    code: '06',
+    name: 'Zack',
+    role: 'Koordinator AI Dev',
+    topicShort: 'Pemanfaatan AI',
+    building: 'Lab AI Dev',
+    x: 1150, y: 232,
+    standX: 1150, standY: 277,
+    spriteSrc: null,
+    portraitSrc: 'assets/hm/Zack_portrait_FoMT_.png',
+    moodIcon: '🤖',
+    dialogues: [
+      "Yo, Pete! Dalam pembangunan aplikasi ini, tim juga memanfaatkan tiga layanan AI—ChatGPT, Claude Sonnet 4.6, dan Gemini 3.8 Flash—sebagai asisten kerja.",
+      "Meski dibantu AI mulai dari analisis hingga skenario uji, setiap keluaran selalu diperiksa ulang oleh tim pengembang lalu diverifikasi lewat 79 kasus uji PHPUnit."
+    ],
+    slideKicker: 'BAGIAN 06 • BAB II (2.3): PEMANFAATAN AI DALAM PEMBANGUNAN',
+    slideTitle: 'Integrasi ChatGPT, Claude Sonnet 4.6 & Gemini 3.8 Flash Serta Evaluasi Tim',
+    slideHtml: `
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="info-card highlight">
+          <div class="card-title">1. ChatGPT (OpenAI)</div>
+          <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.5;">
+            <li>Eksplorasi kebutuhan sistem.</li>
+            <li>Masukan rancangan &amp; alur aplikasi.</li>
+            <li>Penjelasan konsep &amp; dokumentasi teknis.</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">2. Claude Sonnet 4.6</div>
+          <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.5;">
+            <li>Analisis struktur kode proyek.</li>
+            <li>Penyempurnaan fitur backend Laravel.</li>
+            <li>Deteksi potensi bug &amp; logika keliru.</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">3. Gemini 3.8 Flash</div>
+          <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.5;">
+            <li>Analisis berkas frontend &amp; backend.</li>
+            <li>Alternatif implementasi fitur.</li>
+            <li>Penyusunan skenario &amp; test case.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="info-card green">
+          <div class="card-title">Penerapan di Tahapan Waterfall (Bab 2.3.2–2.3.3)</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.52;">
+            <li><strong>Analisis &amp; Desain:</strong> Evaluasi alur, ERD, &amp; matriks RBAC.</li>
+            <li><strong>Implementasi:</strong> Penyusunan &amp; rapikan kode Laravel/Blade/JS.</li>
+            <li><strong>Troubleshooting:</strong> Solusi cepat saat menemukan error.</li>
+            <li><strong>Pengujian:</strong> Perancangan kasus uji valid &amp; invalid PHPUnit.</li>
+          </ul>
+        </div>
+        <div class="info-card amber">
+          <div class="card-title">Evaluasi &amp; Verifikasi Akhir (Bab 2.3.4)</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#78350f;line-height:1.52;">
+            <li>Keluaran AI <strong>tidak langsung dipakai mentah</strong>.</li>
+            <li>Tim memeriksa logika, struktur kode, &amp; dampak antarfirur.</li>
+            <li>Diuji lewat <strong>79 kasus uji / 324 assertions PHPUnit</strong>.</li>
+            <li>Tanggung jawab kualitas akhir tetap di tim pengembang.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 6,
+    code: '07',
+    name: 'Elli',
+    role: 'Petugas Pelayanan',
+    topicShort: 'Antarmuka Pelanggan',
+    building: 'Loket Pelanggan',
+    x: 1150, y: 546,
+    standX: 1150, standY: 596,
+    spriteSrc: 'assets/hm/ElliFoMT_Model.png',
+    portraitSrc: 'assets/hm/Elli_portrait_FoMT_.png',
+    moodIcon: '💌',
+    dialogues: [
+      "Selamat datang di loket layanan, Pete. Pengunjung dapat menjelajahi beranda, melihat katalog fasilitas, serta mengecek ketersediaan jadwal melalui indikator warna secara langsung.",
+      "Setelah masuk dengan email atau Google OAuth, formulir reservasi otomatis mengisi identitas pemohon sehingga pengajuan jauh lebih praktis."
+    ],
+    slideKicker: 'BAGIAN 07 • BAB II (2.1.3 & 2.4.1–2.4.2): IMPLEMENTASI SISI PELANGGAN',
+    slideTitle: 'Hasil Antarmuka: Beranda, Login/Registrasi, Cek Jadwal & Form Reservasi',
+    slideHtml: `
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="shot-card" onclick="openLightbox('screenshots/gambar_2_5_halaman_utama.png')">
+          <img src="screenshots/gambar_2_5_halaman_utama.png" alt="Halaman Utama">
+          <div class="shot-cap"><span>2.5 Halaman Utama</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/hasil_login_pelanggan.png')">
+          <img src="screenshots/hasil_login_pelanggan.png" alt="Login & Registrasi">
+          <div class="shot-cap"><span>2.7 Login &amp; OAuth</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/hasil_ketersediaan_jadwal.png')">
+          <img src="screenshots/hasil_ketersediaan_jadwal.png" alt="Cek Ketersediaan Jadwal">
+          <div class="shot-cap"><span>2.9 Cek Ketersediaan</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/gambar_2_6_formulir_reservasi.png')">
+          <img src="screenshots/gambar_2_6_formulir_reservasi.png" alt="Formulir Reservasi">
+          <div class="shot-cap"><span>2.8 Form Reservasi</span><span>Perbesar</span></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="info-card green">
+          <div class="card-title">Indikator Warna Jadwal (<code>/api/room-slots</code>)</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.5;">
+            <li><strong>Hijau:</strong> Jam kosong / siap dipesan.</li>
+            <li><strong>Kuning:</strong> Menunggu verifikasi admin.</li>
+            <li><strong>Merah:</strong> Sudah disetujui (terisi).</li>
+            <li><strong>Abu-abu:</strong> Jeda istirahat (12:00–13:00) atau libur.</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">Alur Pemohon &amp; Bukti Reservasi</div>
+          <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.5;">
+            <li>Daftar/login via email atau <strong>Google OAuth</strong> (+ OTP reset).</li>
+            <li>Data profil (nama, NIM/NIP, WA, email) terisi otomatis.</li>
+            <li>Pilih <em>Custom</em> atau <em>Full Day</em> &amp; unggah surat opsional.</li>
+            <li>Terbit kode <code>BKG-*</code>, cek di <code>/riwayat</code>, cetak <code>/booking/cetak</code>.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 7,
+    code: '08',
+    name: 'Ann',
+    role: 'Admin Operasional',
+    topicShort: 'Panel Admin & Laporan',
+    building: 'Kantor Admin',
+    x: 946, y: 546,
+    standX: 946, standY: 596,
+    spriteSrc: 'assets/hm/AnnFoMT_Model.png',
+    portraitSrc: 'assets/hm/Ann_portrait_FoMT_.png',
+    moodIcon: '📋',
+    dialogues: [
+      "Hai, Pete. Dari sisi pengelola, seluruh pengajuan masuk ke antrean dashboard admin untuk diperiksa keperluannya sebelum disetujui atau ditolak.",
+      "Kami juga bisa melayani konsultasi melalui Live Chat, Super Admin mengatur akun petugas, dan rekap statistik siap dicetak menjadi laporan PDF."
+    ],
+    slideKicker: 'BAGIAN 08 • BAB II (2.4.2): HASIL IMPLEMENTASI PANEL PENGELOLA',
+    slideTitle: 'Verifikasi Pengajuan, Live Chat, Dashboard Super Admin & Laporan PDF',
+    slideHtml: `
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="shot-card" onclick="openLightbox('screenshots/hasil_verifikasi_admin.png')">
+          <img src="screenshots/hasil_verifikasi_admin.png" style="height:118px;" alt="Kelola & Verifikasi">
+          <div class="shot-cap"><span>2.10 Verifikasi Reservasi</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/hasil_live_chat.png')">
+          <img src="screenshots/hasil_live_chat.png" style="height:118px;" alt="Live Chat">
+          <div class="shot-cap"><span>2.11 Live Chat Admin</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/gambar_2_7_dashboard_admin.png')">
+          <img src="screenshots/gambar_2_7_dashboard_admin.png" style="height:118px;" alt="Dashboard Admin">
+          <div class="shot-cap"><span>2.12 Dashboard Admin</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/gambar_2_8_dashboard_super_admin.png')">
+          <img src="screenshots/gambar_2_8_dashboard_super_admin.png" style="height:118px;" alt="Dashboard Super Admin">
+          <div class="shot-cap"><span>2.12 Dashboard Super Admin</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/gambar_2_8b_kelola_admin_super_admin.png')">
+          <img src="screenshots/gambar_2_8b_kelola_admin_super_admin.png" style="height:118px;" alt="Kelola Anggota Admin">
+          <div class="shot-cap"><span>2.13 Kelola Anggota Admin</span><span>Perbesar</span></div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('screenshots/hasil_statistik_laporan.png')">
+          <img src="screenshots/hasil_statistik_laporan.png" style="height:118px;" alt="Statistik & Laporan">
+          <div class="shot-cap"><span>2.14 Statistik &amp; Laporan PDF</span><span>Perbesar</span></div>
+        </div>
+      </div>
+      <div class="info-card highlight">
+        <div class="grid-2" style="gap:10px;">
+          <ul style="margin-left:18px;font-size:11.6px;color:#334155;line-height:1.48;">
+            <li><strong>Verifikasi Anti-Bentrok:</strong> Cek ulang bentrok final sebelum ubah status ke <code>disetujui</code>.</li>
+            <li><strong>Live Chat Terpadu:</strong> Inbox pesan pelanggan &amp; admin lengkap dengan penanda <code>is_read</code>.</li>
+          </ul>
+          <ul style="margin-left:18px;font-size:11.6px;color:#334155;line-height:1.48;">
+            <li><strong>Kelola Staf (Super Admin):</strong> Tambah, ubah, dan atur hak akses Admin/Petugas.</li>
+            <li><strong>Laporan PDF:</strong> Filter harian, mingguan, bulanan, tahunan, &amp; rentang khusus.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 8,
+    code: '09',
+    name: 'Popuri',
+    role: 'QA & Pemeliharaan',
+    topicShort: 'PHPUnit & Pemeliharaan',
+    building: 'Taman QA',
+    x: 742, y: 546,
+    standX: 742, standY: 596,
+    spriteSrc: 'assets/hm/PopuriFoMT_Model.png',
+    portraitSrc: 'assets/hm/Popuri_portrait_FoMT_.png',
+    moodIcon: '🧪',
+    dialogues: [
+      "Halo, Pete. Pada tahap pengujian dengan PHPUnit, ke-12 Unit Test dan 67 Feature Test berhasil lulus dengan total 324 assertions dalam 5,82 detik.",
+      "Selain mencatat batasan pengujian saat ini, kami juga menyusun langkah pemeliharaan perangkat lunak, perangkat keras, hingga rencana pemantauan pasca-implementasi."
+    ],
+    slideKicker: 'BAGIAN 09 • BAB II (2.1.4 & 2.1.5): PENGUJIAN PHPUNIT & PEMELIHARAAN',
+    slideTitle: 'Hasil Pengujian PHPUnit (79 Tests), Batasan Uji & Pemeliharaan Sistem',
+    slideHtml: `
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="info-card green">
+          <div class="stat-num" style="color:#15803d;">12 Tests</div>
+          <ul style="margin-left:16px;font-size:11.4px;color:#334155;line-height:1.45;">
+            <li><strong>53 assertions</strong> (0,99 detik)</li>
+            <li>Validasi jadwal, jeda, Jumat, akhir pekan</li>
+            <li><code>hasTimeOverlap()</code> &amp; rule <code>Recaptcha</code></li>
+          </ul>
+        </div>
+        <div class="info-card green">
+          <div class="stat-num" style="color:#15803d;">67 Tests</div>
+          <ul style="margin-left:16px;font-size:11.4px;color:#334155;line-height:1.45;">
+            <li><strong>271 assertions</strong> (6,99 detik)</li>
+            <li>Auth/OAuth, booking, slot API 422</li>
+            <li>Verifikasi, RBAC, chat, KPI, &amp; laporan</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="stat-num">79 / 324</div>
+          <ul style="margin-left:16px;font-size:11.4px;color:#334155;line-height:1.45;">
+            <li>Total eksekusi: <strong>5,82 detik</strong></li>
+            <li>Status: <strong>100% Lulus</strong></li>
+            <li>0 skipped, 0 incomplete</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="info-card amber">
+          <div class="card-title">Batasan Pengujian (Bab 2.1.4.C)</div>
+          <ul style="margin-left:18px;font-size:11.6px;color:#78350f;line-height:1.52;">
+            <li>Layanan luar pakai mock (<code>Mockery</code>, <code>Http::fake()</code>, mailer <code>array</code>).</li>
+            <li>Belum mengukur persentase <em>code coverage</em>.</li>
+            <li>Belum uji otomatis penuh reset sandi &amp; UI JavaScript/<code>localStorage</code>.</li>
+            <li>Belum uji konkurensi pemesanan bersamaan.</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">Pemeliharaan Sistem (Bab 2.1.5)</div>
+          <ul style="margin-left:18px;font-size:11.6px;color:#334155;line-height:1.52;">
+            <li><strong>Perangkat Lunak:</strong> Perbaikan bug, update aturan, versioning Git/GitHub.</li>
+            <li><strong>Perangkat Keras:</strong> Perawatan mesin lokal, storage, &amp; jaringan.</li>
+            <li><strong>Pasca-Implementasi:</strong> Monitoring kinerja &amp; backup database rutin.</li>
+            <li>Pembaruan keamanan &amp; penyesuaian fitur sesuai evaluasi.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 9,
+    code: '10',
+    name: 'Karen',
+    role: 'Desainer Visual & Branding',
+    topicShort: 'Visual & Warna (Kreatif)',
+    building: 'Galeri Visual',
+    x: 538, y: 546,
+    standX: 538, standY: 596,
+    spriteSrc: 'assets/hm/KarenFoMT_Model.png',
+    portraitSrc: 'assets/hm/Karen_portrait_FoMT_.png',
+    moodIcon: '🎨',
+    dialogues: [
+      "Hai, Pete. Di luar materi makalah teknis, untuk mata kuliah Digital Creative kami merancang identitas visual bernama Modern Civic Design System.",
+      "Palet warna Royal Blue, Emerald, Amber, Rose, serta Light & Dark Mode dipakai agar warga langsung menangkap status jadwal tanpa bingung."
+    ],
+    slideKicker: 'BAGIAN 10 • MATERI TAMBAHAN DIGITAL CREATIVE: IDENTITAS VISUAL & WARNA',
+    slideTitle: 'Konsep Visual Civic, Palet Warna Semantik, Tipografi & Mode Gelap',
+    slideHtml: `
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="info-card">
+          <div class="card-title">Palet Warna Semantik (<code>public/css/style.css</code>)</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px;">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;">
+              <span style="width:26px;height:26px;border-radius:6px;background:#2563eb;display:inline-block;flex-shrink:0;"></span>
+              <div style="font-size:11.5px;"><strong>Royal Blue</strong><br><code>#2563eb</code> (Aksi &amp; CTA)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;">
+              <span style="width:26px;height:26px;border-radius:6px;background:#0f172a;display:inline-block;flex-shrink:0;"></span>
+              <div style="font-size:11.5px;"><strong>Deep Navy</strong><br><code>#0f172a</code> / Dark <code>#0b0f19</code></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;">
+              <span style="width:26px;height:26px;border-radius:6px;background:#16a34a;display:inline-block;flex-shrink:0;"></span>
+              <div style="font-size:11.5px;"><strong>Emerald</strong><br><code>#16a34a</code> (Kosong / Setuju)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;">
+              <span style="width:26px;height:26px;border-radius:6px;background:#d97706;display:inline-block;flex-shrink:0;"></span>
+              <div style="font-size:11.5px;"><strong>Amber</strong><br><code>#d97706</code> (Menunggu / Jeda)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;">
+              <span style="width:26px;height:26px;border-radius:6px;background:#e11d48;display:inline-block;flex-shrink:0;"></span>
+              <div style="font-size:11.5px;"><strong>Rose</strong><br><code>#e11d48</code> (Penuh / Tolak)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;">
+              <span style="width:26px;height:26px;border-radius:6px;background:#0284c7;display:inline-block;flex-shrink:0;"></span>
+              <div style="font-size:11.5px;"><strong>Cyan Info</strong><br><code>#0284c7</code> (Kalender &amp; Chat)</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card highlight">
+          <div class="card-title">Tipografi &amp; Elemen Visual Publik</div>
+          <ul style="margin-left:18px;font-size:12px;color:#334155;line-height:1.58;">
+            <li><strong>Konsep:</strong> <em>Modern Civic Design System</em> (resmi tapi ramah warga).</li>
+            <li><strong>Font Utama:</strong> <em>Plus Jakarta Sans</em> (tajam di desktop &amp; ponsel).</li>
+            <li><strong>Dual Theme:</strong> Mendukung mode terang &amp; mode gelap instan.</li>
+            <li><strong>Foto Asli:</strong> Menggunakan foto gedung &amp; ruangan asli Kota Bogor.</li>
+            <li><strong>Kode Warna Intuitif:</strong> Status jadwal terbaca sekilas sebelum daftar.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-card amber">
+        <div class="card-title">Tujuan Kreatif Identitas Visual</div>
+        <ul style="margin-left:18px;font-size:12px;color:#78350f;line-height:1.5;">
+          <li>Mengubah kesan kaku portal kedinasan menjadi layanan digital modern.</li>
+          <li>Mengurangi salah pilih jadwal lewat pembedaan warna status yang konsisten.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 10,
+    code: '11',
+    name: 'Gray',
+    role: 'Desainer UI/UX & Media Kreatif',
+    topicShort: 'UI/UX & Media Promosi',
+    building: 'Studio UI/UX',
+    x: 334, y: 546,
+    standX: 334, standY: 596,
+    spriteSrc: null,
+    portraitSrc: 'assets/hm/Gray_portrait_FoMT_.png',
+    moodIcon: '✏️',
+    dialogues: [
+      "Halo, Pete. Selain website utama, sisi Digital Creative kami mencakup perancangan UI/UX berbasis Code-First langsung di kode Laravel.",
+      "Kami juga memproduksi ekosistem media publikasi lengkap—Poster, Flyer dua sisi, Manual Book, serta konsep presentasi interaktif ala Harvest Moon ini."
+    ],
+    slideKicker: 'BAGIAN 11 • MATERI TAMBAHAN DIGITAL CREATIVE: UI/UX & EKOSISTEM MEDIA',
+    slideTitle: 'Code-First UI/UX, Paket Media Promosi & Storytelling Presentasi',
+    slideHtml: `
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="info-card highlight">
+          <div class="card-title">1. Code-First UI/UX</div>
+          <ul style="margin-left:16px;font-size:11.8px;color:#334155;line-height:1.52;">
+            <li>Didesain langsung di Laravel Blade, CSS3, &amp; JS.</li>
+            <li>Responsif desktop &amp; layar ponsel.</li>
+            <li>Modal reservasi &amp; kalender 7 hari teruji langsung.</li>
+          </ul>
+        </div>
+        <div class="info-card green">
+          <div class="card-title">2. Paket Media Sosialisasi</div>
+          <ul style="margin-left:16px;font-size:11.8px;color:#334155;line-height:1.52;">
+            <li><strong>Poster Layanan:</strong> Info ringkas &amp; ajakan akses web.</li>
+            <li><strong>Flyer 2 Sisi:</strong> Katalog 4 ruangan + panduan SOP.</li>
+            <li><strong>Manual Book:</strong> Panduan penggunaan siap cetak PDF.</li>
+          </ul>
+        </div>
+        <div class="info-card amber">
+          <div class="card-title">3. Storytelling Harvest Moon</div>
+          <ul style="margin-left:16px;font-size:11.8px;color:#78350f;line-height:1.52;">
+            <li>Konsep game desa interaktif untuk audiens.</li>
+            <li>Protagonis <strong>Pete</strong> menyapa 12 warga pembicara.</li>
+            <li>Membahas teknis &amp; kreatif secara ringan dan visual.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+        <div style="font-size:12.2px;color:#334155;">
+          <strong>Karya Pendukung di Folder <code>presentation/</code>:</strong> Siap dibuka langsung di browser &amp; dicetak ke PDF.
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="POSTER.html" target="_blank" class="hm-btn">Buka Poster</a>
+          <a href="FLYER.html" target="_blank" class="hm-btn">Buka Flyer 2 Sisi</a>
+          <a href="MANUAL_BOOK.html" target="_blank" class="hm-btn blue">Buka Manual Book</a>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 11,
+    code: '12',
+    name: 'Dewi Panen',
+    role: 'Penutup Presentasi',
+    topicShort: 'Kesimpulan & Saran',
+    building: 'Mata Air Suci',
+    x: 130, y: 546,
+    standX: 130, standY: 596,
+    spriteSrc: null,
+    portraitSrc: 'assets/hm/Harvest_Goddess_portrait_FoMT_.png',
+    moodIcon: '✨',
+    dialogues: [
+      "Tadaa! Seluruh 12 pos dari Bab I hingga Bab II makalah serta aspek Digital Creative telah kamu kunjungi dengan lengkap, Pete.",
+      "Sebagai penutup, aplikasi siap pada lingkungan pengembangan lokal (pre-deployment) dengan 79 uji PHPUnit lulus, dan siap melangkah ke tahap deployment serta UAT bersama instansi."
+    ],
+    slideKicker: 'BAGIAN 12 • BAB II (2.4.3) & PENUTUP: STATUS, KESIMPULAN & SARAN',
+    slideTitle: 'Status Pengembangan (Pre-Deployment), Kesimpulan & Saran',
+    slideHtml: `
+      <div class="info-card highlight" style="margin-bottom:10px;">
+        <div class="card-title">Status Aplikasi Saat Ini (Bab 2.4.3)</div>
+        <div class="grid-3" style="gap:8px;">
+          <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.45;">
+            <li>Tahap: <strong>Pre-Deployment (Lokal)</strong></li>
+            <li>Fitur publik &amp; admin: <strong>Selesai</strong></li>
+          </ul>
+          <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.45;">
+            <li>Database MySQL 3NF: <strong>8 tabel siap</strong></li>
+            <li>PHPUnit: <strong>79 test / 324 assert lulus</strong></li>
+          </ul>
+          <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.45;">
+            <li>Media promosi: <strong>Poster, Flyer, Manual</strong></li>
+            <li>Server produksi: <strong>Tahap selanjutnya</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="info-card green">
+          <div class="card-title">Kesimpulan</div>
+          <ul style="margin-left:18px;font-size:11.6px;color:#334155;line-height:1.5;">
+            <li>Mengganti alur manual WA/Excel menjadi sistem web terintegrasi.</li>
+            <li>Melayani 4 ruangan gratis dengan opsi durasi <em>Custom</em> &amp; <em>Full Day</em>.</li>
+            <li>Validasi jadwal otomatis cegah bentrok saat pengajuan &amp; verifikasi.</li>
+            <li>Basis data 8 tabel &amp; RBAC 4 peran teruji via 79 skenario PHPUnit.</li>
+            <li>Aspek Digital Creative memperkuat tampilan, media cetak, &amp; edukasi.</li>
+          </ul>
+        </div>
+        <div class="info-card amber">
+          <div class="card-title">Saran &amp; Rencana Tindak Lanjut</div>
+          <ul style="margin-left:18px;font-size:11.6px;color:#78350f;line-height:1.5;">
+            <li><strong>Deployment Produksi:</strong> Siapkan VPS/hosting, domain resmi, &amp; HTTPS.</li>
+            <li><strong>Aktivasi Kredensial:</strong> Hubungkan SMTP OTP, Google OAuth, &amp; reCAPTCHA asli.</li>
+            <li><strong>Perluasan Uji:</strong> Tambah <em>code coverage</em>, uji UI JS, &amp; uji konkurensi.</li>
+            <li><strong>UAT Instansi:</strong> Uji coba langsung bersama petugas Perpustakaan Kota Bogor.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-card" style="background:#fffbeb;border-color:#d97706;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:14px;font-weight:900;color:#78350f;">Sesi Demo Program Web &amp; Tanya Jawab</div>
+            <div style="font-size:11.8px;color:#92400e;">Alur demo: <strong>Beranda &amp; Cek Slot &rarr; Pengajuan Pelanggan &rarr; Verifikasi &amp; Live Chat Admin &rarr; Bukti &amp; Laporan</strong>.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="hm-btn green" onclick="openDemoModal()">🌐 Buka Demo Web &amp; Akun Uji</button>
+            <a href="MANUAL_BOOK.html" target="_blank" class="hm-btn blue">Manual Book</a>
+            <a href="FLYER.html" target="_blank" class="hm-btn">Flyer</a>
+            <a href="POSTER.html" target="_blank" class="hm-btn">Poster</a>
+          </div>
+        </div>
+      </div>
+    `
+  }
+];
+
+/* ==========================================================================
+   2. WEB AUDIO 8-BIT HARVEST MOON SYNTHESIZER (ALWAYS ON)
+   ========================================================================== */
+let audioCtx = null;
+let bgmEnabled = true;
+let bgmTimer = null;
+let bgmStep = 0;
+
+const MELODY = [
+  523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00,
+  440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 0,
+  523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 659.25,
+  587.33, 523.25, 440.00, 392.00, 523.25, 0, 523.25, 0
+];
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur = 0.09, type = 'triangle', vol = 0.04) {
+  if (!bgmEnabled && type !== 'blip') return;
+  try {
+    ensureAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type === 'blip' ? 'square' : type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function startBgmAlwaysOn() {
+  ensureAudio();
+  if (bgmTimer) return;
+  bgmTimer = setInterval(() => {
+    const f = MELODY[bgmStep % MELODY.length];
+    if (f > 0) playTone(f, 0.24, 'triangle', 0.028);
+    bgmStep++;
+  }, 290);
+}
+
+/* ==========================================================================
+   3. LOAD REAL HARVEST MOON SPRITES (VILLAGERS + FARM ANIMALS + BUILDINGS)
+   ========================================================================== */
+const imgCache = {};
+function loadImage(src) {
+  if (!src) return null;
+  if (imgCache[src]) return imgCache[src];
+  const im = new Image();
+  im.src = src;
+  imgCache[src] = im;
+  return im;
+}
+
+const peteImg = loadImage('assets/hm/PeteFoMT_Model.png');
+const mayorHouseImg = loadImage('assets/hm/Mayor_s_House.png');
+const cowImg = loadImage('assets/hm/Cow.gif');
+const sheepImg = loadImage('assets/hm/Sheep.gif');
+const chickenImg = loadImage('assets/hm/Chicken.gif');
+const dogImg = loadImage('assets/hm/Dog.gif');
+VILLAGERS.forEach(v => { if (v.spriteSrc) loadImage(v.spriteSrc); });
+
+/* ==========================================================================
+   4. LIVING VILLAGE WORLD: ANIMALS, PARTICLES, CHIMNEYS, BUTTERFLIES, RIVER
+   ========================================================================== */
+const canvas = document.getElementById('worldCanvas');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+let timeOfDay = 'day'; // 'day' | 'sunset' | 'night'
+function cycleTimeOfDay() {
+  const btn = document.getElementById('btnDayTime');
+  const emoji = document.getElementById('seasonEmoji');
+  const badge = document.getElementById('timeBadgeText');
+  btn.classList.remove('sunset', 'night');
+  if (timeOfDay === 'day') {
+    timeOfDay = 'sunset';
+    emoji.textContent = '🌅';
+    btn.classList.add('sunset');
+    badge.textContent = 'MUSIM SEMI • SORE';
+  } else if (timeOfDay === 'sunset') {
+    timeOfDay = 'night';
+    emoji.textContent = '🌙';
+    btn.classList.add('night');
+    badge.textContent = 'MUSIM SEMI • MALAM';
+  } else {
+    timeOfDay = 'day';
+    emoji.textContent = '☀️';
+    badge.textContent = 'MUSIM SEMI • SIANG';
+  }
+}
+
+// Offscreen static meadow + roads + stone plaza + riverbanks
+const mapBuffer = document.createElement('canvas');
+mapBuffer.width = 1280;
+mapBuffer.height = 720;
+const mctx = mapBuffer.getContext('2d');
+mctx.imageSmoothingEnabled = false;
+
+function drawPixelRect(c, x, y, w, h, color) {
+  c.fillStyle = color;
+  c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+}
+
+function drawFenceRow(c, x1, x2, y) {
+  drawPixelRect(c, x1, y + 6, x2 - x1, 4, '#925828');
+  drawPixelRect(c, x1, y + 14, x2 - x1, 4, '#7a451c');
+  for (let fx = x1; fx <= x2; fx += 24) {
+    drawPixelRect(c, fx - 3, y, 6, 22, '#6d3d18');
+    drawPixelRect(c, fx - 2, y + 1, 4, 4, '#c48a54');
+  }
+}
+
+function drawDetailedBuilding(c, x, y, w, h, roofCol, roofDark, wallCol, label, doorCol = '#5c3314', isLibrary = false) {
+  // Drop shadow
+  drawPixelRect(c, x - w/2 + 8, y - h/2 + 10, w, h, 'rgba(0,0,0,0.22)');
+  // Main stone/wood walls
+  drawPixelRect(c, x - w/2, y - h/2 + 34, w, h - 34, wallCol);
+  // Subtle brick/plank texture lines
+  for (let wy = y - h/2 + 44; wy < y + h/2 - 12; wy += 12) {
+    drawPixelRect(c, x - w/2 + 4, wy, w - 8, 1, 'rgba(0,0,0,0.06)');
+  }
+  drawPixelRect(c, x - w/2, y + h/2 - 12, w, 12, '#78716c'); // stone plinth
+  drawPixelRect(c, x - w/2, y + h/2 - 12, w, 3, '#a8a29e');
+
+  // Chimney
+  drawPixelRect(c, x + w/2 - 28, y - h/2 - 12, 18, 22, '#78350f');
+  drawPixelRect(c, x + w/2 - 30, y - h/2 - 14, 22, 5, '#451a03');
+
+  // Shingled pitched roof
+  drawPixelRect(c, x - w/2 - 8, y - h/2, w + 16, 44, roofCol);
+  drawPixelRect(c, x - w/2 - 4, y - h/2 + 4, w + 8, 8, 'rgba(255,255,255,0.2)');
+  for (let ry = y - h/2 + 16; ry < y - h/2 + 38; ry += 10) {
+    drawPixelRect(c, x - w/2 - 8, ry, w + 16, 2, roofDark);
+  }
+  drawPixelRect(c, x - w/2 - 8, y - h/2 + 40, w + 16, 5, 'rgba(0,0,0,0.25)');
+
+  // Arched Entrance Door + stone step
+  drawPixelRect(c, x - 20, y + h/2 - 2, 40, 8, '#cbd5e1');
+  drawPixelRect(c, x - 16, y + h/2 - 38, 32, 38, doorCol);
+  drawPixelRect(c, x - 12, y + h/2 - 34, 24, 34, isLibrary ? '#38bdf8' : '#8b5a2b');
+  if (isLibrary) {
+    drawPixelRect(c, x - 1, y + h/2 - 34, 2, 34, '#1e3a8a'); // double glass doors
+    // Book emblem above library door
+    drawPixelRect(c, x - 14, y - h/2 + 48, 28, 16, '#1e3a8a');
+    drawPixelRect(c, x - 10, y - h/2 + 51, 9, 10, '#fff');
+    drawPixelRect(c, x + 1, y - h/2 + 51, 9, 10, '#fff');
+  }
+
+  // Daytime window frames & panes above planter boxes
+  drawPixelRect(c, x - w/2 + 14, y - h/2 + 52, 26, 22, '#475569');
+  drawPixelRect(c, x - w/2 + 16, y - h/2 + 54, 22, 18, '#bae6fd');
+  drawPixelRect(c, x - w/2 + 26, y - h/2 + 54, 2, 18, '#475569');
+  drawPixelRect(c, x - w/2 + 16, y - h/2 + 62, 22, 2, '#475569');
+
+  drawPixelRect(c, x + w/2 - 40, y - h/2 + 52, 26, 22, '#475569');
+  drawPixelRect(c, x + w/2 - 38, y - h/2 + 54, 22, 18, '#bae6fd');
+  drawPixelRect(c, x + w/2 - 28, y - h/2 + 54, 2, 18, '#475569');
+  drawPixelRect(c, x + w/2 - 38, y - h/2 + 62, 22, 2, '#475569');
+
+  // Flower planter boxes under windows
+  drawPixelRect(c, x - w/2 + 12, y - h/2 + 76, 30, 8, '#7c471e');
+  drawPixelRect(c, x + w/2 - 42, y - h/2 + 76, 30, 8, '#7c471e');
+  drawPixelRect(c, x - w/2 + 15, y - h/2 + 73, 5, 5, '#fb7185');
+  drawPixelRect(c, x - w/2 + 25, y - h/2 + 73, 5, 5, '#facc15');
+  drawPixelRect(c, x + w/2 - 38, y - h/2 + 73, 5, 5, '#fb7185');
+  drawPixelRect(c, x + w/2 - 28, y - h/2 + 73, 5, 5, '#60a5fa');
+
+  // Red mailbox beside house
+  drawPixelRect(c, x + w/2 + 6, y + h/2 - 20, 4, 20, '#5c3314');
+  drawPixelRect(c, x + w/2 + 2, y + h/2 - 28, 12, 11, '#dc2626');
+
+  // Wooden signboard
+  drawPixelRect(c, x - 62, y - h/2 - 22, 124, 22, '#5c3314');
+  drawPixelRect(c, x - 59, y - h/2 - 19, 118, 16, '#fff8e7');
+  c.fillStyle = '#4a2810';
+  c.font = 'bold 9.5px "Plus Jakarta Sans", sans-serif';
+  c.textAlign = 'center';
+  c.fillText(label, x, y - h/2 - 7);
+}
+
+// Building window & street lamp positions for dynamic day/night glowing lights (6 Top + 6 Bottom Layout)
+const GLOW_WINDOWS = [
+  { x: 85, y: 151, w: 22, h: 18 }, { x: 153, y: 151, w: 22, h: 18 },
+  { x: 284, y: 142, w: 22, h: 18 }, { x: 362, y: 142, w: 22, h: 18 },
+  { x: 493, y: 151, w: 22, h: 18 }, { x: 561, y: 151, w: 22, h: 18 },
+  { x: 697, y: 151, w: 22, h: 18 }, { x: 765, y: 151, w: 22, h: 18 },
+  { x: 901, y: 151, w: 22, h: 18 }, { x: 969, y: 151, w: 22, h: 18 },
+  { x: 1105, y: 151, w: 22, h: 18 }, { x: 1173, y: 151, w: 22, h: 18 },
+  { x: 1105, y: 481, w: 22, h: 18 }, { x: 1173, y: 481, w: 22, h: 18 },
+  { x: 901, y: 481, w: 22, h: 18 }, { x: 969, y: 481, w: 22, h: 18 },
+  { x: 697, y: 481, w: 22, h: 18 }, { x: 765, y: 481, w: 22, h: 18 },
+  { x: 493, y: 481, w: 22, h: 18 }, { x: 561, y: 481, w: 22, h: 18 },
+  { x: 289, y: 481, w: 22, h: 18 }, { x: 357, y: 481, w: 22, h: 18 }
+];
+
+const STREET_LAMPS = [
+  { x: 232, y: 248 }, { x: 436, y: 248 }, { x: 640, y: 248 }, { x: 844, y: 248 }, { x: 1048, y: 248 },
+  { x: 232, y: 564 }, { x: 436, y: 564 }, { x: 640, y: 564 }, { x: 844, y: 564 }, { x: 1048, y: 564 }
+];
+
+const CHIMNEYS = [
+  { x: 168, y: 84 }, { x: 376, y: 78 }, { x: 576, y: 84 }, { x: 780, y: 84 }, { x: 984, y: 84 }, { x: 1188, y: 84 },
+  { x: 1188, y: 414 }, { x: 984, y: 414 }, { x: 780, y: 414 }, { x: 576, y: 414 }, { x: 372, y: 414 }
+];
+
+function buildMapBackdrop() {
+  // 1. Lush spring meadow
+  drawPixelRect(mctx, 0, 0, 1280, 720, '#5bb54a');
+  for (let gx = 0; gx < 1280; gx += 32) {
+    for (let gy = 0; gy < 720; gy += 32) {
+      if ((gx + gy) % 64 === 0) drawPixelRect(mctx, gx, gy, 32, 32, '#53aa42');
+      if ((gx * 5 + gy * 3) % 96 === 0) {
+        drawPixelRect(mctx, gx + 8, gy + 12, 4, 4, '#7ad665');
+        drawPixelRect(mctx, gx + 12, gy + 10, 4, 4, '#7ad665');
+      }
+    }
+  }
+
+  // 2. Riverbank along southern meadow edge (y = 650..720)
+  drawPixelRect(mctx, 0, 642, 1280, 10, '#c2a673');
+  drawPixelRect(mctx, 0, 652, 1280, 68, '#0284c7');
+  drawPixelRect(mctx, 0, 662, 1280, 48, '#0ea5e9');
+
+  // 3. Cobblestone village loop road (6 Top + 6 Bottom Stations)
+  drawPixelRect(mctx, 102, 250, 1076, 56, '#c89e62');
+  drawPixelRect(mctx, 102, 256, 1076, 44, '#edd09c');
+  drawPixelRect(mctx, 1122, 256, 56, 366, '#c89e62');
+  drawPixelRect(mctx, 1128, 256, 44, 366, '#edd09c');
+  drawPixelRect(mctx, 102, 568, 1076, 56, '#c89e62');
+  drawPixelRect(mctx, 102, 574, 1076, 44, '#edd09c');
+  drawPixelRect(mctx, 102, 256, 56, 366, '#c89e62');
+  drawPixelRect(mctx, 108, 256, 44, 366, '#edd09c');
+
+  // Wooden bridge over the southern river (at x=210..268)
+  drawPixelRect(mctx, 210, 616, 58, 102, '#8b5a2b');
+  for (let by = 620; by < 712; by += 10) drawPixelRect(mctx, 214, by, 50, 7, '#b8763e');
+  drawPixelRect(mctx, 208, 618, 4, 98, '#5c3314');
+  drawPixelRect(mctx, 266, 618, 4, 98, '#5c3314');
+
+  // Stone Cobble Details on Road
+  for (let rx = 122; rx < 1152; rx += 26) {
+    drawPixelRect(mctx, rx, 268, 10, 5, '#e2be82');
+    drawPixelRect(mctx, rx + 10, 588, 10, 5, '#e2be82');
+  }
+
+  // 4. Compact Rose Plaza Fountain Square (center between top & bottom rows)
+  drawPixelRect(mctx, 566, 322, 148, 72, '#94a3b8');
+  drawPixelRect(mctx, 574, 328, 132, 60, '#e2e8f0');
+  drawPixelRect(mctx, 618, 338, 44, 40, '#64748b');
+  drawPixelRect(mctx, 623, 343, 34, 30, '#0ea5e9');
+  drawPixelRect(mctx, 632, 350, 16, 16, '#cbd5e1');
+  drawPixelRect(mctx, 626, 302, 28, 22, '#edd09c');
+
+  // Wooden picket fences framing yards
+  drawFenceRow(mctx, 212, 254, 234);
+  drawFenceRow(mctx, 416, 458, 234);
+  drawFenceRow(mctx, 620, 662, 234);
+  drawFenceRow(mctx, 824, 866, 234);
+  drawFenceRow(mctx, 1028, 1070, 234);
+
+  // 5. Top Row Buildings (01..06)
+  drawDetailedBuilding(mctx, 130, 152, 122, 110, '#b91c1c', '#7f1d1d', '#f5e6cc', '01. BALAI KOTA');
+  drawDetailedBuilding(mctx, 334, 146, 132, 116, '#1d4ed8', '#1e3a8a', '#f8fafc', '02. PERPUSTAKAAN', '#1e40af', true);
+  drawDetailedBuilding(mctx, 538, 152, 122, 110, '#0f766e', '#115e59', '#f0fdfa', '03. RANCANG ALUR');
+  drawDetailedBuilding(mctx, 742, 152, 122, 110, '#92400e', '#78350f', '#efe1c6', '04. BENGKEL 3NF');
+  drawDetailedBuilding(mctx, 946, 152, 122, 110, '#334155', '#1e293b', '#e2e8f0', '05. POS RBAC');
+  drawDetailedBuilding(mctx, 1150, 152, 122, 110, '#6d28d9', '#4c1d95', '#f5f3ff', '06. LAB AI DEV');
+
+  // 6. Bottom Row Buildings (07..11) + 12. Sacred Spring
+  drawDetailedBuilding(mctx, 1150, 482, 122, 110, '#0284c7', '#0369a1', '#fff1f2', '07. LOKET LAYANAN');
+  drawDetailedBuilding(mctx, 946, 482, 122, 110, '#d97706', '#b45309', '#fef3c7', '08. KANTOR ADMIN');
+  drawDetailedBuilding(mctx, 742, 482, 122, 110, '#db2777', '#9d174d', '#fdf2f8', '09. TAMAN QA');
+  drawDetailedBuilding(mctx, 538, 482, 122, 110, '#7c3aed', '#5b21b6', '#faf5ff', '10. GALERI VISUAL');
+  drawDetailedBuilding(mctx, 334, 482, 122, 110, '#0d9488', '#115e59', '#f0fdfa', '11. STUDIO UI/UX');
+
+  // 12. Sacred Spring (Mata Air Dewi Panen)
+  drawPixelRect(mctx, 56, 434, 148, 108, '#78716c');
+  drawPixelRect(mctx, 64, 442, 132, 92, '#0284c7');
+  drawPixelRect(mctx, 74, 452, 112, 72, '#38bdf8');
+  drawPixelRect(mctx, 66, 412, 128, 20, '#5c3314');
+  drawPixelRect(mctx, 68, 414, 124, 16, '#fff8e7');
+  mctx.fillStyle = '#4a2810';
+  mctx.font = 'bold 9.5px "Plus Jakarta Sans", sans-serif';
+  mctx.textAlign = 'center';
+  mctx.fillText('12. MATA AIR PENUTUP', 130, 426);
+
+  // Street lamps
+  STREET_LAMPS.forEach(l => {
+    drawPixelRect(mctx, l.x - 3, l.y - 26, 6, 26, '#334155');
+    drawPixelRect(mctx, l.x - 6, l.y - 34, 12, 10, '#fef08a');
+    drawPixelRect(mctx, l.x - 8, l.y - 37, 16, 4, '#1e293b');
+  });
+
+  // Flower beds
+  const fColors = ['#fb7185', '#facc15', '#c084fc', '#60a5fa'];
+  for (let i = 0; i < 40; i++) {
+    const fx = 80 + ((i * 197) % 1120);
+    const fy = 315 + ((i * 89) % 85);
+    if (Math.abs(fx - 640) > 95 && fx > 70 && fx < 1210) {
+      drawPixelRect(mctx, fx, fy, 6, 6, '#367e2f');
+      drawPixelRect(mctx, fx + 1, fy + 1, 4, 4, fColors[i % fColors.length]);
+      drawPixelRect(mctx, fx + 2, fy + 2, 2, 2, '#fef08a');
+    }
+  }
+}
+buildMapBackdrop();
+
+// Dynamic Swaying Trees (Placed cleanly around edges & meadows without blocking buildings)
+const TREES = [
+  { x: 34, y: 42 }, { x: 232, y: 42 }, { x: 436, y: 42 }, { x: 640, y: 42 }, { x: 844, y: 42 }, { x: 1048, y: 42 }, { x: 1246, y: 42 },
+  { x: 34, y: 195 }, { x: 34, y: 345 }, { x: 34, y: 505 },
+  { x: 1246, y: 195 }, { x: 1246, y: 345 }, { x: 1246, y: 505 },
+  { x: 232, y: 358 }, { x: 1048, y: 358 }
+];
+
+// Living Roaming Harvest Moon Animals!
+const ANIMALS = [
+  { name: 'Sapi Perah', img: cowImg, x: 390, y: 355, homeX: 390, homeY: 355, vx: 0.35, vy: 0.14, w: 54, h: 48, say: 'Mooo! ♥', timer: 0, greetUntil: 0 },
+  { name: 'Domba', img: sheepImg, x: 880, y: 355, homeX: 880, homeY: 355, vx: -0.32, vy: 0.16, w: 56, h: 52, say: 'Mbeee! ♪', timer: 40, greetUntil: 0 },
+  { name: 'Ayam', img: chickenImg, x: 475, y: 365, homeX: 475, homeY: 365, vx: 0.52, vy: 0.22, w: 34, h: 36, say: 'Petok! 🌾', timer: 90, greetUntil: 0 },
+  { name: 'Anjing Desa', img: dogImg, x: 785, y: 365, homeX: 785, homeY: 365, vx: 0.62, vy: 0.15, w: 40, h: 30, say: 'Guk! ♥', timer: 20, greetUntil: 0 }
+];
+
+// Butterflies & Falling Sakura Petals & Smoke Particles & Footstep Dust
+const BUTTERFLIES = Array.from({ length: 10 }, (_, i) => ({
+  x: 150 + i * 110,
+  y: 120 + (i % 4) * 130,
+  angle: i * 1.1,
+  color: ['#facc15', '#f472b6', '#38bdf8', '#ffffff'][i % 4]
+}));
+
+const PETALS = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 73) % 1280,
+  y: (i * 51) % 720,
+  vx: 0.55 + (i % 3) * 0.25,
+  vy: 0.45 + (i % 2) * 0.3,
+  sway: i * 0.7,
+  color: i % 3 === 0 ? '#fbcfe8' : '#fda4af'
+}));
+
+const SMOKE = [];
+const DUST = [];
+const CLOUDS_SHADOW = [
+  { x: -160, y: 180, w: 220, h: 80, spd: 0.35 },
+  { x: 480, y: 420, w: 260, h: 90, spd: 0.28 }
+];
+
+/* ==========================================================================
+   5. GAME STATE & PLAYER MOVEMENT
+   ========================================================================== */
+const player = {
+  x: 130,
+  y: 295,
+  speed: 3.0,
+  facing: 1,
+  moving: false,
+  targetX: null,
+  targetY: null,
+  pathQueue: [],
+  onArriveVillagerId: null
+};
+
+const keys = {};
+let activeVillagerId = 0;
+let currentVillager = null;
+let currentDlgIndex = 0;
+let typewriterTimer = null;
+let typewriterFullText = '';
+let typewriterShown = false;
+const visitedSet = new Set();
+
+function toggleVillagerDropdown(forceClose = false) {
+  const dd = document.getElementById('villagerDropdown');
+  if (forceClose) dd.classList.remove('open');
+  else dd.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('villagerMenuWrap');
+  if (wrap && !wrap.contains(e.target)) {
+    toggleVillagerDropdown(true);
+  }
+});
+
+function renderHUD() {
+  document.getElementById('visitedCountText').textContent = `${visitedSet.size}/${VILLAGERS.length}`;
+  const heartsEl = document.getElementById('progressHearts');
+  heartsEl.innerHTML = '';
+  const stripEl = document.getElementById('villagerStrip');
+  stripEl.innerHTML = '';
+
+  VILLAGERS.forEach((v, idx) => {
+    const pip = document.createElement('div');
+    pip.className = 'heart-pip' + (visitedSet.has(idx) ? ' visited' : '') + (activeVillagerId === idx ? ' current' : '');
+    pip.title = `${v.code}. ${v.name} — ${v.topicShort}`;
+    heartsEl.appendChild(pip);
+
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'villager-chip' + (visitedSet.has(idx) ? ' visited' : '') + (activeVillagerId === idx ? ' active' : '');
+    chip.onclick = () => {
+      toggleVillagerDropdown(true);
+      walkToVillager(idx);
+    };
+    chip.innerHTML = `
+      <div class="chip-avatar"><img src="${v.portraitSrc}" alt="${v.name}"></div>
+      <div class="chip-meta">
+        <span class="chip-num">${visitedSet.has(idx) ? '✓ ' : ''}${v.code}</span>
+        <span class="chip-name">${v.name}: ${v.topicShort}</span>
+      </div>
+    `;
+    stripEl.appendChild(chip);
+  });
+}
+
+function startPresentation(openFirstImmediately) {
+  document.getElementById('titleOverlay').classList.add('hidden');
+  startBgmAlwaysOn();
+  playTone(659.25, 0.12, 'triangle', 0.05);
+  setTimeout(() => playTone(783.99, 0.18, 'triangle', 0.05), 110);
+  renderHUD();
+  if (openFirstImmediately) walkToVillager(0);
+}
+
+function buildVillagePath(fromIdx, toIdx) {
+  const n = VILLAGERS.length;
+  const cw = (toIdx - fromIdx + n) % n;
+  const ccw = (fromIdx - toIdx + n) % n;
+  const steps = [];
+  if (cw <= ccw) {
+    for (let s = 1; s <= cw; s++) {
+      const v = VILLAGERS[(fromIdx + s) % n];
+      steps.push({ x: v.standX, y: v.standY });
+    }
+  } else {
+    for (let s = 1; s <= ccw; s++) {
+      const v = VILLAGERS[(fromIdx - s + n) % n];
+      steps.push({ x: v.standX, y: v.standY });
+    }
+  }
+  return steps;
+}
+
+function walkToVillager(idx) {
+  const prevIdx = findNearestVillager(1400) ?? activeVillagerId;
+  closeDialogue();
+  activeVillagerId = idx;
+  const v = VILLAGERS[idx];
+  const distToCurrent = Math.hypot(player.x - v.standX, player.y - v.standY);
+  if (distToCurrent < 12) {
+    openVillagerSlide(idx);
+    return;
+  }
+  const waypoints = (prevIdx !== null && prevIdx !== idx)
+    ? buildVillagePath(prevIdx, idx)
+    : [{ x: v.standX, y: v.standY }];
+  player.pathQueue = waypoints;
+  const first = player.pathQueue.shift();
+  player.targetX = first.x;
+  player.targetY = first.y;
+  player.onArriveVillagerId = idx;
+  renderHUD();
+}
+
+/* ==========================================================================
+   6. DIALOGUE MESSAGE OVERLAY + SLIDE PRESENTATION LOGIC
+   ========================================================================== */
+function openVillagerSlide(idx) {
+  const v = VILLAGERS[idx];
+  currentVillager = v;
+  currentDlgIndex = 0;
+  activeVillagerId = idx;
+  visitedSet.add(idx);
+  renderHUD();
+
+  document.getElementById('slideBadge').textContent = `TOPIK ${v.code} / ${String(VILLAGERS.length).padStart(2, '0')}`;
+  document.getElementById('subtlePageCounter').textContent = `${v.code} / ${String(VILLAGERS.length).padStart(2, '0')}`;
+  document.getElementById('slideKicker').textContent = v.slideKicker;
+  document.getElementById('slideTitle').textContent = v.slideTitle;
+  document.getElementById('slideBody').innerHTML = v.slideHtml;
+  document.getElementById('dlgPortrait').src = v.portraitSrc;
+  document.getElementById('dlgName').textContent = v.name.toUpperCase();
+  document.getElementById('dlgRole').textContent = `• ${v.role}`;
+  document.getElementById('dialogueOverlay').classList.add('open');
+
+  showDialogueMessage();
+  playTone(880, 0.12, 'triangle', 0.05);
+  showDialogueLine(0);
+}
+
+function showDialogueMessage() {
+  document.getElementById('hmDialogueBox').classList.remove('msg-hidden');
+  document.getElementById('btnToggleMsg').style.visibility = 'hidden';
+  if (currentVillager) showDialogueLine(0);
+}
+
+function hideDialogueMessage() {
+  clearInterval(typewriterTimer);
+  document.getElementById('hmDialogueBox').classList.add('msg-hidden');
+  document.getElementById('btnToggleMsg').style.visibility = 'visible';
+}
+
+function showDialogueLine(lineIdx) {
+  if (!currentVillager) return;
+  currentDlgIndex = lineIdx;
+  const total = currentVillager.dialogues.length;
+  const text = currentVillager.dialogues[lineIdx];
+  typewriterFullText = text;
+  typewriterShown = false;
+
+  const textEl = document.getElementById('dlgText');
+  textEl.textContent = '';
+  clearInterval(typewriterTimer);
+
+  let i = 0;
+  typewriterTimer = setInterval(() => {
+    if (i < text.length) {
+      textEl.textContent += text[i];
+      if (i % 4 === 0) playTone(440 + (i % 3) * 45, 0.03, 'blip', 0.015);
+      i++;
+    } else {
+      clearInterval(typewriterTimer);
+      typewriterShown = true;
+    }
+  }, 16);
+
+  document.getElementById('dlgPageCounter').textContent = `Dialog ${lineIdx + 1}/${total}`;
+  const btnNext = document.getElementById('btnDlgNext');
+  if (lineIdx < total - 1) {
+    btnNext.textContent = 'Lanjut ▶';
+  } else {
+    btnNext.textContent = 'Selesai ✓';
+  }
+}
+
+function nextDialogueLine() {
+  if (!currentVillager) return;
+  if (!typewriterShown) {
+    clearInterval(typewriterTimer);
+    document.getElementById('dlgText').textContent = typewriterFullText;
+    typewriterShown = true;
+    return;
+  }
+  if (currentDlgIndex < currentVillager.dialogues.length - 1) {
+    showDialogueLine(currentDlgIndex + 1);
+  } else {
+    // Conversation finished: automatically dismiss ONLY the floating message overlay so the main slide content is completely free to read!
+    hideDialogueMessage();
+  }
+}
+
+function prevDialogueLine() {
+  if (!currentVillager) return;
+  if (currentDlgIndex > 0) showDialogueLine(currentDlgIndex - 1);
+}
+
+function switchSlideDirectly(delta) {
+  const nextId = (activeVillagerId + delta + VILLAGERS.length) % VILLAGERS.length;
+  walkToVillager(nextId);
+}
+
+function closeDialogue() {
+  clearInterval(typewriterTimer);
+  document.getElementById('dialogueOverlay').classList.remove('open');
+  document.getElementById('hmDialogueBox').classList.remove('msg-hidden');
+  currentVillager = null;
+}
+
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function getDemoBaseUrl() {
+  const input = document.getElementById('demoBaseUrl');
+  const saved = localStorage.getItem('hm_demo_base_url') || 'http://127.0.0.1:8000';
+  const raw = (input && input.value.trim()) ? input.value.trim() : saved;
+  return raw.replace(/\/+$/, '');
+}
+
+function saveDemoUrl() {
+  const input = document.getElementById('demoBaseUrl');
+  if (input && input.value.trim()) {
+    localStorage.setItem('hm_demo_base_url', input.value.trim().replace(/\/+$/, ''));
+  }
+}
+
+function setDemoUrl(url) {
+  const input = document.getElementById('demoBaseUrl');
+  if (input) input.value = url;
+  saveDemoUrl();
+  playTone(659.25, 0.08, 'triangle', 0.04);
+}
+
+function openDemoModal() {
+  const saved = localStorage.getItem('hm_demo_base_url') || 'http://127.0.0.1:8000';
+  const input = document.getElementById('demoBaseUrl');
+  if (input) input.value = saved;
+  document.getElementById('demoModal').classList.add('open');
+  playTone(783.99, 0.1, 'triangle', 0.04);
+}
+
+function closeDemoModal() {
+  document.getElementById('demoModal').classList.remove('open');
+}
+
+function launchDemoRoute(path) {
+  saveDemoUrl();
+  const base = getDemoBaseUrl();
+  window.open(`${base}${path}`, '_blank', 'noopener');
+}
+
+function copyDemoCred(text) {
+  const toast = document.getElementById('copyToast');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      if (toast) {
+        toast.textContent = `Disalin: ${text}`;
+        setTimeout(() => { toast.textContent = ''; }, 1800);
+      }
+    }).catch(() => {});
+  }
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+function exportPrintDeck() {
+  const deck = document.getElementById('printDeck');
+  deck.innerHTML = VILLAGERS.map(v => `
+    <section class="print-slide">
+      <div class="print-head">
+        <img src="${v.portraitSrc}" alt="${v.name}">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#bae6fd;">TOPIK ${v.code}/${String(VILLAGERS.length).padStart(2, '0')} &bull; ${v.name.toUpperCase()} (${v.role})</div>
+          <h2 style="font-size:20px;font-weight:900;">${v.slideTitle}</h2>
+        </div>
+      </div>
+      <div class="print-quote">"${v.dialogues.join(' ')}"</div>
+      <div>${v.slideHtml}</div>
+    </section>
+  `).join('');
+  window.print();
+}
+
+/* ==========================================================================
+   7. INPUT HANDLERS (KEYBOARD + CANVAS CLICK FOR VILLAGERS & ANIMALS)
+   ========================================================================== */
+window.addEventListener('keydown', (e) => {
+  const demoOpen = document.getElementById('demoModal').classList.contains('open');
+  if (demoOpen) {
+    if (e.key === 'Escape') closeDemoModal();
+    return;
+  }
+  keys[e.key.toLowerCase()] = true;
+  const dlgOpen = document.getElementById('dialogueOverlay').classList.contains('open');
+  const titleOpen = !document.getElementById('titleOverlay').classList.contains('hidden');
+
+  if (titleOpen) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startPresentation(false); }
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (document.getElementById('lightbox').classList.contains('open')) document.getElementById('lightbox').classList.remove('open');
+    else if (dlgOpen) closeDialogue();
+    return;
+  }
+  if (dlgOpen) {
+    const msgHidden = document.getElementById('hmDialogueBox').classList.contains('msg-hidden');
+    if (!msgHidden && (e.key === ' ' || e.key === 'Enter')) {
+      e.preventDefault();
+      nextDialogueLine();
+    } else if (e.key === 'ArrowRight' || (msgHidden && e.key === ' ')) {
+      e.preventDefault();
+      switchSlideDirectly(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (!msgHidden && currentDlgIndex > 0) prevDialogueLine();
+      else switchSlideDirectly(-1);
+    }
+  } else if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    const near = findNearestVillager(95);
+    if (near !== null) openVillagerSlide(near);
+    else walkToVillager(activeVillagerId);
+  }
+});
+
+window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const cx = ((e.clientX - rect.left) / rect.width) * 1280;
+  const cy = ((e.clientY - rect.top) / rect.height) * 720;
+
+  for (let i = 0; i < VILLAGERS.length; i++) {
+    if (Math.hypot(cx - VILLAGERS[i].x, cy - VILLAGERS[i].y) < 48) { walkToVillager(i); return; }
+  }
+
+  for (const a of ANIMALS) {
+    if (Math.hypot(cx - a.x, cy - a.y) < 40) {
+      a.greetUntil = tick + 95;
+      playTone(784, 0.08, 'triangle', 0.04);
+      return;
+    }
+  }
+
+  player.targetX = Math.max(70, Math.min(1210, cx));
+  player.targetY = Math.max(90, Math.min(615, cy));
+  player.onArriveVillagerId = null;
+});
+
+function findNearestVillager(maxDist) {
+  let best = null, bestD = maxDist;
+  VILLAGERS.forEach((v, idx) => {
+    const d = Math.hypot(player.x - v.x, player.y - v.y);
+    if (d < bestD) { bestD = d; best = idx; }
+  });
+  return best;
+}
+
+/* ==========================================================================
+   8. MAIN LIVING GAME LOOP
+   ========================================================================== */
+let tick = 0;
+
+function drawDoctorSprite(x, y, t) {
+  const bob = Math.sin(t * 0.06 + 1) * 1.5;
+  const by = y + bob;
+  // Legs & dress shoes
+  drawPixelRect(ctx, x - 9, by + 6, 8, 12, '#1e293b');
+  drawPixelRect(ctx, x + 1, by + 6, 8, 12, '#1e293b');
+  drawPixelRect(ctx, x - 10, by + 15, 9, 4, '#0f172a');
+  drawPixelRect(ctx, x + 1, by + 15, 9, 4, '#0f172a');
+  // White lab coat over blue shirt & tie
+  drawPixelRect(ctx, x - 14, by - 12, 28, 22, '#f8fafc');
+  drawPixelRect(ctx, x - 6, by - 12, 12, 14, '#bfdbfe');
+  drawPixelRect(ctx, x - 2, by - 11, 4, 12, '#2563eb');
+  drawPixelRect(ctx, x - 14, by - 12, 3, 22, '#cbd5e1');
+  drawPixelRect(ctx, x + 11, by - 12, 3, 22, '#cbd5e1');
+  // Head & hair
+  drawPixelRect(ctx, x - 10, by - 32, 20, 20, '#fde68a');
+  drawPixelRect(ctx, x - 11, by - 38, 22, 10, '#1e293b');
+  // Glasses & doctor head mirror
+  drawPixelRect(ctx, x - 7, by - 23, 6, 4, '#334155');
+  drawPixelRect(ctx, x + 1, by - 23, 6, 4, '#334155');
+  drawPixelRect(ctx, x - 1, by - 22, 2, 2, '#334155');
+  drawPixelRect(ctx, x - 11, by - 33, 22, 3, '#94a3b8');
+  drawPixelRect(ctx, x - 4, by - 37, 8, 7, '#e2e8f0');
+}
+
+function drawZackSprite(x, y, t) {
+  const bob = Math.sin(t * 0.06 + 5) * 1.5;
+  const by = y + bob;
+  // Work boots & olive trousers
+  drawPixelRect(ctx, x - 9, by + 6, 8, 12, '#3f6212');
+  drawPixelRect(ctx, x + 1, by + 6, 8, 12, '#3f6212');
+  drawPixelRect(ctx, x - 10, by + 15, 9, 4, '#451a03');
+  drawPixelRect(ctx, x + 1, by + 15, 9, 4, '#451a03');
+  // Muscular tan arms & blue vest shirt
+  drawPixelRect(ctx, x - 15, by - 11, 5, 16, '#d97706');
+  drawPixelRect(ctx, x + 10, by - 11, 5, 16, '#d97706');
+  drawPixelRect(ctx, x - 10, by - 12, 20, 19, '#1d4ed8');
+  drawPixelRect(ctx, x - 4, by - 12, 8, 18, '#60a5fa');
+  // Tan face & spiky hair + headband
+  drawPixelRect(ctx, x - 10, by - 32, 20, 20, '#f59e0b');
+  drawPixelRect(ctx, x - 11, by - 39, 22, 10, '#0f172a');
+  drawPixelRect(ctx, x - 11, by - 32, 22, 3, '#ef4444');
+  // Sunglasses
+  drawPixelRect(ctx, x - 8, by - 23, 7, 5, '#0f172a');
+  drawPixelRect(ctx, x + 1, by - 23, 7, 5, '#0f172a');
+  drawPixelRect(ctx, x - 1, by - 22, 2, 2, '#0f172a');
+}
+
+function drawGraySprite(x, y, t) {
+  const bob = Math.sin(t * 0.06 + 3) * 1.5;
+  const by = y + bob;
+  // Legs & boots
+  drawPixelRect(ctx, x - 9, by + 6, 8, 12, '#1e40af');
+  drawPixelRect(ctx, x + 1, by + 6, 8, 12, '#1e40af');
+  drawPixelRect(ctx, x - 10, by + 15, 9, 4, '#451a03');
+  drawPixelRect(ctx, x + 1, by + 15, 9, 4, '#451a03');
+  // Torso (blue shirt + dark slate vest)
+  drawPixelRect(ctx, x - 14, by - 12, 28, 20, '#60a5fa');
+  drawPixelRect(ctx, x - 10, by - 12, 20, 19, '#1e293b');
+  drawPixelRect(ctx, x - 3, by - 10, 6, 15, '#93c5fd');
+  // Head & blonde bangs
+  drawPixelRect(ctx, x - 10, by - 32, 20, 20, '#fde68a');
+  drawPixelRect(ctx, x - 10, by - 32, 20, 6, '#facc15');
+  drawPixelRect(ctx, x - 5, by - 21, 3, 4, '#1e293b');
+  drawPixelRect(ctx, x + 3, by - 21, 3, 4, '#1e293b');
+  // Signature blue cap & visor
+  drawPixelRect(ctx, x - 12, by - 40, 24, 11, '#1d4ed8');
+  drawPixelRect(ctx, x - 8, by - 38, 16, 5, '#60a5fa');
+  drawPixelRect(ctx, x - 13, by - 31, 22, 4, '#1e3a8a');
+}
+
+function drawGoddessSprite(x, y, t) {
+  const bob = Math.sin(t * 0.08) * 4;
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+  ctx.beginPath(); ctx.ellipse(x, y + 18, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
+  drawPixelRect(ctx, x - 12, y - 6 + bob, 24, 24, '#e0f2fe');
+  drawPixelRect(ctx, x - 9, y - 16 + bob, 18, 14, '#fde68a');
+  drawPixelRect(ctx, x - 11, y - 28 + bob, 22, 16, '#10b981');
+  drawPixelRect(ctx, x - 6, y - 32 + bob, 12, 6, '#fbbf24');
+  // Orbiting spirit sparkles
+  for (let s = 0; s < 3; s++) {
+    const ang = t * 0.06 + s * 2.1;
+    drawPixelRect(ctx, x + Math.cos(ang) * 26, y - 12 + Math.sin(ang) * 10, 4, 4, '#fef08a');
+  }
+}
+
+function drawSpeechBubble(x, y, code, isVisited, isTarget) {
+  const bob = Math.sin(tick * 0.1 + x) * 3;
+  const bx = x, by = y - 48 + bob;
+  ctx.fillStyle = isTarget ? '#fbbf24' : (isVisited ? '#dcfce7' : '#ffffff');
+  ctx.strokeStyle = isTarget ? '#92400e' : (isVisited ? '#15803d' : '#4a2810');
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(bx - 18, by - 13, 36, 22, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = isTarget ? '#451a03' : (isVisited ? '#15803d' : '#1e293b');
+  ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(isVisited ? `✓${code}` : `! ${code}`, bx, by + 2);
+}
+
+function updateAndRender() {
+  tick++;
+  const dlgOpen = document.getElementById('dialogueOverlay').classList.contains('open');
+
+  // 1. Update Player Movement + Footstep Dust Puffs
+  let dx = 0, dy = 0;
+  if (!dlgOpen) {
+    if (keys['arrowleft'] || keys['a']) dx -= 1;
+    if (keys['arrowright'] || keys['d']) dx += 1;
+    if (keys['arrowup'] || keys['w']) dy -= 1;
+    if (keys['arrowdown'] || keys['s']) dy += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      player.targetX = null;
+      player.pathQueue = [];
+      player.onArriveVillagerId = null;
+      const len = Math.hypot(dx, dy);
+      player.x = Math.max(60, Math.min(1220, player.x + (dx / len) * player.speed));
+      player.y = Math.max(85, Math.min(615, player.y + (dy / len) * player.speed));
+      if (dx !== 0) player.facing = dx > 0 ? 1 : -1;
+      player.moving = true;
+    } else if (player.targetX !== null && player.targetY !== null) {
+      const tx = player.targetX - player.x, ty = player.targetY - player.y;
+      const dist = Math.hypot(tx, ty);
+      if (dist <= 4) {
+        player.x = player.targetX; player.y = player.targetY;
+        if (player.pathQueue && player.pathQueue.length > 0) {
+          const nextWp = player.pathQueue.shift();
+          player.targetX = nextWp.x;
+          player.targetY = nextWp.y;
+        } else {
+          player.targetX = null; player.targetY = null; player.moving = false;
+          if (player.onArriveVillagerId !== null) {
+            const idToOpen = player.onArriveVillagerId;
+            player.onArriveVillagerId = null;
+            openVillagerSlide(idToOpen);
+          }
+        }
+      } else {
+        const autoWalkSpeed = 2.1;
+        player.x += (tx / dist) * autoWalkSpeed;
+        player.y += (ty / dist) * autoWalkSpeed;
+        if (Math.abs(tx) > 0.5) player.facing = tx > 0 ? 1 : -1;
+        player.moving = true;
+      }
+    } else {
+      player.moving = false;
+    }
+  } else {
+    player.moving = false;
+  }
+
+  if (player.moving && tick % 7 === 0) {
+    DUST.push({ x: player.x - player.facing * 6, y: player.y + 18, r: 6, life: 18 });
+  }
+
+  // 2. Spawn cozy chimney smoke puffs
+  if (tick % 18 === 0) {
+    const ch = CHIMNEYS[Math.floor(Math.random() * CHIMNEYS.length)];
+    SMOKE.push({ x: ch.x, y: ch.y, r: 5, life: 55 });
+  }
+
+  // 3. Draw Base Town Map
+  ctx.drawImage(mapBuffer, 0, 0);
+
+  // Flowing river white foam currents & shimmering fountain/spring
+  for (let wx = 0; wx < 1280; wx += 90) {
+    const flowX = (wx + tick * 1.4) % 1280;
+    if (flowX < 206 || flowX > 296) {
+      drawPixelRect(ctx, flowX, 668, 24, 3, 'rgba(255,255,255,0.45)');
+    }
+    const flowX2 = (flowX + 45) % 1280;
+    if (flowX2 < 212 || flowX2 > 296) {
+      drawPixelRect(ctx, flowX2, 694, 18, 3, 'rgba(255,255,255,0.35)');
+    }
+  }
+  const rx = Math.sin(tick * 0.09) * 5;
+  drawPixelRect(ctx, 634 + rx, 368, 12, 3, 'rgba(255,255,255,0.65)');
+  drawPixelRect(ctx, 112 - rx, 474, 18, 3, 'rgba(255,255,255,0.65)');
+  drawPixelRect(ctx, 134 + rx, 502, 16, 3, 'rgba(255,255,255,0.65)');
+
+  // 4. Update & Draw Roaming Farm Animals + Villagers + Player (Y-sorted)
+  ANIMALS.forEach(a => {
+    a.timer++;
+    if (a.timer % 120 < 80) {
+      a.x += a.vx; a.y += a.vy;
+      if (Math.abs(a.x - a.homeX) > 65) a.vx *= -1;
+      if (Math.abs(a.y - a.homeY) > 25) a.vy *= -1;
+    } else if (a.timer % 120 === 0) {
+      a.vx = (Math.random() - 0.5) * 0.9;
+      a.vy = (Math.random() - 0.5) * 0.4;
+    }
+    if (Math.hypot(player.x - a.x, player.y - a.y) < 62) {
+      a.greetUntil = Math.max(a.greetUntil, tick + 45);
+    }
+  });
+
+  const renderables = [
+    ...VILLAGERS.map((v, idx) => ({ kind: 'villager', idx, y: v.y, v })),
+    ...ANIMALS.map(a => ({ kind: 'animal', y: a.y, a })),
+    ...TREES.map(t => ({ kind: 'tree', y: t.y + 18, t })),
+    { kind: 'player', y: player.y }
+  ].sort((a, b) => a.y - b.y);
+
+  const nearIdx = findNearestVillager(90);
+
+  // Draw Footstep Dust behind characters
+  for (let i = DUST.length - 1; i >= 0; i--) {
+    const d = DUST[i];
+    d.life--; d.y -= 0.3; d.r *= 0.95;
+    if (d.life <= 0) { DUST.splice(i, 1); continue; }
+    ctx.fillStyle = `rgba(255, 248, 231, ${d.life / 22})`;
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  renderables.forEach(item => {
+    if (item.kind === 'tree') {
+      const sway = Math.sin(tick * 0.04 + item.t.x * 0.05) * 2;
+      drawPixelRect(ctx, item.t.x - 6, item.t.y - 4, 12, 16, '#6d4423');
+      drawPixelRect(ctx, item.t.x - 22 + sway, item.t.y - 34, 44, 34, '#246b27');
+      drawPixelRect(ctx, item.t.x - 18 + sway, item.t.y - 42, 36, 32, '#349435');
+      drawPixelRect(ctx, item.t.x - 12 + sway, item.t.y - 40, 24, 16, '#52ba4a');
+    } else if (item.kind === 'animal') {
+      const a = item.a;
+      const hop = (a.timer % 120 < 80) ? Math.abs(Math.sin(tick * 0.25 + a.homeX)) * 3 : 0;
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.ellipse(a.x, a.y + 14, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
+      if (a.img && a.img.complete && a.img.naturalWidth > 0) {
+        ctx.save();
+        ctx.translate(a.x, a.y - hop);
+        ctx.scale(a.vx >= 0 ? -1 : 1, 1);
+        ctx.drawImage(a.img, -a.w / 2, -a.h / 2, a.w, a.h);
+        ctx.restore();
+      }
+      if (tick < a.greetUntil) {
+        ctx.fillStyle = '#fff9eb';
+        ctx.strokeStyle = '#7c471e';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(a.x - 32, a.y - 42, 64, 18, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#4a2810';
+        ctx.font = 'bold 10px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(a.say, a.x, a.y - 29);
+      }
+    } else if (item.kind === 'villager') {
+      const v = item.v;
+      const idleY = Math.sin(tick * 0.06 + v.id) * 1.5;
+      const faceDir = (nearIdx === v.id && player.x < v.x) ? -1 : 1;
+
+      ctx.fillStyle = 'rgba(0,0,0,0.26)';
+      ctx.beginPath(); ctx.ellipse(v.x, v.y + 18, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (v.spriteSrc) {
+        const im = loadImage(v.spriteSrc);
+        if (im && im.complete && im.naturalWidth > 0) {
+          ctx.save();
+          ctx.translate(v.x, v.y + idleY);
+          ctx.scale(faceDir, 1);
+          ctx.drawImage(im, -66, -60, 132, 112);
+          ctx.restore();
+        }
+      } else if (v.name === 'Doctor') {
+        drawDoctorSprite(v.x, v.y, tick);
+      } else if (v.name === 'Zack') {
+        drawZackSprite(v.x, v.y, tick);
+      } else if (v.name === 'Gray') {
+        drawGraySprite(v.x, v.y, tick);
+      } else {
+        drawGoddessSprite(v.x, v.y, tick);
+      }
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      ctx.beginPath(); ctx.roundRect(v.x - 42, v.y + 22, 84, 18, 5); ctx.fill();
+      ctx.fillStyle = '#fff8e7';
+      ctx.font = 'bold 10.5px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(v.name, v.x, v.y + 34);
+
+      drawSpeechBubble(v.x, v.y, v.code, visitedSet.has(v.id), nearIdx === v.id || activeVillagerId === v.id);
+    } else {
+      const stepBob = player.moving ? Math.abs(Math.sin(tick * 0.35)) * 5 : Math.sin(tick * 0.07) * 1;
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath(); ctx.ellipse(player.x, player.y + 18, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (peteImg && peteImg.complete && peteImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.translate(player.x, player.y - stepBob);
+        ctx.scale(player.facing, 1);
+        ctx.drawImage(peteImg, -68, -62, 136, 115);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.roundRect(player.x - 24, player.y + 22, 48, 17, 5); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PETE', player.x, player.y + 34);
+    }
+  });
+
+  // 5. Chimney Smoke Particles
+  for (let i = SMOKE.length - 1; i >= 0; i--) {
+    const s = SMOKE[i];
+    s.life--; s.y -= 0.7; s.x += Math.sin(tick * 0.05 + i) * 0.35; s.r += 0.14;
+    if (s.life <= 0) { SMOKE.splice(i, 1); continue; }
+    ctx.fillStyle = `rgba(255, 255, 255, ${(s.life / 55) * 0.5})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 6. Fluttering Butterflies
+  BUTTERFLIES.forEach((b, idx) => {
+    b.angle += 0.05;
+    const bx = b.x + Math.cos(b.angle) * 32;
+    const by = b.y + Math.sin(b.angle * 1.4) * 18;
+    const wing = Math.abs(Math.sin(tick * 0.35 + idx)) * 4 + 2;
+    ctx.fillStyle = b.color;
+    ctx.fillRect(bx - wing, by - 2, wing, 4);
+    ctx.fillRect(bx + 1, by - 2, wing, 4);
+  });
+
+  // 7. Drifting Spring Blossom Petals
+  PETALS.forEach(p => {
+    p.x += p.vx + Math.sin(tick * 0.04 + p.sway) * 0.4;
+    p.y += p.vy;
+    if (p.x > 1285) p.x = -10;
+    if (p.y > 725) { p.y = -10; p.x = Math.random() * 1280; }
+    ctx.fillStyle = p.color;
+    ctx.fillRect(Math.round(p.x), Math.round(p.y), 5, 4);
+  });
+
+  // 8. Soft Moving Cloud Shadows on Meadow
+  CLOUDS_SHADOW.forEach(cs => {
+    cs.x += cs.spd;
+    if (cs.x > 1420) cs.x = -280;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.07)';
+    ctx.beginPath(); ctx.ellipse(cs.x, cs.y, cs.w / 2, cs.h / 2, 0, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // 9. Time-of-Day Atmosphere (Day / Sunset / Night Lanterns & Fireflies!)
+  if (timeOfDay === 'sunset') {
+    ctx.fillStyle = 'rgba(234, 88, 12, 0.22)';
+    ctx.fillRect(0, 0, 1280, 720);
+  } else if (timeOfDay === 'night') {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.46)';
+    ctx.fillRect(0, 0, 1280, 720);
+  }
+
+  // Warm glowing windows & street lanterns at Sunset / Night
+  if (timeOfDay !== 'day') {
+    GLOW_WINDOWS.forEach(w => {
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+      ctx.fillRect(w.x, w.y, w.w, w.h);
+    });
+    STREET_LAMPS.forEach(l => {
+      const grad = ctx.createRadialGradient(l.x, l.y - 28, 4, l.x, l.y - 28, 65);
+      grad.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+      grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(l.x, l.y - 28, 65, 0, Math.PI * 2); ctx.fill();
+    });
+    // Fireflies glowing at night
+    for (let f = 0; f < 16; f++) {
+      const fx = 100 + ((f * 173 + tick * 0.7) % 1080);
+      const fy = 120 + ((f * 97 + Math.sin(tick * 0.05 + f) * 28) % 480);
+      const alpha = 0.4 + 0.6 * Math.abs(Math.sin(tick * 0.08 + f));
+      ctx.fillStyle = `rgba(190, 242, 100, ${alpha})`;
+      ctx.fillRect(fx, fy, 4, 4);
+    }
+  } else {
+    // Crisp daytime sky windows
+    GLOW_WINDOWS.forEach(w => {
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillRect(w.x, w.y, w.w, w.h);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(w.x, w.y, w.w, 3);
+    });
+  }
+
+  // 10. Nearby interaction prompt
+  if (nearIdx !== null && !dlgOpen) {
+    const nv = VILLAGERS[nearIdx];
+    ctx.fillStyle = 'rgba(20, 83, 45, 0.92)';
+    ctx.strokeStyle = '#86efac';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(player.x - 95, player.y - 72, 190, 26, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Tekan SPASI: Bicara dgn ${nv.name}`, player.x, player.y - 55);
+  }
+
+  requestAnimationFrame(updateAndRender);
+}
+
+renderHUD();
+requestAnimationFrame(updateAndRender);
+</script>
+</body>
+</html>
