@@ -2,32 +2,36 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Immersive Virtual Exhibition 3D — Perpustakaan &amp; Galeri Kota Bogor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Galeri Virtual 3D — Perpustakaan &amp; Galeri Kota Bogor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg-hud: #0f172a;
-    --bg-surface: #1e293b;
-    --border-hud: #334155;
-    --ink-primary: #f8fafc;
-    --ink-muted: #cbd5e1;
-    --accent-primary: #1d4ed8;
-    --accent-primary-hover: #1e40af;
-    --accent-primary-border: #3b82f6;
-    --accent-brass: #d4a44a;
-    --accent-cream: #f4f6fa;
+    --hud-glass: rgba(15, 23, 42, 0.82);
+    --hud-border: rgba(255, 255, 255, 0.14);
+    --btn-bg: rgba(30, 41, 59, 0.78);
+    --ink: #f8fafc;
+    --muted: #cbd5e1;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-400: #60a5fa;
+    --cream: #f8fafc;
+    --slate-900: #0f172a;
   }
   html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
     background: #0f172a;
-    color: var(--ink-primary);
+    color: var(--ink);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
   #stage {
     position: fixed;
@@ -36,24 +40,24 @@
     height: 100%;
     display: block;
     cursor: default;
+    touch-action: none;
   }
-
   button:focus-visible, a:focus-visible {
-    outline: 3px solid var(--accent-brass);
+    outline: 3px solid var(--blue-400);
     outline-offset: 2px;
   }
 
-  /* Welcome / Lobby Overlay */
+  /* Welcome Modal (Solid high-contrast surface, zero heavy blur) */
   .welcome-overlay {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(15, 20, 18, 0.9);
+    background: rgba(9, 14, 28, 0.88);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    transition: opacity 0.35s ease, visibility 0.35s ease;
+    padding: 16px;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
   }
   .welcome-overlay.hidden {
     opacity: 0;
@@ -61,51 +65,54 @@
     pointer-events: none;
   }
   .welcome-card {
-    max-width: 740px;
+    max-width: 720px;
     width: 100%;
-    background: var(--accent-cream);
-    color: #191f1c;
-    border-radius: 14px;
-    border: 2px solid #2b221b;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    padding: 28px 30px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: var(--slate-900);
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    padding: 26px 28px;
   }
   .welcome-header {
     display: flex;
     align-items: center;
-    gap: 15px;
-    border-bottom: 1px solid #d7cfc2;
-    padding-bottom: 16px;
-    margin-bottom: 16px;
+    gap: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
   }
   .welcome-header img {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
-    background: #ffffff;
-    border-radius: 10px;
-    border: 1px solid #cfc6b8;
-    padding: 4px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 5px;
+    flex-shrink: 0;
   }
   .kicker {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.1px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
-    color: var(--accent-primary);
+    color: var(--blue-700);
     margin-bottom: 3px;
   }
   .welcome-title {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 700;
-    line-height: 1.12;
-    color: #151a17;
+    line-height: 1.15;
+    color: var(--slate-900);
   }
   .welcome-lead {
-    font-size: 14px;
-    line-height: 1.62;
-    color: #323a35;
+    font-size: 13.8px;
+    line-height: 1.6;
+    color: #334155;
     margin-bottom: 16px;
   }
   .controls-grid {
@@ -115,25 +122,25 @@
     margin-bottom: 20px;
   }
   .ctrl-item {
-    background: #ebe4d7;
-    border: 1px solid #d1c7b7;
-    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     padding: 10px 12px;
   }
   .ctrl-key {
     display: inline-block;
-    background: #1d2521;
-    color: #f8f5ee;
+    background: var(--slate-900);
+    color: #ffffff;
     font-size: 11px;
     font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 5px;
-    margin-bottom: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 5px;
   }
   .ctrl-desc {
     font-size: 12.2px;
-    color: #2c3530;
-    line-height: 1.4;
+    color: #475569;
+    line-height: 1.42;
   }
   .welcome-actions {
     display: flex;
@@ -142,33 +149,41 @@
     align-items: center;
   }
   .btn-enter {
-    background: var(--accent-primary);
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
     color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
+    border-radius: 999px;
+    padding: 12px 22px;
     font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
-    transition: background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    transition: transform 0.16s ease, filter 0.16s ease;
   }
-  .btn-enter:hover { background: var(--accent-primary-hover); }
+  .btn-enter:hover { transform: translateY(-1px); filter: brightness(1.06); }
   .btn-secondary {
     background: #ffffff;
-    color: #191f1c;
-    border: 1.5px solid #2b221b;
-    border-radius: 8px;
-    padding: 10px 16px;
+    color: var(--slate-900);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 10px 18px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .btn-secondary:hover { background: #ede6da; }
+  .btn-secondary:hover { background: #f8fafc; border-color: var(--blue-600); }
 
-  /* Top Gallery HUD Bar */
+  /* Floating Top HUD (Glass Pill #1 of max 2) */
   .hud-top {
     position: fixed;
     top: 12px;
@@ -181,33 +196,36 @@
     gap: 10px;
     pointer-events: none;
   }
-  .hud-group {
+  .hud-dock {
     pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(15, 23, 42, 0.94);
-    border: 1px solid var(--border-hud);
-    border-radius: 10px;
-    padding: 6px 10px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    background: var(--hud-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--hud-border);
+    border-radius: 999px;
+    padding: 5px 8px;
+    box-shadow: 0 8px 28px rgba(2, 6, 23, 0.32);
   }
   .brand-pill {
+    padding: 5px 14px 5px 6px;
     gap: 10px;
-    padding: 6px 12px;
   }
   .brand-pill img {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
     background: #ffffff;
-    border-radius: 5px;
-    padding: 2px;
+    border-radius: 50%;
+    padding: 3px;
+    flex-shrink: 0;
   }
   .brand-name {
     font-size: 12.5px;
     font-weight: 800;
-    color: var(--ink-primary);
+    color: #ffffff;
     line-height: 1.15;
     white-space: nowrap;
   }
@@ -218,21 +236,21 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    margin-top: 2px;
+    margin-top: 1px;
     white-space: nowrap;
   }
   .zone-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #60a5fa;
+    background: var(--blue-400);
   }
-  .hud-btn {
-    background: var(--bg-surface);
-    color: var(--ink-primary);
-    border: 1px solid #334155;
-    border-radius: 7px;
-    padding: 6px 11px;
+  .pill-btn {
+    background: var(--btn-bg);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 7px 13px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -240,113 +258,69 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     white-space: nowrap;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, border-color 0.16s ease;
   }
-  .hud-btn:hover { background: #273549; border-color: #60a5fa; }
-  .hud-btn.active { background: var(--accent-primary); border-color: var(--accent-primary-border); color: #ffffff; }
+  .pill-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .pill-btn:hover { transform: translateY(-1px); background: rgba(51, 65, 85, 0.92); border-color: rgba(96, 165, 250, 0.55); }
+  .pill-btn:active { transform: scale(0.97); }
+  .pill-btn.primary {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    border-color: rgba(147, 197, 253, 0.4);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  }
+  .pill-btn.primary.active {
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    border-color: #93c5fd;
+  }
+  .badge-count {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
 
-  .crosshair { display: none; }
+  /* Hover Artwork Hint Pill */
   .aim-toast {
     position: fixed;
-    top: 62px;
+    top: 64px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 26;
-    background: rgba(15, 23, 42, 0.96);
-    color: var(--ink-primary);
-    border: 1px solid var(--accent-primary-border);
-    border-radius: 8px;
-    padding: 6px 14px;
+    background: rgba(15, 23, 42, 0.94);
+    color: #ffffff;
+    border: 1px solid var(--blue-400);
+    border-radius: 999px;
+    padding: 6px 14px 6px 8px;
     font-size: 12px;
     font-weight: 700;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.15s ease;
     white-space: nowrap;
+    max-width: 90vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .aim-toast.visible { opacity: 1; }
   .aim-toast .hint-badge {
     display: inline-block;
-    background: var(--accent-primary);
+    background: var(--blue-600);
     color: #ffffff;
     font-size: 10.5px;
     font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
     margin-right: 7px;
   }
 
-  /* Bottom Guided Tour Bar */
-  .tour-dock {
-    position: fixed;
-    bottom: 60px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 29;
-    background: rgba(15, 23, 42, 0.95);
-    border: 1px solid var(--accent-primary-border);
-    border-radius: 9px;
-    padding: 6px 10px 8px;
-    display: none;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-  }
-  .tour-dock.active { display: flex; }
-  .tour-step-badge {
-    background: var(--accent-primary);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 5px;
-    white-space: nowrap;
-  }
-  .tour-text {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-primary);
-    max-width: 340px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .tour-mini-btn {
-    background: var(--bg-surface);
-    color: var(--ink-primary);
-    border: 1px solid #334155;
-    border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-    white-space: nowrap;
-  }
-  .tour-mini-btn:hover { background: #273549; border-color: #60a5fa; }
-  .tour-progress-track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .tour-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #3b82f6;
-    transition: width 0.1s linear;
-  }
-
-  /* Single-Row Bottom Zone Navigation Bar */
+  /* Bottom Floating Controls Dock (Glass Pill #2 of max 2) */
   .zone-nav {
     position: fixed;
-    bottom: 12px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 30;
@@ -354,42 +328,121 @@
     gap: 4px;
     flex-wrap: nowrap;
     align-items: center;
-    background: rgba(15, 23, 42, 0.94);
-    border: 1px solid var(--border-hud);
-    border-radius: 10px;
-    padding: 5px 7px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    background: var(--hud-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--hud-border);
+    border-radius: 999px;
+    padding: 5px 6px;
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.38);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .zone-nav::-webkit-scrollbar { display: none; }
   .zone-btn {
     background: transparent;
-    color: var(--ink-muted);
+    color: var(--muted);
     border: 1px solid transparent;
-    border-radius: 6px;
-    padding: 6px 10px;
+    border-radius: 999px;
+    padding: 6px 12px;
     font-size: 11.8px;
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
-    transition: background 0.15s ease, color 0.15s ease;
+    flex-shrink: 0;
+    transition: background 0.16s ease, color 0.16s ease, transform 0.15s ease;
   }
-  .zone-btn:hover { color: var(--ink-primary); background: #1e293b; }
+  .zone-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
   .zone-btn.active {
-    background: var(--accent-primary);
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
     color: #ffffff;
-    border-color: var(--accent-primary-border);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
   }
 
-  /* Compact Collapsible Minimap */
+  /* Guided Tour Sleek Capsule (Above Zone Nav) */
+  .tour-dock {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 29;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(96, 165, 250, 0.5);
+    border-radius: 999px;
+    padding: 5px 8px 7px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    max-width: calc(100vw - 24px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    overflow: hidden;
+  }
+  .tour-dock.active { display: flex; }
+  .tour-step-badge {
+    background: var(--blue-600);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tour-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f8fafc;
+    max-width: 310px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+  .tour-mini-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tour-mini-btn:hover { background: #334155; border-color: var(--blue-400); }
+  .tour-progress-track {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .tour-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+  }
+
+  /* Compact Collapsible Minimap (Bottom Right) */
   .minimap-wrap {
     position: fixed;
-    bottom: 12px;
+    bottom: 14px;
     right: 14px;
     z-index: 30;
-    background: rgba(15, 23, 42, 0.94);
-    border: 1px solid var(--border-hud);
-    border-radius: 10px;
-    padding: 6px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--hud-border);
+    border-radius: 14px;
+    padding: 7px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
   .minimap-title {
@@ -397,77 +450,143 @@
     font-weight: 800;
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-bottom: 4px;
+    color: var(--muted);
+    margin-bottom: 5px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
   .map-toggle-btn {
-    background: var(--bg-surface);
-    color: var(--ink-primary);
-    border: 1px solid #3f4e47;
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-size: 10px;
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #475569;
+    border-radius: 999px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   #minimap {
     display: block;
-    width: 140px;
-    height: 114px;
-    border-radius: 6px;
-    background: #0e1311;
-    border: 1px solid #2b3530;
+    width: 136px;
+    height: 110px;
+    border-radius: 8px;
+    background: #0b1120;
+    border: 1px solid #1e293b;
     cursor: pointer;
   }
   .minimap-wrap.collapsed #minimap { display: none; }
   .minimap-wrap.collapsed .minimap-title { margin-bottom: 0; }
 
-  /* Exhibit Inspection Lightbox Modal */
+  /* Mobile Virtual Analog Joystick (Visible on ALL touch devices — portrait & landscape!) */
+  .joy-wrap {
+    display: none;
+    position: fixed;
+    bottom: 70px;
+    left: 16px;
+    z-index: 35;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    touch-action: none;
+  }
+  body.is-touch .joy-wrap { display: flex; }
+  @media (hover: none) and (pointer: coarse) {
+    .joy-wrap { display: flex; }
+  }
+  .joy-base {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.72);
+    border: 2px solid rgba(96, 165, 250, 0.45);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+    position: relative;
+    touch-action: none;
+  }
+  .joy-arrows {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-size: 10px;
+    font-weight: 800;
+    color: rgba(148, 163, 184, 0.75);
+  }
+  .joy-arrows span { position: absolute; transform: translate(-50%, -50%); }
+  .joy-arrows .ja-u { top: 13%; left: 50%; }
+  .joy-arrows .ja-d { top: 87%; left: 50%; }
+  .joy-arrows .ja-l { top: 50%; left: 13%; }
+  .joy-arrows .ja-r { top: 50%; left: 87%; }
+  .joy-stick {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .joy-hint {
+    font-size: 10px;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+  }
+
+  /* Lightbox Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 80;
-    background: rgba(12, 16, 14, 0.86);
+    background: rgba(9, 14, 28, 0.86);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-panel {
-    max-width: 1060px;
+    max-width: 1040px;
     width: 100%;
     max-height: 90vh;
-    background: var(--accent-cream);
-    color: #161c19;
-    border-radius: 12px;
-    border: 2px solid #2b221b;
+    background: #ffffff;
+    color: var(--slate-900);
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     overflow: hidden;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
   }
   .modal-media {
-    background: #151a18;
+    background: #0f172a;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    min-height: 340px;
+    padding: 16px;
+    min-height: 300px;
     max-height: 90vh;
     overflow: auto;
   }
   .modal-media img {
     max-width: 100%;
-    max-height: 78vh;
+    max-height: 76vh;
     object-fit: contain;
-    border-radius: 4px;
+    border-radius: 6px;
     background: #ffffff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
   .modal-info {
     padding: 22px 24px;
@@ -489,121 +608,121 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.7px;
-    background: var(--accent-primary);
+    background: var(--blue-700);
     color: #ffffff;
-    padding: 4px 9px;
-    border-radius: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
   }
   .modal-close {
-    background: #e4ddd0;
-    color: #161c19;
-    border: 1px solid #bdb4a4;
-    border-radius: 6px;
-    padding: 5px 10px;
+    background: #f1f5f9;
+    color: var(--slate-900);
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 12px;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     font-family: inherit;
   }
-  .modal-close:hover { background: #d5ccbc; }
+  .modal-close:hover { background: #e2e8f0; }
   .modal-title {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 27px;
     font-weight: 700;
     line-height: 1.15;
     margin-bottom: 5px;
-    color: #111613;
+    color: var(--slate-900);
   }
   .modal-subtitle {
     font-size: 12.5px;
     font-weight: 700;
-    color: #5a4626;
+    color: #475569;
     margin-bottom: 12px;
   }
   .modal-desc {
     font-size: 13.5px;
     line-height: 1.6;
-    color: #29312d;
+    color: #334155;
     margin-bottom: 14px;
   }
   .modal-specs {
-    background: #e9e2d4;
-    border: 1px solid #d1c8b8;
-    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
     padding: 11px 13px;
     margin-bottom: 14px;
     font-size: 12.2px;
     line-height: 1.5;
-    color: #202723;
+    color: #1e293b;
   }
   .modal-specs li { margin-left: 16px; margin-bottom: 3px; }
   .modal-ext-link {
     display: inline-block;
-    background: var(--accent-primary);
+    background: var(--blue-700);
     color: #ffffff;
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 700;
-    padding: 8px 13px;
-    border-radius: 7px;
+    padding: 9px 16px;
+    border-radius: 999px;
     margin-bottom: 12px;
   }
-  .modal-ext-link:hover { background: var(--accent-primary-hover); }
+  .modal-ext-link:hover { background: #1e40af; }
   .modal-footer-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    border-top: 1px solid #d4cbbd;
+    border-top: 1px solid #e2e8f0;
     padding-top: 12px;
   }
   .modal-nav-btn {
-    background: #19211d;
-    color: #f7f4ec;
+    background: var(--slate-900);
+    color: #ffffff;
     border: none;
-    border-radius: 7px;
-    padding: 8px 12px;
+    border-radius: 999px;
+    padding: 8px 14px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
   }
-  .modal-nav-btn:hover { background: #2c3832; }
+  .modal-nav-btn:hover { background: #1e293b; }
 
-  /* Full Exhibit Catalog Drawer */
+  /* Catalog Drawer */
   .catalog-modal {
     position: fixed;
     inset: 0;
     z-index: 75;
-    background: rgba(12, 16, 14, 0.86);
+    background: rgba(9, 14, 28, 0.86);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 16px;
   }
   .catalog-modal.open { display: flex; }
   .catalog-panel {
     max-width: 980px;
     width: 100%;
     max-height: 86vh;
-    background: var(--accent-cream);
-    color: #161c19;
-    border-radius: 12px;
-    border: 2px solid #2b221b;
+    background: #ffffff;
+    color: var(--slate-900);
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
     padding: 22px 24px;
     overflow-y: auto;
   }
   .catalog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
     gap: 11px;
     margin-top: 14px;
   }
   .catalog-card {
     background: #ffffff;
-    border: 1px solid #cfc6b8;
-    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     padding: 9px;
     text-align: left;
     cursor: pointer;
@@ -611,90 +730,101 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .catalog-card:hover { border-color: var(--accent-primary); background: #eff6ff; }
+  .catalog-card:hover { border-color: var(--blue-600); background: #eff6ff; transform: translateY(-2px); }
   .catalog-card img {
     width: 100%;
-    height: 108px;
+    height: 104px;
     object-fit: cover;
-    border-radius: 5px;
-    background: #e2e8f0;
+    border-radius: 8px;
+    background: #f1f5f9;
   }
   .catalog-card-zone {
     font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
-    color: var(--accent-primary);
+    color: var(--blue-700);
   }
   .catalog-card-title {
     font-size: 12px;
     font-weight: 800;
-    color: #161c19;
+    color: var(--slate-900);
     line-height: 1.3;
   }
 
-  .mobile-pad {
-    display: none;
-    position: fixed;
-    bottom: 66px;
-    left: 14px;
-    z-index: 30;
-    gap: 4px;
-  }
+  /* Responsive Mobile Adjustments */
   @media (max-width: 960px) {
-    .brand-name { max-width: 185px; overflow: hidden; text-overflow: ellipsis; }
+    .brand-name { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
     .minimap-wrap { display: none; }
-    .zone-nav { max-width: calc(100vw - 20px); overflow-x: auto; }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 680px) {
+    .hud-top { top: 10px; left: 10px; right: 10px; gap: 6px; }
+    .brand-name { display: none; }
+    .brand-pill { padding: 4px 10px 4px 4px; gap: 6px; }
+    .pill-btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
+    .hide-sm { display: none; }
     .modal-panel { grid-template-columns: 1fr; }
-    .modal-media { max-height: 40vh; min-height: 200px; }
+    .modal-media { max-height: 38vh; min-height: 190px; }
     .controls-grid { grid-template-columns: 1fr; }
-    .mobile-pad { display: grid; grid-template-columns: repeat(3, 38px); }
-    .pad-btn {
-      width: 38px; height: 38px;
-      background: var(--bg-hud); color: #fff;
-      border: 1px solid var(--border-hud); border-radius: 7px;
-      font-weight: 800; font-size: 14px;
-    }
+    .tour-text { max-width: 135px; }
+    .zone-nav { bottom: 10px; }
+    .joy-wrap { bottom: 64px; left: 12px; }
+  }
+  @media (max-width: 480px) {
+    .brand-pill { padding: 4px; }
+    .brand-pill > div { display: none; }
+    .hud-dock { padding: 4px 6px; gap: 4px; }
+    .pill-btn { padding: 6px 8px; }
   }
 </style>
 </head>
 <body>
 
 <canvas id="stage" aria-label="Galeri Museum Virtual 3D Perpustakaan dan Galeri Kota Bogor"></canvas>
-<div id="crosshair" class="crosshair" aria-hidden="true"></div>
 <div id="aimToast" class="aim-toast" role="status" aria-live="polite"></div>
 
-<!-- Top HUD -->
+<!-- Top Floating Glass Pill Bar -->
 <header class="hud-top">
-  <div class="hud-group brand-pill">
+  <div class="hud-dock brand-pill">
     <img src="../public/images/logo-perpus-bogor.png" alt="Logo Perpustakaan dan Galeri Kota Bogor">
     <div>
       <div class="brand-name">Galeri Virtual 3D &mdash; Perpustakaan &amp; Galeri Kota Bogor</div>
       <div class="zone-indicator"><span class="zone-dot"></span><span id="currentZoneLabel">Rotunda Utama</span></div>
     </div>
   </div>
-  <div class="hud-group">
-    <button type="button" class="hud-btn" id="btnTour" onclick="toggleGuidedTour()" title="Mulai atau hentikan Tur Otomatis (T)">&#9654; Tur Otomatis</button>
-    <button type="button" class="hud-btn" id="btnCatalog" onclick="openCatalog()" title="Daftar seluruh karya pameran (M)">&#9783; Katalog (25)</button>
-    <button type="button" class="hud-btn" onclick="openWelcome()" title="Panduan Kontrol">? Panduan</button>
-    <a href="index.html" class="hud-btn" title="Kembali ke Hub Presentasi">&larr; Hub</a>
+  <div class="hud-dock">
+    <button type="button" class="pill-btn primary" id="btnTour" onclick="toggleGuidedTour()" title="Tur Otomatis (T)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+      <span>Tur <span class="hide-sm">Otomatis</span></span>
+    </button>
+    <button type="button" class="pill-btn" id="btnCatalog" onclick="openCatalog()" title="Katalog 25 Karya (M)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="hide-sm">Katalog</span><span class="badge-count">25</span>
+    </button>
+    <button type="button" class="pill-btn" onclick="openWelcome()" title="Panduan Kontrol">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+      <span class="hide-sm">Panduan</span>
+    </button>
+    <a href="index.html" class="pill-btn" title="Kembali ke Hub Presentasi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Hub</span>
+    </a>
   </div>
 </header>
 
-<!-- Clean Single-Line Guided Tour Dock -->
+<!-- Sleek Guided Tour Capsule -->
 <div class="tour-dock" id="tourDock" role="region" aria-label="Kontrol Tur Otomatis">
   <span class="tour-step-badge" id="tourBadge">1 / 8</span>
   <span class="tour-text" id="tourStatusText">Rotunda Utama</span>
-  <button type="button" class="tour-mini-btn" onclick="stepTour(-1)" title="Titik Sebelumnya">&#9664;</button>
-  <button type="button" class="tour-mini-btn" id="btnTourPause" onclick="toggleTourPause()" title="Jeda / Lanjutkan Tur">Jeda</button>
-  <button type="button" class="tour-mini-btn" onclick="stepTour(1)" title="Titik Berikutnya">&#9654;</button>
-  <button type="button" class="tour-mini-btn" onclick="stopGuidedTour()" title="Akhiri Tur">&times;</button>
+  <button type="button" class="tour-mini-btn" onclick="stepTour(-1)" title="Sebelumnya">&lsaquo;</button>
+  <button type="button" class="tour-mini-btn" id="btnTourPause" onclick="toggleTourPause()" title="Jeda / Lanjutkan">Jeda</button>
+  <button type="button" class="tour-mini-btn" onclick="stepTour(1)" title="Berikutnya">&rsaquo;</button>
+  <button type="button" class="tour-mini-btn" onclick="stopGuidedTour()" title="Tutup Tur">&times;</button>
   <div class="tour-progress-track"><div class="tour-progress-fill" id="tourProgressFill"></div></div>
 </div>
 
-<!-- Single-Row Bottom Zone Navigation Bar -->
+<!-- Bottom Zone Switcher Pill -->
 <nav class="zone-nav" aria-label="Navigasi Zona Galeri">
   <button type="button" class="zone-btn active" data-zone="rotunda" onclick="teleportToZone('rotunda')">0. Rotunda</button>
   <button type="button" class="zone-btn" data-zone="fasilitas" onclick="teleportToZone('fasilitas')">1. Fasilitas</button>
@@ -703,63 +833,69 @@
   <button type="button" class="zone-btn" data-zone="publikasi" onclick="teleportToZone('publikasi')">4. Publikasi</button>
 </nav>
 
-<!-- Compact Collapsible Minimap -->
+<!-- Virtual Analog Thumbstick for Mobile / Tablet Touchscreens -->
+<div class="joy-wrap" id="joyWrap" aria-label="Joystick Gerak Layar Sentuh">
+  <div class="joy-base" id="joyBase">
+    <div class="joy-arrows">
+      <span class="ja-u">&#9650;</span>
+      <span class="ja-d">&#9660;</span>
+      <span class="ja-l">&#9664;</span>
+      <span class="ja-r">&#9654;</span>
+    </div>
+    <div class="joy-stick" id="joyStick"></div>
+  </div>
+  <div class="joy-hint">Seret untuk Jalan</div>
+</div>
+
+<!-- Compact Minimap -->
 <div class="minimap-wrap" id="minimapWrap" title="Klik area pada denah untuk berpindah lokasi">
   <div class="minimap-title">
     <span>Denah</span>
-    <button type="button" class="map-toggle-btn" id="mapToggleBtn" onclick="toggleMinimap()" title="Sembunyikan/Tampilkan Denah">&minus;</button>
+    <button type="button" class="map-toggle-btn" id="mapToggleBtn" onclick="toggleMinimap()" title="Lipat Denah">&minus;</button>
   </div>
-  <canvas id="minimap" width="140" height="114"></canvas>
+  <canvas id="minimap" width="136" height="110"></canvas>
 </div>
 
-<!-- Mobile Touch D-Pad -->
-<div class="mobile-pad" aria-label="Kontrol Arah Sentuh">
-  <div></div><button type="button" class="pad-btn" data-move="forward">&uarr;</button><div></div>
-  <button type="button" class="pad-btn" data-move="left">&larr;</button>
-  <button type="button" class="pad-btn" data-move="back">&darr;</button>
-  <button type="button" class="pad-btn" data-move="right">&rarr;</button>
-</div>
-
-<!-- Welcome / Instructions Modal -->
+<!-- Welcome Modal -->
 <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
   <div class="welcome-card">
     <div class="welcome-header">
       <img src="../public/images/logo-perpus-bogor.png" alt="Logo Perpustakaan Kota Bogor">
       <div>
         <div class="kicker">Digital Creative &bull; Proyek PSI Semester 5 &bull; UBSI</div>
-        <h1 class="welcome-title" id="welcomeHeading">Pameran Virtual 3D &mdash; Sistem Reservasi Perpustakaan &amp; Galeri Kota Bogor</h1>
+        <h1 class="welcome-title" id="welcomeHeading">Pameran Virtual 3D &mdash; Perpustakaan &amp; Galeri Kota Bogor</h1>
       </div>
     </div>
     <p class="welcome-lead">
-      Selamat datang di galeri museum virtual 3D. Jelajahi secara mulus <strong>25 materi pameran</strong> yang merangkum 4 ruangan resmi, alur web pelanggan &amp; panel RBAC admin, diagram UML &amp; ERD Notasi Chen (PK spesifik), hasil <strong>79 uji PHPUnit</strong>, hingga poster &amp; brosur publikasi.
+      Jelajahi <strong>25 karya pameran interaktif</strong> secara ringan dan cepat di laptop maupun HP: foto 4 fasilitas resmi, alur web pelanggan &amp; admin RBAC, diagram UML &amp; ERD Notasi Chen, hasil <strong>79 uji PHPUnit</strong>, serta poster dan brosur.
     </p>
     <div class="controls-grid">
       <div class="ctrl-item">
-        <span class="ctrl-key">W / S atau &uarr; / &darr;</span>
-        <div class="ctrl-desc">Berjalan maju &amp; mundur menyusuri galeri (tahan <strong>Shift</strong> untuk berjalan cepat).</div>
+        <span class="ctrl-key">Laptop: W / S &bull; A / D</span>
+        <div class="ctrl-desc"><strong>W / S</strong> (atau Panah Atas/Bawah) untuk maju-mundur; <strong>A / D</strong> (atau Kiri/Kanan) untuk menengok.</div>
       </div>
       <div class="ctrl-item">
-        <span class="ctrl-key">A / D atau &larr; / &rarr;</span>
-        <div class="ctrl-desc">Putar pandangan &amp; menengok ke kiri / kanan secara halus tanpa seret mouse.</div>
+        <span class="ctrl-key">HP / Tablet: Joystick Sentuh</span>
+        <div class="ctrl-desc">Geser <strong>Joystick virtual</strong> di kiri bawah untuk berjalan dan menengok ke segala arah.</div>
       </div>
       <div class="ctrl-item">
-        <span class="ctrl-key">Klik Karya / E</span>
-        <div class="ctrl-desc">Kursor tetap bebas: cukup arahkan kursor &amp; klik bingkai mana pun untuk melihat detail.</div>
+        <span class="ctrl-key">Klik / Tap Langsung Karya</span>
+        <div class="ctrl-desc">Kursor bebas (atau tap layar di HP): klik bingkai mana pun untuk melihat gambar &amp; info lengkap.</div>
       </div>
       <div class="ctrl-item">
-        <span class="ctrl-key">T / M / Klik Denah</span>
-        <div class="ctrl-desc"><strong>Tur Otomatis (T)</strong> berkeliling koridor, atau buka <strong>Katalog (M)</strong>.</div>
+        <span class="ctrl-key">Tur Otomatis (T) / Katalog (M)</span>
+        <div class="ctrl-desc">Putar tur otomatis berkeliling seluruh ruangan atau lompat cepat lewat menu zona di bawah.</div>
       </div>
     </div>
     <div class="welcome-actions">
-      <button type="button" class="btn-enter" onclick="enterMuseum(false)">Masuk &amp; Jelajahi Mandiri</button>
+      <button type="button" class="btn-enter" onclick="enterMuseum(false)">Masuk Galeri Virtual</button>
       <button type="button" class="btn-secondary" onclick="enterMuseum(true)">&#9654; Mulai Tur Otomatis</button>
       <a href="index.html" class="btn-secondary">Kembali ke Hub</a>
     </div>
   </div>
 </div>
 
-<!-- Exhibit Lightbox Inspection Modal -->
+<!-- Lightbox Inspection Modal -->
 <div class="modal-backdrop" id="exhibitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-panel">
     <div class="modal-media">
@@ -769,7 +905,7 @@
       <div>
         <div class="modal-top-bar">
           <span class="modal-zone-badge" id="modalZoneBadge">Zona</span>
-          <button type="button" class="modal-close" onclick="closeExhibitModal()">&times; Tutup (Esc)</button>
+          <button type="button" class="modal-close" onclick="closeExhibitModal()">&times; Tutup</button>
         </div>
         <h2 class="modal-title" id="modalTitle">Judul Karya</h2>
         <div class="modal-subtitle" id="modalSubtitle">Subjudul</div>
@@ -782,7 +918,7 @@
       </div>
       <div class="modal-footer-nav">
         <button type="button" class="modal-nav-btn" onclick="stepModalExhibit(-1)">&larr; Sebelumnya</button>
-        <span id="modalCounter" style="font-size:12px;font-weight:700;color:#4a554f;white-space:nowrap;">1 / 25</span>
+        <span id="modalCounter" style="font-size:12px;font-weight:700;color:#475569;white-space:nowrap;">1 / 25</span>
         <button type="button" class="modal-nav-btn" onclick="stepModalExhibit(1)">Berikutnya &rarr;</button>
       </div>
     </div>
@@ -795,9 +931,9 @@
     <div class="modal-top-bar">
       <div>
         <div class="kicker">Indeks Seluruh Pameran</div>
-        <h2 class="modal-title" id="catalogHeading" style="font-size:25px;">25 Karya &amp; Dokumentasi Pameran</h2>
+        <h2 class="modal-title" id="catalogHeading" style="font-size:24px;">25 Karya &amp; Dokumentasi Pameran</h2>
       </div>
-      <button type="button" class="modal-close" onclick="closeCatalog()">&times; Tutup (Esc)</button>
+      <button type="button" class="modal-close" onclick="closeCatalog()">&times; Tutup</button>
     </div>
     <div class="catalog-grid" id="catalogGrid"></div>
   </div>
@@ -806,9 +942,11 @@
 <script src="assets/three.min.js"></script>
 <script src="assets/exhibition_textures.js"></script>
 <script>
-// =========================================================================
-// 1. ZONA & DATA 25 KARYA PAMERAN
-// =========================================================================
+// Detect touch device early so Virtual Analog Joystick appears in portrait & landscape
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+  document.body.classList.add('is-touch');
+}
+
 const ZONES = {
   rotunda:    { name: 'Rotunda Utama', pos: [0, 1.65, 6.4], lookAt: [0, 2.0, 0] },
   fasilitas:  { name: 'Zona 1: Fasilitas & Gedung', pos: [0, 1.65, -9.8], lookAt: [0, 2.35, -17.35] },
@@ -872,8 +1010,6 @@ const EXHIBITS = [
     desc: 'Area selasar terbuka untuk pameran buku, bazar literasi rakyat, registrasi festival pelajar, dan kegiatan luar ruang komunitas Bogor.',
     bullets: ['Primary Key: room_code = LOB-01', 'Dibuka hingga Minggu s/d 15:00 WIB (Libur Jumat)', 'Dilengkapi stop kontak outdoor & akses taman']
   },
-
-  // ZONA 2 — EAST OUTER WALL
   {
     key: 'ui_beranda', zone: 'aplikasi', zoneLabel: 'Zona 2 • Antarmuka Publik',
     title: 'Halaman Utama & Hero Portal (/beranda)',
@@ -919,8 +1055,6 @@ const EXHIBITS = [
     desc: 'Mendukung masuk cepat via Google OAuth 2.0 (Socialite), registrasi akun email (user_id: USR-XXXX), proteksi bot reCAPTCHA, serta reset sandi OTP Gmail 2FA.',
     bullets: ['Hash Bcrypt & proteksi CSRF Laravel 10', 'Otorisasi RBAC memisahkan Pelanggan vs Petugas', 'Token reset sandi terenkripsi pada password_reset_tokens']
   },
-
-  // ZONA 2 — EAST INNER ISLAND
   {
     key: 'ui_dashboard_admin', zone: 'aplikasi', zoneLabel: 'Zona 2 • Panel Pegawai',
     title: 'Dashboard Admin & KPI Operasional',
@@ -966,8 +1100,6 @@ const EXHIBITS = [
     desc: 'Menghasilkan laporan okupansi per fasilitas dan total penerima manfaat acara yang siap dicetak menjadi dokumen pertanggungjawaban dinas.',
     bullets: ['Agregasi statistik otomatis per kode ruangan', 'Format cetak kop resmi Dinas Arsip & Perpustakaan', 'Filter multi-parameter status dan tanggal']
   },
-
-  // ZONA 3 — WEST OUTER WALL & INNER ISLAND
   {
     key: 'diag_flowchart', zone: 'arsitektur', zoneLabel: 'Zona 3 • Flowchart Sistem',
     title: 'Gambar 2.1 — Flowchart Alur Reservasi',
@@ -1024,8 +1156,6 @@ const EXHIBITS = [
     bullets: ['Menguji aturan Jumat libur & jam istirahat 12:00–13:00', 'Menguji pencegahan bentrok saat admin melakukan verifikasi', 'Daftar lengkap tersedia pada Lampiran 3'],
     link: { href: 'LAMPIRAN_MAKALAH.html#lampiran-3', label: 'Buka Rincian 79 Skenario PHPUnit (Lampiran 3)' }
   },
-
-  // ZONA 4 — SOUTH WALL
   {
     key: 'pub_poster', zone: 'publikasi', zoneLabel: 'Zona 4 • Poster Pameran',
     title: 'Poster Publikasi Resmi Proyek (A4/A3)',
@@ -1065,49 +1195,40 @@ EXHIBITS.forEach((ex, idx) => {
   card.type = 'button';
   card.className = 'catalog-card';
   const imgSrc = (TEXTURES_MAP[ex.key] && TEXTURES_MAP[ex.key].data) ? TEXTURES_MAP[ex.key].data : ex.src;
-  card.innerHTML = `<img src="${imgSrc}" alt="${ex.title}"><div class="catalog-card-zone">${ex.zoneLabel}</div><div class="catalog-card-title">${idx + 1}. ${ex.title}</div>`;
+  card.innerHTML = `<img src="${imgSrc}" alt="${ex.title}" loading="lazy"><div class="catalog-card-zone">${ex.zoneLabel}</div><div class="catalog-card-title">${idx + 1}. ${ex.title}</div>`;
   card.onclick = () => { closeCatalog(); openExhibitModal(idx); };
   catalogGrid.appendChild(card);
 });
 
 // =========================================================================
-// 2. THREE.JS RENDERER, ENVIRONMENT LIGHTING & ARCHITECTURE
+// 2. FAST LIGHTWEIGHT THREE.JS SCENE (Lambert Shading + Capped DPR 1.5)
 // =========================================================================
 const canvas = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const isSmallScreen = window.innerWidth <= 768;
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: !isSmallScreen,
+  powerPreference: 'high-performance'
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.88;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xdfd7c8);
-scene.fog = new THREE.FogExp2(0xdfd7c8, 0.013);
+scene.background = new THREE.Color(0xe2dbd0);
+scene.fog = new THREE.FogExp2(0xe2dbd0, 0.011);
 
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 95);
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.15, 85);
+function updateResponsiveFov() {
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  camera.aspect = aspect;
+  camera.fov = aspect < 1 ? Math.min(78, 62 / Math.max(0.78, aspect)) : 62;
+  camera.updateProjectionMatrix();
+}
+updateResponsiveFov();
 camera.position.set(0, 1.65, 6.4);
 
-// Procedural Studio PMREM Environment (balanced contrast so whites never wash out)
-try {
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x8a8173);
-  const topPanel = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ color: 0xe8dfd0, side: THREE.DoubleSide }));
-  topPanel.position.y = 8;
-  topPanel.rotation.x = Math.PI / 2;
-  envScene.add(topPanel);
-  const warmAccent = new THREE.Mesh(new THREE.PlaneGeometry(10, 4), new THREE.MeshBasicMaterial({ color: 0xc9ab72, side: THREE.DoubleSide }));
-  warmAccent.position.set(8, 3, 0);
-  warmAccent.rotation.y = -Math.PI / 2;
-  envScene.add(warmAccent);
-  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-  pmrem.dispose();
-} catch (e) {}
-
-const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
-
-const camState = { yaw: 0, pitch: 0, targetYaw: 0, targetPitch: 0 };
+const camState = { yaw: 0, pitch: 0 };
 function applyCameraRotation() {
   const euler = new THREE.Euler(camState.pitch, camState.yaw, 0, 'YXZ');
   camera.quaternion.setFromEuler(euler);
@@ -1116,68 +1237,40 @@ function yawPitchToLookAt(pos, target) {
   const dx = target[0] - pos[0];
   const dy = target[1] - pos[1];
   const dz = target[2] - pos[2];
-  const yaw = Math.atan2(-dx, -dz);
-  const horiz = Math.hypot(dx, dz);
-  const pitch = Math.atan2(dy, Math.max(0.01, horiz));
-  return { yaw, pitch };
+  return {
+    yaw: Math.atan2(-dx, -dz),
+    pitch: Math.atan2(dy, Math.max(0.01, Math.hypot(dx, dz)))
+  };
 }
 {
   const initRot = yawPitchToLookAt([0, 1.65, 6.4], [0, 2.0, 0]);
-  camState.yaw = camState.targetYaw = initRot.yaw;
-  camState.pitch = camState.targetPitch = initRot.pitch;
+  camState.yaw = initRot.yaw;
+  camState.pitch = initRot.pitch;
   applyCameraRotation();
 }
 
-function makeWoodFloorTexture() {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 512;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#a47b52';
-  ctx.fillRect(0, 0, 512, 512);
-  const plankH = 64, plankW = 256;
-  for (let row = 0; row < 8; row++) {
-    const offset = (row % 2) * 128;
-    for (let col = -1; col < 3; col++) {
-      const shade = ((row * 7 + col * 13) & 3) * 4 - 6;
-      ctx.fillStyle = `rgb(${164 + shade}, ${123 + shade}, ${82 + shade})`;
-      ctx.fillRect(col * plankW + offset + 2, row * plankH + 2, plankW - 4, plankH - 4);
-      ctx.strokeStyle = 'rgba(65, 42, 22, 0.18)';
-      ctx.lineWidth = 1;
-      for (let g = 0; g < 6; g++) {
-        ctx.beginPath();
-        const y = row * plankH + 8 + g * 9;
-        ctx.moveTo(col * plankW + offset + 4, y);
-        ctx.lineTo(col * plankW + offset + plankW - 6, y + (g % 2 ? 2 : -2));
-        ctx.stroke();
-      }
-    }
-    ctx.fillStyle = '#5c4128';
-    ctx.fillRect(0, row * plankH, 512, 2);
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(14, 12);
-  tex.anisotropy = maxAniso;
-  tex.encoding = THREE.sRGBEncoding;
-  return tex;
-}
+const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 2);
 
-function makePlasterTexture() {
+function makeWoodFloorTexture() {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 256;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#f3eee4';
+  ctx.fillStyle = '#a47b52';
   ctx.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 1400; i++) {
-    const v = 234 + Math.floor(Math.random() * 16);
-    ctx.fillStyle = `rgb(${v},${v - 4},${v - 10})`;
-    ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+  for (let row = 0; row < 4; row++) {
+    const offset = (row % 2) * 64;
+    for (let col = -1; col < 3; col++) {
+      const shade = ((row * 7 + col * 13) & 3) * 4 - 6;
+      ctx.fillStyle = `rgb(${166 + shade}, ${125 + shade}, ${84 + shade})`;
+      ctx.fillRect(col * 128 + offset + 1, row * 64 + 1, 126, 62);
+    }
+    ctx.fillStyle = '#6b4d31';
+    ctx.fillRect(0, row * 64, 256, 1.5);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(10, 3);
+  tex.repeat.set(16, 13);
   tex.anisotropy = maxAniso;
   tex.encoding = THREE.sRGBEncoding;
   return tex;
@@ -1185,24 +1278,20 @@ function makePlasterTexture() {
 
 function makeContactShadowTexture() {
   const c = document.createElement('canvas');
-  c.width = 128; c.height = 128;
+  c.width = 64; c.height = 64;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 62);
-  g.addColorStop(0, 'rgba(18, 14, 10, 0.42)');
-  g.addColorStop(0.55, 'rgba(18, 14, 10, 0.16)');
-  g.addColorStop(1, 'rgba(18, 14, 10, 0)');
+  const g = ctx.createRadialGradient(32, 32, 4, 32, 32, 30);
+  g.addColorStop(0, 'rgba(15, 23, 42, 0.36)');
+  g.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, 64, 64);
   const tex = new THREE.CanvasTexture(c);
-  tex.encoding = THREE.sRGBEncoding;
   return tex;
 }
 const SHADOW_TEX = makeContactShadowTexture();
+const SHADOW_MAT = new THREE.MeshBasicMaterial({ map: SHADOW_TEX, transparent: true, depthWrite: false });
 function addContactShadow(x, z, w, d) {
-  const m = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, d),
-    new THREE.MeshBasicMaterial({ map: SHADOW_TEX, transparent: true, depthWrite: false })
-  );
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), SHADOW_MAT);
   m.rotation.x = -Math.PI / 2;
   m.position.set(x, 0.015, z);
   scene.add(m);
@@ -1211,84 +1300,80 @@ function addContactShadow(x, z, w, d) {
 function wrapCanvasLines(ctx, text, maxWidth) {
   const words = text.split(' ');
   const lines = [];
-  let current = '';
+  let cur = '';
   for (const w of words) {
-    const test = current ? current + ' ' + w : w;
-    if (ctx.measureText(test).width > maxWidth && current) {
-      lines.push(current);
-      current = w;
-    } else {
-      current = test;
-    }
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && cur) { lines.push(cur); cur = w; }
+    else cur = test;
   }
-  if (current) lines.push(current);
+  if (cur) lines.push(cur);
   return lines;
 }
 
 function makePlaqueTexture(numLabel, titleText, subText) {
   const c = document.createElement('canvas');
-  c.width = 640; c.height = 148;
+  c.width = 512; c.height = 120;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#1f1914';
-  ctx.fillRect(0, 0, 640, 148);
-  ctx.strokeStyle = '#c49642';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(5, 5, 630, 138);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 512, 120);
+  ctx.strokeStyle = '#60a5fa';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(3, 3, 506, 114);
 
-  ctx.fillStyle = '#e7be6a';
+  ctx.fillStyle = '#93c5fd';
+  ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(numLabel, 16, 26);
+
+  ctx.fillStyle = '#f8fafc';
   ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(numLabel, 20, 32);
+  const lines = wrapCanvasLines(ctx, titleText, 480).slice(0, 2);
+  lines.forEach((ln, idx) => ctx.fillText(ln, 16, 52 + idx * 24));
 
-  ctx.fillStyle = '#faf7ef';
-  ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
-  const lines = wrapCanvasLines(ctx, titleText, 595).slice(0, 2);
-  lines.forEach((ln, idx) => ctx.fillText(ln, 20, 64 + idx * 29));
-
-  ctx.fillStyle = '#cbc2b2';
-  ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
-  const subY = lines.length > 1 ? 126 : 104;
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+  const subY = lines.length > 1 ? 102 : 84;
   let sub = subText;
-  while (ctx.measureText(sub).width > 595 && sub.length > 10) sub = sub.slice(0, -4) + '...';
-  ctx.fillText(sub, 20, subY);
+  while (ctx.measureText(sub).width > 480 && sub.length > 10) sub = sub.slice(0, -4) + '...';
+  ctx.fillText(sub, 16, subY);
 
   const tex = new THREE.CanvasTexture(c);
-  tex.anisotropy = maxAniso;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
   tex.encoding = THREE.sRGBEncoding;
   return tex;
 }
 
 function makeWingSignTexture(zoneNum, heading, caption) {
   const c = document.createElement('canvas');
-  c.width = 1024; c.height = 160;
+  c.width = 768; c.height = 128;
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#1e3a8a';
-  ctx.fillRect(0, 0, 1024, 160);
+  ctx.fillRect(0, 0, 768, 128);
   ctx.strokeStyle = '#93c5fd';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(6, 6, 1012, 148);
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, 760, 120);
   ctx.fillStyle = '#93c5fd';
-  ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+  ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(zoneNum.toUpperCase(), 512, 46);
+  ctx.fillText(zoneNum.toUpperCase(), 384, 36);
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 42px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(heading, 512, 98);
+  ctx.font = 'bold 34px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(heading, 384, 78);
   ctx.fillStyle = '#dbeafe';
-  ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(caption, 512, 134);
+  ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(caption, 384, 108);
   const tex = new THREE.CanvasTexture(c);
-  tex.anisotropy = maxAniso;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
   tex.encoding = THREE.sRGBEncoding;
   return tex;
 }
 
-scene.add(new THREE.HemisphereLight(0xf6efe0, 0x5c4e3e, 0.56));
-const dirLight = new THREE.DirectionalLight(0xfff0d6, 0.42);
+// Fast 2-light setup (instant vertex shading, zero heavy shaders)
+scene.add(new THREE.HemisphereLight(0xfdfbf6, 0x6b5d4e, 0.96));
+const dirLight = new THREE.DirectionalLight(0xfff4de, 0.36);
 dirLight.position.set(10, 14, 8);
 scene.add(dirLight);
-const rotundaLight = new THREE.PointLight(0xffecc9, 0.36, 22);
-rotundaLight.position.set(0, 4.7, 0);
-scene.add(rotundaLight);
 
 const COLLIDERS = [];
 const ROOM_W = 43.2;
@@ -1297,79 +1382,60 @@ const WALL_H = 5.4;
 
 const floorMesh = new THREE.Mesh(
   new THREE.PlaneGeometry(ROOM_W, ROOM_D),
-  new THREE.MeshStandardMaterial({ map: makeWoodFloorTexture(), roughness: 0.46, metalness: 0.06 })
+  new THREE.MeshLambertMaterial({ map: makeWoodFloorTexture() })
 );
 floorMesh.rotation.x = -Math.PI / 2;
 scene.add(floorMesh);
 
 const rotundaPad = new THREE.Mesh(
-  new THREE.CylinderGeometry(5.6, 5.6, 0.02, 56),
-  new THREE.MeshStandardMaterial({ color: 0xd3c7b4, roughness: 0.68, metalness: 0.02 })
+  new THREE.CircleGeometry(5.6, 40),
+  new THREE.MeshLambertMaterial({ color: 0xddd4c6 })
 );
-rotundaPad.position.set(0, 0.01, 0);
+rotundaPad.rotation.x = -Math.PI / 2;
+rotundaPad.position.set(0, 0.012, 0);
 scene.add(rotundaPad);
 
 const rotundaBorder = new THREE.Mesh(
-  new THREE.RingGeometry(5.32, 5.58, 56),
-  new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45 })
+  new THREE.RingGeometry(5.32, 5.58, 40),
+  new THREE.MeshLambertMaterial({ color: 0x1d4ed8 })
 );
 rotundaBorder.rotation.x = -Math.PI / 2;
-rotundaBorder.position.set(0, 0.024, 0);
+rotundaBorder.position.set(0, 0.018, 0);
 scene.add(rotundaBorder);
-
-const rotundaBrassRing = new THREE.Mesh(
-  new THREE.RingGeometry(5.22, 5.3, 56),
-  new THREE.MeshStandardMaterial({ color: 0xc49642, roughness: 0.3, metalness: 0.72 })
-);
-rotundaBrassRing.rotation.x = -Math.PI / 2;
-rotundaBrassRing.position.set(0, 0.025, 0);
-scene.add(rotundaBrassRing);
 
 const ceilMesh = new THREE.Mesh(
   new THREE.PlaneGeometry(ROOM_W, ROOM_D),
-  new THREE.MeshStandardMaterial({ color: 0xede7db, roughness: 0.85 })
+  new THREE.MeshLambertMaterial({ color: 0xede8de })
 );
 ceilMesh.rotation.x = Math.PI / 2;
 ceilMesh.position.y = WALL_H;
 scene.add(ceilMesh);
 
-const skylight = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 10.5), new THREE.MeshBasicMaterial({ color: 0xfffaf0 }));
+const skylight = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 10.5), new THREE.MeshBasicMaterial({ color: 0xfffcf5 }));
 skylight.rotation.x = Math.PI / 2;
 skylight.position.set(0, WALL_H - 0.03, 0);
 scene.add(skylight);
 
-const beamMat = new THREE.MeshStandardMaterial({ color: 0x2b221b, roughness: 0.65, metalness: 0.1 });
+const beamMat = new THREE.MeshLambertMaterial({ color: 0x332820 });
 for (let z = -12; z <= 12; z += 6) {
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.2, 0.24), beamMat);
-  beam.position.set(0, WALL_H - 0.1, z);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.18, 0.22), beamMat);
+  beam.position.set(0, WALL_H - 0.09, z);
   scene.add(beam);
 }
-for (let m = -3.5; m <= 3.5; m += 3.5) {
-  const mullion = new THREE.Mesh(new THREE.BoxGeometry(10.6, 0.08, 0.12), beamMat);
-  mullion.position.set(0, WALL_H - 0.05, m);
-  scene.add(mullion);
-}
 
-const trackMat = new THREE.MeshStandardMaterial({ color: 0x221d1a, roughness: 0.4, metalness: 0.5 });
-[[0, 4.9, -15.9, 36, 0.08], [0, 4.9, 15.9, 20, 0.08], [19.9, 4.9, 0, 0.08, 30], [-19.9, 4.9, 0, 0.08, 28]].forEach(([x, y, z, w, d]) => {
-  const tr = new THREE.Mesh(new THREE.BoxGeometry(w, 0.07, d), trackMat);
-  tr.position.set(x, y, z);
-  scene.add(tr);
-});
-
-const wallMat = new THREE.MeshStandardMaterial({ map: makePlasterTexture(), roughness: 0.85 });
-const dadoMat = new THREE.MeshStandardMaterial({ color: 0xddd4c5, roughness: 0.72 });
-const baseMat = new THREE.MeshStandardMaterial({ color: 0x231b15, roughness: 0.58 });
+const wallMat = new THREE.MeshLambertMaterial({ color: 0xf4f0e8 });
+const dadoMat = new THREE.MeshLambertMaterial({ color: 0xe1d9cc });
+const baseMat = new THREE.MeshLambertMaterial({ color: 0x261e18 });
 
 function addWall(x, z, w, d, h = WALL_H) {
   const group = new THREE.Group();
   const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
   body.position.y = h / 2;
   group.add(body);
-  const dado = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.92, d + 0.06), dadoMat);
-  dado.position.y = 0.46;
+  const dado = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, 0.9, d + 0.05), dadoMat);
+  dado.position.y = 0.45;
   group.add(dado);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.14, d + 0.08), baseMat);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.07, 0.14, d + 0.07), baseMat);
   base.position.y = 0.07;
   group.add(base);
   group.position.set(x, 0, z);
@@ -1386,30 +1452,21 @@ addWall(-11.4, 0, 0.45, 13.5, 4.15);
 
 [[-6.5, -6.5], [6.5, -6.5], [-6.5, 6.5], [6.5, 6.5]].forEach(([px, pz]) => {
   addWall(px, pz, 0.72, 0.72, WALL_H);
-  addContactShadow(px, pz, 1.8, 1.8);
+  addContactShadow(px, pz, 1.7, 1.7);
 });
 
+// Central Monument Pedestal + Velvet Ropes
+const brassMat = new THREE.MeshLambertMaterial({ color: 0xd4a44a });
+const velvetMat = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
+
 const plinthGroup = new THREE.Group();
-const plinthBase = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.15, 1.35, 1.05, 8),
-  new THREE.MeshStandardMaterial({ color: 0x241c16, roughness: 0.45, metalness: 0.15 })
-);
+const plinthBase = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 1.05, 8), new THREE.MeshLambertMaterial({ color: 0x1e293b }));
 plinthBase.position.y = 0.525;
 plinthGroup.add(plinthBase);
 
-const plinthCap = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.24, 1.24, 0.1, 8),
-  new THREE.MeshStandardMaterial({ color: 0xc49642, roughness: 0.28, metalness: 0.75 })
-);
+const plinthCap = new THREE.Mesh(new THREE.CylinderGeometry(1.24, 1.24, 0.1, 8), brassMat);
 plinthCap.position.y = 1.1;
 plinthGroup.add(plinthCap);
-
-const vitrine = new THREE.Mesh(
-  new THREE.BoxGeometry(1.55, 1.45, 1.55),
-  new THREE.MeshPhysicalMaterial({ color: 0xf4fffb, transparent: true, opacity: 0.22, roughness: 0.08, metalness: 0.1 })
-);
-vitrine.position.y = 1.88;
-plinthGroup.add(vitrine);
 
 const crestMesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 0.95), new THREE.MeshBasicMaterial({ color: 0xffffff }));
 crestMesh.position.y = 1.88;
@@ -1418,89 +1475,69 @@ if (TEXTURES_MAP.logo_resmi) {
   logoImg.onload = () => {
     const lTex = new THREE.Texture(logoImg);
     lTex.needsUpdate = true;
-    lTex.anisotropy = maxAniso;
+    lTex.generateMipmaps = false;
+    lTex.minFilter = THREE.LinearFilter;
     lTex.encoding = THREE.sRGBEncoding;
     crestMesh.material = new THREE.MeshBasicMaterial({ map: lTex });
   };
   logoImg.src = TEXTURES_MAP.logo_resmi.data;
 }
 plinthGroup.add(crestMesh);
-
-const totemSpot = new THREE.Mesh(
-  new THREE.ConeGeometry(1.6, 2.5, 20, 1, true),
-  new THREE.MeshBasicMaterial({ color: 0xfff3d4, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false })
-);
-totemSpot.position.y = 3.6;
-plinthGroup.add(totemSpot);
 scene.add(plinthGroup);
 addContactShadow(0, 0, 3.6, 3.6);
 COLLIDERS.push({ minX: -2.2, maxX: 2.2, minZ: -2.2, maxZ: 2.2 });
 
-const brassMat = new THREE.MeshStandardMaterial({ color: 0xc49642, roughness: 0.28, metalness: 0.78 });
-const velvetMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.72 });
 const postRadius = 2.05;
 const postCoords = [[postRadius, 0], [0, postRadius], [-postRadius, 0], [0, -postRadius]];
 postCoords.forEach(([px, pz], idx) => {
-  const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.06, 16), brassMat);
+  const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.06, 10), brassMat);
   baseDisc.position.set(px, 0.03, pz);
   scene.add(baseDisc);
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.9, 12), brassMat);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.9, 8), brassMat);
   pole.position.set(px, 0.48, pz);
   scene.add(pole);
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), brassMat);
-  knob.position.set(px, 0.96, pz);
-  scene.add(knob);
 
   const [nx, nz] = postCoords[(idx + 1) % 4];
-  const mx = (px + nx) * 0.56;
-  const mz = (pz + nz) * 0.56;
   const curve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(px, 0.88, pz),
-    new THREE.Vector3(mx, 0.66, mz),
+    new THREE.Vector3((px + nx) * 0.56, 0.66, (pz + nz) * 0.56),
     new THREE.Vector3(nx, 0.88, nz)
   ]);
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.025, 8, false), velvetMat));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 10, 0.025, 6, false), velvetMat));
 });
 
-const potMat = new THREE.MeshStandardMaterial({ color: 0xc2b6a3, roughness: 0.72 });
-const soilMat = new THREE.MeshStandardMaterial({ color: 0x33251b, roughness: 0.95 });
-const leafMat1 = new THREE.MeshStandardMaterial({ color: 0x1c4a32, roughness: 0.68 });
-const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x265d40, roughness: 0.64 });
+// Lightweight Potted Botanical Planters
+const potMat = new THREE.MeshLambertMaterial({ color: 0xd1c7b8 });
+const leafMat1 = new THREE.MeshLambertMaterial({ color: 0x1e5237 });
+const leafMat2 = new THREE.MeshLambertMaterial({ color: 0x2b6b49 });
+const leafGeoA = new THREE.SphereGeometry(0.54, 9, 7);
+const leafGeoB = new THREE.SphereGeometry(0.4, 8, 6);
 [[-5.2, -5.2], [5.2, -5.2], [-5.2, 5.2], [5.2, 5.2]].forEach(([px, pz]) => {
   const planter = new THREE.Group();
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.36, 0.72, 18), potMat);
-  pot.position.y = 0.36;
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.35, 0.7, 12), potMat);
+  pot.position.y = 0.35;
   planter.add(pot);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.04, 10, 20), brassMat);
-  rim.rotation.x = Math.PI / 2;
-  rim.position.y = 0.7;
-  planter.add(rim);
-  const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.05, 16), soilMat);
-  soil.position.y = 0.7;
-  planter.add(soil);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.075, 1.05, 8), baseMat);
-  trunk.position.y = 1.2;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.0, 6), baseMat);
+  trunk.position.y = 1.15;
   planter.add(trunk);
-
-  [[0, 1.85, 0, 0.56, leafMat1], [-0.28, 1.55, 0.18, 0.42, leafMat2], [0.26, 1.62, -0.2, 0.44, leafMat2], [0.1, 2.15, 0.14, 0.38, leafMat1]].forEach(([lx, ly, lz, r, mat]) => {
-    const canopy = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), mat);
-    canopy.position.set(lx, ly, lz);
-    canopy.scale.set(1.1, 0.82, 1.1);
-    planter.add(canopy);
-  });
-
+  const c1 = new THREE.Mesh(leafGeoA, leafMat1); c1.position.set(0, 1.82, 0); planter.add(c1);
+  const c2 = new THREE.Mesh(leafGeoB, leafMat2); c2.position.set(-0.26, 1.56, 0.18); planter.add(c2);
+  const c3 = new THREE.Mesh(leafGeoB, leafMat2); c3.position.set(0.24, 1.62, -0.18); planter.add(c3);
   planter.position.set(px, 0, pz);
   scene.add(planter);
-  addContactShadow(px, pz, 1.35, 1.35);
+  addContactShadow(px, pz, 1.3, 1.3);
   COLLIDERS.push({ minX: px - 0.75, maxX: px + 0.75, minZ: pz - 0.75, maxZ: pz + 0.75 });
 });
 
+// Museum Benches
+const benchTopMat = new THREE.MeshLambertMaterial({ color: 0x3b2a1e });
+const benchLegMat = new THREE.MeshLambertMaterial({ color: 0xc4b9a8 });
 function addBench(x, z, rotY) {
   const b = new THREE.Group();
-  const cushion = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.13, 0.78), new THREE.MeshStandardMaterial({ color: 0x3b2a1e, roughness: 0.6 }));
+  const cushion = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.13, 0.78), benchTopMat);
   cushion.position.y = 0.47;
   b.add(cushion);
-  const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.66), new THREE.MeshStandardMaterial({ color: 0xbcb19f, roughness: 0.7 }));
+  const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.66), benchLegMat);
   leg1.position.set(-0.92, 0.21, 0);
   b.add(leg1);
   const leg2 = leg1.clone();
@@ -1533,19 +1570,14 @@ addWingBanner(-11.16, 2.55, 0, Math.PI / 2, 'Pintu Masuk Zona 3 • Sayap Barat'
 addWingBanner(0, 4.45, 17.34, Math.PI, 'Zona 4 • Publikasi Digital', 'Poster, Brosur & Presentasi', 'Materi Sosialisasi Resmi Perpustakaan Kota Bogor');
 
 // =========================================================================
-// 3. BUILD 25 INTERACTIVE FRAMED EXHIBITS
+// 3. BUILD 25 FRAMED EXHIBITS (Shared Geometry & Zero Cones for 60FPS)
 // =========================================================================
 const INTERACTIVE_MESHES = [];
-const FRAME_WOOD = new THREE.MeshStandardMaterial({ color: 0x241b15, roughness: 0.48, metalness: 0.1 });
-const FRAME_BRASS = new THREE.MeshStandardMaterial({ color: 0xd4a44a, roughness: 0.28, metalness: 0.78 });
-const MAT_BOARD = new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.9 });
-const CONE_MAT = new THREE.MeshBasicMaterial({
-  color: 0xfff2d2,
-  transparent: true,
-  opacity: 0.055,
-  side: THREE.DoubleSide,
-  depthWrite: false
-});
+const FRAME_WOOD = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+const FRAME_HOVER = new THREE.MeshBasicMaterial({ color: 0x3b82f6 });
+const MAT_BOARD = new THREE.MeshBasicMaterial({ color: 0xfafaf9 });
+const HIT_MAT = new THREE.MeshBasicMaterial({ visible: false });
+const FIXTURE_GEO = new THREE.CylinderGeometry(0.05, 0.09, 0.2, 8);
 
 EXHIBITS.forEach((ex, index) => {
   const texInfo = TEXTURES_MAP[ex.key];
@@ -1570,15 +1602,15 @@ EXHIBITS.forEach((ex, index) => {
   group.add(frameOut);
 
   const passePartout = new THREE.Mesh(
-    new THREE.BoxGeometry(artW + borderPad * 2, artH + borderPad * 2, 0.09),
+    new THREE.PlaneGeometry(artW + borderPad * 2, artH + borderPad * 2),
     MAT_BOARD
   );
-  passePartout.position.z = 0.025;
+  passePartout.position.z = 0.065;
   group.add(passePartout);
 
   const artMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const artMesh = new THREE.Mesh(new THREE.PlaneGeometry(artW, artH), artMat);
-  artMesh.position.z = 0.075;
+  artMesh.position.z = 0.072;
   group.add(artMesh);
 
   if (texInfo && texInfo.data) {
@@ -1586,19 +1618,16 @@ EXHIBITS.forEach((ex, index) => {
     img.onload = () => {
       const tex = new THREE.Texture(img);
       tex.needsUpdate = true;
-      tex.anisotropy = maxAniso;
-      tex.encoding = THREE.sRGBEncoding;
+      tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
+      tex.encoding = THREE.sRGBEncoding;
       artMat.map = tex;
       artMat.needsUpdate = true;
     };
     img.src = texInfo.data;
   }
 
-  const hitMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(artW + 0.4, artH + 0.8),
-    new THREE.MeshBasicMaterial({ visible: false })
-  );
+  const hitMesh = new THREE.Mesh(new THREE.PlaneGeometry(artW + 0.4, artH + 0.8), HIT_MAT);
   hitMesh.position.set(0, -0.18, 0.085);
   hitMesh.userData = { exhibitIndex: index, frameOut };
   group.add(hitMesh);
@@ -1612,21 +1641,16 @@ EXHIBITS.forEach((ex, index) => {
   plaqueMesh.position.set(0, -artH / 2 - borderPad - 0.36, 0.055);
   group.add(plaqueMesh);
 
-  const fixture = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.095, 0.22, 12), brassMat);
-  fixture.position.set(0, artH / 2 + borderPad + 0.34, 0.32);
+  const fixture = new THREE.Mesh(FIXTURE_GEO, brassMat);
+  fixture.position.set(0, artH / 2 + borderPad + 0.32, 0.3);
   fixture.rotation.x = Math.PI / 5;
   group.add(fixture);
-
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(artW * 0.42, 1.3, 14, 1, true), CONE_MAT);
-  cone.position.set(0, artH / 2 - 0.22, 0.36);
-  cone.rotation.x = -0.14;
-  group.add(cone);
 
   scene.add(group);
 });
 
 // =========================================================================
-// 4. MOMENTUM FPS MOVEMENT, SPLINE GUIDED TOUR & TELEPORT EASING
+// 4. KEYBOARD (W/S + A/D), VIRTUAL ANALOG JOYSTICK & TAP-TO-INSPECT
 // =========================================================================
 const keys = {};
 let hoveredIndex = -1;
@@ -1636,64 +1660,25 @@ const clock = new THREE.Clock();
 
 let velX = 0, velZ = 0, angVel = 0, walkPhase = 0;
 let activeGlide = null;
+const joyState = { active: false, pointerId: null, nx: 0, ny: 0 };
 
 const TOUR_STATIONS = [
-  {
-    label: 'Rotunda Utama: Monumen Perpustakaan Kota Bogor',
-    pos: [0, 6.4], lookAt: [0, 2.0, 0],
-    viaFromPrev: [[-8.5, 8.8]]
-  },
-  {
-    label: 'Zona 1: Profil Gedung & Auditorium AUD-01',
-    pos: [-9.2, -11.8], lookAt: [-9.2, 2.35, -17.35],
-    viaFromPrev: [[-5.6, -4.5], [-7.5, -10.8]]
-  },
-  {
-    label: 'Zona 1: Ruang Multimedia, Rapat & Lobi Luar',
-    pos: [8.8, -11.8], lookAt: [8.8, 2.35, -17.35],
-    viaFromPrev: [[0, -11.8]]
-  },
-  {
-    label: 'Zona 2: Portal Pelanggan, Katalog & Jadwal Real-Time',
-    pos: [16.4, -4.8], lookAt: [21.35, 2.35, -3.5],
-    viaFromPrev: [[16.4, -11.6]]
-  },
-  {
-    label: 'Zona 2: Panel Admin RBAC, Verifikasi & Live Chat',
-    pos: [16.4, 3.2], lookAt: [11.65, 2.35, 0.8],
-    viaFromPrev: [[16.4, 0]]
-  },
-  {
-    label: 'Zona 4: Poster Publikasi, Brosur & Presentasi',
-    pos: [-0.2, 11.4], lookAt: [-0.2, 2.35, 17.35],
-    viaFromPrev: [[16.4, 11.4], [8.5, 11.4]]
-  },
-  {
-    label: 'Zona 3: UML Diagram & ERD Notasi Chen (PK Baru)',
-    pos: [-16.4, 7.2], lookAt: [-21.35, 2.35, 7.2],
-    viaFromPrev: [[-9.5, 11.4], [-16.4, 10.6]]
-  },
-  {
-    label: 'Zona 3: Hasil Uji PHPUnit — 79 Passed (324 Assertions)',
-    pos: [-16.4, 0.0], lookAt: [-11.65, 2.35, 0.0],
-    viaFromPrev: [[-16.4, 3.5]]
-  }
+  { label: 'Rotunda Utama: Monumen Perpustakaan Kota Bogor', pos: [0, 6.4], lookAt: [0, 2.0, 0], viaFromPrev: [[-8.5, 8.8]] },
+  { label: 'Zona 1: Profil Gedung & Auditorium AUD-01', pos: [-9.2, -11.8], lookAt: [-9.2, 2.35, -17.35], viaFromPrev: [[-5.6, -4.5], [-7.5, -10.8]] },
+  { label: 'Zona 1: Ruang Multimedia, Rapat & Lobi Luar', pos: [8.8, -11.8], lookAt: [8.8, 2.35, -17.35], viaFromPrev: [[0, -11.8]] },
+  { label: 'Zona 2: Portal Pelanggan, Katalog & Jadwal Real-Time', pos: [16.4, -4.8], lookAt: [21.35, 2.35, -3.5], viaFromPrev: [[16.4, -11.6]] },
+  { label: 'Zona 2: Panel Admin RBAC, Verifikasi & Live Chat', pos: [16.4, 3.2], lookAt: [11.65, 2.35, 0.8], viaFromPrev: [[16.4, 0]] },
+  { label: 'Zona 4: Poster Publikasi, Brosur & Presentasi', pos: [-0.2, 11.4], lookAt: [-0.2, 2.35, 17.35], viaFromPrev: [[16.4, 11.4], [8.5, 11.4]] },
+  { label: 'Zona 3: UML Diagram & ERD Notasi Chen (PK Baru)', pos: [-16.4, 7.2], lookAt: [-21.35, 2.35, 7.2], viaFromPrev: [[-9.5, 11.4], [-16.4, 10.6]] },
+  { label: 'Zona 3: Hasil Uji PHPUnit — 79 Passed (324 Assertions)', pos: [-16.4, 0.0], lookAt: [-11.65, 2.35, 0.0], viaFromPrev: [[-16.4, 3.5]] }
 ];
 
 const tourState = {
-  active: false,
-  paused: false,
-  idx: 0,
-  phase: 'hold',
-  curve: null,
-  fromQuat: new THREE.Quaternion(),
-  toQuat: new THREE.Quaternion(),
-  elapsed: 0,
-  travelDur: 3.4,
-  holdDur: 4.2
+  active: false, paused: false, idx: 0, phase: 'hold',
+  curve: null, fromQuat: new THREE.Quaternion(), toQuat: new THREE.Quaternion(),
+  elapsed: 0, travelDur: 3.2, holdDur: 4.0
 };
 
-const crosshairEl = document.getElementById('crosshair');
 const aimToastEl = document.getElementById('aimToast');
 const zoneLabelEl = document.getElementById('currentZoneLabel');
 
@@ -1702,48 +1687,91 @@ function isAnyModalOpen() {
     document.getElementById('exhibitModal').classList.contains('open') ||
     document.getElementById('catalogModal').classList.contains('open');
 }
-
 function enterMuseum(startTour) {
   document.getElementById('welcomeOverlay').classList.add('hidden');
-  if (startTour) {
-    startGuidedTour();
-  }
+  if (startTour) startGuidedTour();
 }
 function openWelcome() {
   document.getElementById('welcomeOverlay').classList.remove('hidden');
 }
 
-canvas.addEventListener('click', () => {
-  if (isAnyModalOpen()) return;
-  if (hoveredIndex !== -1) {
-    openExhibitModal(hoveredIndex);
-  }
-});
-
+// Mouse hover raycast + Tap-to-inspect anywhere on canvas
 window.addEventListener('mousemove', (e) => {
   if (isAnyModalOpen()) return;
   pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
 });
 
+canvas.addEventListener('pointerdown', (e) => {
+  if (isAnyModalOpen()) return;
+  pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+  const hits = raycaster.intersectObjects(INTERACTIVE_MESHES, false);
+  if (hits.length > 0 && hits[0].distance < 15.0) {
+    openExhibitModal(hits[0].object.userData.exhibitIndex);
+  }
+});
+
+// Virtual Analog Joystick Logic (Pointer Events -> works on all phones & tablets!)
+const joyBase = document.getElementById('joyBase');
+const joyStick = document.getElementById('joyStick');
+const JOY_MAX_R = 32;
+
+function updateJoystick(clientX, clientY) {
+  const rect = joyBase.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  let dx = clientX - cx;
+  let dy = clientY - cy;
+  const dist = Math.hypot(dx, dy);
+  if (dist > JOY_MAX_R) {
+    dx = (dx / dist) * JOY_MAX_R;
+    dy = (dy / dist) * JOY_MAX_R;
+  }
+  joyStick.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+  joyState.nx = Math.abs(dx / JOY_MAX_R) < 0.12 ? 0 : (dx / JOY_MAX_R);
+  joyState.ny = Math.abs(dy / JOY_MAX_R) < 0.12 ? 0 : (dy / JOY_MAX_R);
+}
+function resetJoystick() {
+  joyState.active = false;
+  joyState.pointerId = null;
+  joyState.nx = 0;
+  joyState.ny = 0;
+  joyStick.style.transform = 'translate(-50%, -50%)';
+}
+joyBase.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  if (tourState.active) stopGuidedTour();
+  activeGlide = null;
+  joyState.active = true;
+  joyState.pointerId = e.pointerId;
+  try { joyBase.setPointerCapture(e.pointerId); } catch {}
+  updateJoystick(e.clientX, e.clientY);
+});
+joyBase.addEventListener('pointermove', (e) => {
+  if (!joyState.active || e.pointerId !== joyState.pointerId) return;
+  e.preventDefault();
+  updateJoystick(e.clientX, e.clientY);
+});
+joyBase.addEventListener('pointerup', (e) => { if (e.pointerId === joyState.pointerId) resetJoystick(); });
+joyBase.addEventListener('pointercancel', (e) => { if (e.pointerId === joyState.pointerId) resetJoystick(); });
+
 window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   keys[k] = true;
-
   if (k === 'escape') {
     if (document.getElementById('exhibitModal').classList.contains('open')) closeExhibitModal();
     else if (document.getElementById('catalogModal').classList.contains('open')) closeCatalog();
     return;
   }
-
   if (document.getElementById('exhibitModal').classList.contains('open')) {
     if (k === 'arrowleft') stepModalExhibit(-1);
     else if (k === 'arrowright') stepModalExhibit(1);
     return;
   }
-
   if (isAnyModalOpen()) return;
-
   if (k === 't') toggleGuidedTour();
   else if (k === 'm') openCatalog();
   else if ((k === 'e' || k === 'enter' || k === ' ') && hoveredIndex !== -1) {
@@ -1753,37 +1781,21 @@ window.addEventListener('keydown', (e) => {
 });
 window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
-const touchMove = { forward: false, back: false, left: false, right: false };
-document.querySelectorAll('.pad-btn').forEach(btn => {
-  const dir = btn.dataset.move;
-  btn.addEventListener('touchstart', (e) => { e.preventDefault(); touchMove[dir] = true; });
-  btn.addEventListener('touchend', () => { touchMove[dir] = false; });
-  btn.addEventListener('mousedown', () => { touchMove[dir] = true; });
-  btn.addEventListener('mouseup', () => { touchMove[dir] = false; });
-});
-
-function startGlideTo(posArr, lookTargetArr, duration = 0.65) {
+function startGlideTo(posArr, lookTargetArr, duration = 0.6) {
   stopGuidedTour();
-  velX = velZ = 0;
+  velX = velZ = angVel = 0;
   const targetRot = yawPitchToLookAt(posArr, lookTargetArr);
   activeGlide = {
-    fromX: camera.position.x,
-    fromZ: camera.position.z,
-    toX: posArr[0],
-    toZ: posArr[2],
-    fromYaw: camState.yaw,
-    toYaw: targetRot.yaw,
-    fromPitch: camState.pitch,
-    toPitch: targetRot.pitch,
-    elapsed: 0,
-    duration
+    fromX: camera.position.x, fromZ: camera.position.z,
+    toX: posArr[0], toZ: posArr[2],
+    fromYaw: camState.yaw, toYaw: targetRot.yaw,
+    fromPitch: camState.pitch, toPitch: targetRot.pitch,
+    elapsed: 0, duration
   };
 }
-
 function teleportToZone(zoneId) {
   const z = ZONES[zoneId];
-  if (!z) return;
-  startGlideTo(z.pos, z.lookAt, 0.65);
+  if (z) startGlideTo(z.pos, z.lookAt, 0.6);
 }
 
 function toggleGuidedTour() {
@@ -1792,7 +1804,7 @@ function toggleGuidedTour() {
 }
 function startGuidedTour() {
   activeGlide = null;
-  velX = velZ = 0;
+  velX = velZ = angVel = 0;
   tourState.active = true;
   tourState.paused = false;
   document.getElementById('btnTour').classList.add('active');
@@ -1813,10 +1825,8 @@ function toggleTourPause() {
 }
 function stepTour(delta) {
   if (!tourState.active) { startGuidedTour(); return; }
-  const nextIdx = (tourState.idx + delta + TOUR_STATIONS.length) % TOUR_STATIONS.length;
-  flyToTourStation(nextIdx, false);
+  flyToTourStation((tourState.idx + delta + TOUR_STATIONS.length) % TOUR_STATIONS.length, false);
 }
-
 function flyToTourStation(idx, instantCheck) {
   tourState.idx = idx;
   const st = TOUR_STATIONS[idx];
@@ -1829,45 +1839,36 @@ function flyToTourStation(idx, instantCheck) {
 
   if (instantCheck && dist < 0.8) {
     const rot = yawPitchToLookAt([camera.position.x, 1.65, camera.position.z], st.lookAt);
-    camState.yaw = camState.targetYaw = rot.yaw;
-    camState.pitch = camState.targetPitch = rot.pitch;
+    camState.yaw = rot.yaw; camState.pitch = rot.pitch;
     applyCameraRotation();
-    tourState.phase = 'hold';
-    tourState.elapsed = 0;
+    tourState.phase = 'hold'; tourState.elapsed = 0;
     return;
   }
 
   const pts = [startVec];
-  if (st.viaFromPrev && dist > 6) {
-    st.viaFromPrev.forEach(([vx, vz]) => pts.push(new THREE.Vector3(vx, 1.65, vz)));
-  } else {
-    pts.push(new THREE.Vector3((startVec.x + endVec.x) * 0.5, 1.65, (startVec.z + endVec.z) * 0.5));
-  }
+  if (st.viaFromPrev && dist > 6) st.viaFromPrev.forEach(([vx, vz]) => pts.push(new THREE.Vector3(vx, 1.65, vz)));
+  else pts.push(new THREE.Vector3((startVec.x + endVec.x) * 0.5, 1.65, (startVec.z + endVec.z) * 0.5));
   pts.push(endVec);
 
   tourState.curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.4);
-  tourState.travelDur = Math.max(1.8, Math.min(4.6, dist * 0.16));
+  tourState.travelDur = Math.max(1.7, Math.min(4.2, dist * 0.15));
   tourState.fromQuat.copy(camera.quaternion);
   const rot = yawPitchToLookAt([st.pos[0], 1.65, st.pos[1]], st.lookAt);
   tourState.toQuat.setFromEuler(new THREE.Euler(rot.pitch, rot.yaw, 0, 'YXZ'));
-  tourState.elapsed = 0;
-  tourState.phase = 'travel';
+  tourState.elapsed = 0; tourState.phase = 'travel';
 }
 
 // =========================================================================
-// 5. MODAL INSPEKSI KARYA & KATALOG
+// 5. MODAL INSPEKSI & KATALOG
 // =========================================================================
 let activeModalIdx = 0;
 function openExhibitModal(idx) {
   activeModalIdx = idx;
-  if (document.pointerLockElement === canvas) document.exitPointerLock();
   const ex = EXHIBITS[idx];
   const texInfo = TEXTURES_MAP[ex.key];
   const modalImg = document.getElementById('modalImg');
   modalImg.src = ex.src;
-  modalImg.onerror = () => {
-    if (texInfo && texInfo.data) modalImg.src = texInfo.data;
-  };
+  modalImg.onerror = () => { if (texInfo && texInfo.data) modalImg.src = texInfo.data; };
   modalImg.alt = ex.title;
 
   document.getElementById('modalZoneBadge').textContent = ex.zoneLabel;
@@ -1875,7 +1876,6 @@ function openExhibitModal(idx) {
   document.getElementById('modalSubtitle').textContent = ex.subtitle;
   document.getElementById('modalDesc').textContent = ex.desc;
   document.getElementById('modalCounter').textContent = `Karya ${idx + 1} / ${EXHIBITS.length}`;
-
   document.getElementById('modalBullets').innerHTML = ex.bullets.map(b => `<li>${b}</li>`).join('');
 
   const linkEl = document.getElementById('modalExtLink');
@@ -1886,25 +1886,15 @@ function openExhibitModal(idx) {
   } else {
     linkEl.style.display = 'none';
   }
-
   document.getElementById('exhibitModal').classList.add('open');
 }
-function closeExhibitModal() {
-  document.getElementById('exhibitModal').classList.remove('open');
-}
-function stepModalExhibit(delta) {
-  openExhibitModal((activeModalIdx + delta + EXHIBITS.length) % EXHIBITS.length);
-}
-function openCatalog() {
-  if (document.pointerLockElement === canvas) document.exitPointerLock();
-  document.getElementById('catalogModal').classList.add('open');
-}
-function closeCatalog() {
-  document.getElementById('catalogModal').classList.remove('open');
-}
+function closeExhibitModal() { document.getElementById('exhibitModal').classList.remove('open'); }
+function stepModalExhibit(delta) { openExhibitModal((activeModalIdx + delta + EXHIBITS.length) % EXHIBITS.length); }
+function openCatalog() { document.getElementById('catalogModal').classList.add('open'); }
+function closeCatalog() { document.getElementById('catalogModal').classList.remove('open'); }
 
 // =========================================================================
-// 6. COLLISION, ZONE SYNC & COLLAPSIBLE MINIMAP
+// 6. COLLISION, ZONE SYNC & THROTTLED MINIMAP
 // =========================================================================
 function resolveCollisions(nx, nz, ox, oz) {
   let finalX = Math.max(-20.85, Math.min(20.85, nx));
@@ -1915,7 +1905,6 @@ function resolveCollisions(nx, nz, ox, oz) {
   }
   return [finalX, finalZ];
 }
-
 function detectCurrentZone(x, z) {
   if (z < -9.5) return 'fasilitas';
   if (z > 10.2) return 'publikasi';
@@ -1923,16 +1912,13 @@ function detectCurrentZone(x, z) {
   if (x < -9.0) return 'arsitektur';
   return 'rotunda';
 }
-
 let lastZoneId = '';
 function updateZoneHighlight() {
   const zId = detectCurrentZone(camera.position.x, camera.position.z);
   if (zId === lastZoneId) return;
   lastZoneId = zId;
   zoneLabelEl.textContent = ZONES[zId].name;
-  document.querySelectorAll('.zone-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.zone === zId);
-  });
+  document.querySelectorAll('.zone-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.zone === zId));
 }
 
 function toggleMinimap() {
@@ -1944,10 +1930,7 @@ function toggleMinimap() {
 
 const miniCanvas = document.getElementById('minimap');
 const mCtx = miniCanvas.getContext('2d');
-function worldToMini(wx, wz) {
-  return [((wx + 22) / 44) * 140, ((wz + 18) / 36) * 114];
-}
-
+function worldToMini(wx, wz) { return [((wx + 22) / 44) * 136, ((wz + 18) / 36) * 110]; }
 miniCanvas.addEventListener('click', (e) => {
   const rect = miniCanvas.getBoundingClientRect();
   const wx = ((e.clientX - rect.left) / rect.width) * 44 - 22;
@@ -1957,22 +1940,20 @@ miniCanvas.addEventListener('click', (e) => {
 });
 
 function drawMinimap() {
-  if (document.getElementById('minimapWrap').classList.contains('collapsed')) return;
-  mCtx.fillStyle = '#0e1311';
-  mCtx.fillRect(0, 0, 140, 114);
-
-  mCtx.strokeStyle = '#4e6359';
+  const wrap = document.getElementById('minimapWrap');
+  if (!wrap || window.getComputedStyle(wrap).display === 'none' || wrap.classList.contains('collapsed')) return;
+  mCtx.fillStyle = '#0b1120';
+  mCtx.fillRect(0, 0, 136, 110);
+  mCtx.strokeStyle = '#334155';
   mCtx.lineWidth = 1.5;
-  mCtx.strokeRect(3, 3, 134, 108);
-
-  mCtx.fillStyle = '#d4cbbd';
+  mCtx.strokeRect(3, 3, 130, 104);
+  mCtx.fillStyle = '#cbd5e1';
   const [eX, eY] = worldToMini(11.4, -8.75);
-  mCtx.fillRect(eX - 1.5, eY, 3, (17.5 / 36) * 114);
+  mCtx.fillRect(eX - 1.5, eY, 3, (17.5 / 36) * 110);
   const [wX, wY] = worldToMini(-11.4, -6.75);
-  mCtx.fillRect(wX - 1.5, wY, 3, (13.5 / 36) * 114);
-
+  mCtx.fillRect(wX - 1.5, wY, 3, (13.5 / 36) * 110);
   const [cx, cy] = worldToMini(0, 0);
-  mCtx.fillStyle = '#c49642';
+  mCtx.fillStyle = '#d4a44a';
   mCtx.beginPath(); mCtx.arc(cx, cy, 4, 0, Math.PI * 2); mCtx.fill();
 
   EXHIBITS.forEach((ex, i) => {
@@ -1982,21 +1963,18 @@ function drawMinimap() {
   });
 
   const [px, py] = worldToMini(camera.position.x, camera.position.z);
-  const dirX = -Math.sin(camState.yaw);
-  const dirZ = -Math.cos(camState.yaw);
-  mCtx.strokeStyle = 'rgba(228, 186, 103, 0.78)';
+  mCtx.strokeStyle = 'rgba(147, 197, 253, 0.85)';
   mCtx.lineWidth = 2;
   mCtx.beginPath();
   mCtx.moveTo(px, py);
-  mCtx.lineTo(px + dirX * 12, py + dirZ * 12);
+  mCtx.lineTo(px - Math.sin(camState.yaw) * 12, py - Math.cos(camState.yaw) * 12);
   mCtx.stroke();
-
   mCtx.fillStyle = '#ffffff';
   mCtx.beginPath(); mCtx.arc(px, py, 3.2, 0, Math.PI * 2); mCtx.fill();
 }
 
 // =========================================================================
-// 7. CINEMATIC 60FPS ANIMATION & RAYCAST LOOP
+// 7. ANIMATION LOOP (Low-Overhead 60FPS)
 // =========================================================================
 function shortestAngleDiff(current, target) {
   let diff = (target - current) % (Math.PI * 2);
@@ -2004,19 +1982,18 @@ function shortestAngleDiff(current, target) {
   if (diff < -Math.PI) diff += Math.PI * 2;
   return diff;
 }
-function easeInOutSine(t) {
-  return -(Math.cos(Math.PI * t) - 1) / 2;
-}
+function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
 const progFillEl = document.getElementById('tourProgressFill');
+let frameCounter = 0;
 
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
+  frameCounter++;
 
   crestMesh.rotation.y = t * 0.42;
-  crestMesh.position.y = 1.88 + Math.sin(t * 1.4) * 0.04;
 
   if (!isAnyModalOpen()) {
     if (tourState.active) {
@@ -2028,19 +2005,13 @@ function animate() {
         camera.position.set(pt.x, 1.65, pt.z);
         camera.quaternion.slerpQuaternions(tourState.fromQuat, tourState.toQuat, eU);
         const eu = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
-        camState.yaw = camState.targetYaw = eu.y;
-        camState.pitch = camState.targetPitch = eu.x;
+        camState.yaw = eu.y; camState.pitch = eu.x;
         progFillEl.style.width = `${(u * 40).toFixed(1)}%`;
-        if (u >= 1) {
-          tourState.phase = 'hold';
-          tourState.elapsed = 0;
-        }
+        if (u >= 1) { tourState.phase = 'hold'; tourState.elapsed = 0; }
       } else {
         const hU = Math.min(1, tourState.elapsed / tourState.holdDur);
         progFillEl.style.width = `${(40 + hU * 60).toFixed(1)}%`;
-        if (hU >= 1 && !tourState.paused) {
-          stepTour(1);
-        }
+        if (hU >= 1 && !tourState.paused) stepTour(1);
       }
       updateZoneHighlight();
     } else if (activeGlide) {
@@ -2049,38 +2020,37 @@ function animate() {
       const e = easeInOutSine(u);
       camera.position.x = activeGlide.fromX + (activeGlide.toX - activeGlide.fromX) * e;
       camera.position.z = activeGlide.fromZ + (activeGlide.toZ - activeGlide.fromZ) * e;
-      camState.yaw = camState.targetYaw = activeGlide.fromYaw + shortestAngleDiff(activeGlide.fromYaw, activeGlide.toYaw) * e;
-      camState.pitch = camState.targetPitch = activeGlide.fromPitch + (activeGlide.toPitch - activeGlide.fromPitch) * e;
+      camState.yaw = activeGlide.fromYaw + shortestAngleDiff(activeGlide.fromYaw, activeGlide.toYaw) * e;
+      camState.pitch = activeGlide.fromPitch + (activeGlide.toPitch - activeGlide.fromPitch) * e;
       applyCameraRotation();
       updateZoneHighlight();
       if (u >= 1) activeGlide = null;
     } else {
       let fwd = 0, turn = 0;
-      if (keys['w'] || keys['arrowup'] || touchMove.forward) fwd += 1;
-      if (keys['s'] || keys['arrowdown'] || touchMove.back) fwd -= 1;
-      if (keys['a'] || keys['arrowleft'] || touchMove.left) turn += 1;
-      if (keys['d'] || keys['arrowright'] || touchMove.right) turn -= 1;
+      if (keys['w'] || keys['arrowup']) fwd += 1;
+      if (keys['s'] || keys['arrowdown']) fwd -= 1;
+      if (keys['a'] || keys['arrowleft']) turn += 1;
+      if (keys['d'] || keys['arrowright']) turn -= 1;
 
-      const targetAngVel = turn * (keys['shift'] ? 2.45 : 1.85);
+      if (joyState.active) {
+        fwd += -joyState.ny;
+        turn += -joyState.nx;
+      }
+
+      const boost = keys['shift'] ? 1.45 : 1.0;
+      const targetAngVel = turn * 1.85 * boost;
       const angSmooth = turn !== 0 ? (1 - Math.exp(-11 * dt)) : (1 - Math.exp(-9.5 * dt));
       angVel += (targetAngVel - angVel) * angSmooth;
-      if (Math.abs(angVel) > 0.002) {
-        camState.yaw += angVel * dt;
-        camState.targetYaw = camState.yaw;
-      } else {
-        angVel = 0;
-      }
+      if (Math.abs(angVel) > 0.002) camState.yaw += angVel * dt;
+      else angVel = 0;
+
       camState.pitch += (0 - camState.pitch) * (1 - Math.exp(-8 * dt));
       applyCameraRotation();
 
-      let targetVX = 0, targetVZ = 0;
-      if (fwd !== 0) {
-        const speed = keys['shift'] ? 8.8 : 5.4;
-        targetVX = -Math.sin(camState.yaw) * fwd * speed;
-        targetVZ = -Math.cos(camState.yaw) * fwd * speed;
-      }
-
-      const moveSmooth = (fwd !== 0) ? (1 - Math.exp(-11 * dt)) : (1 - Math.exp(-8.5 * dt));
+      const speed = 5.4 * boost;
+      const targetVX = -Math.sin(camState.yaw) * fwd * speed;
+      const targetVZ = -Math.cos(camState.yaw) * fwd * speed;
+      const moveSmooth = fwd !== 0 ? (1 - Math.exp(-11 * dt)) : (1 - Math.exp(-8.5 * dt));
       velX += (targetVX - velX) * moveSmooth;
       velZ += (targetVZ - velZ) * moveSmooth;
 
@@ -2088,7 +2058,7 @@ function animate() {
       if (curSpeed > 0.03) {
         const [rx, rz] = resolveCollisions(camera.position.x + velX * dt, camera.position.z + velZ * dt, camera.position.x, camera.position.z);
         walkPhase += dt * Math.min(11, curSpeed * 1.9);
-        const bob = Math.sin(walkPhase) * 0.015 * Math.min(1, curSpeed / 4.8);
+        const bob = Math.sin(walkPhase) * 0.014 * Math.min(1, curSpeed / 4.8);
         camera.position.set(rx, 1.65 + bob, rz);
         updateZoneHighlight();
       } else {
@@ -2098,40 +2068,37 @@ function animate() {
     }
   }
 
-  raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObjects(INTERACTIVE_MESHES, false);
-  let newHover = -1;
-  if (hits.length > 0 && hits[0].distance < 15.0) {
-    newHover = hits[0].object.userData.exhibitIndex;
-  }
-
-  if (newHover !== hoveredIndex) {
-    if (hoveredIndex !== -1) INTERACTIVE_MESHES[hoveredIndex].userData.frameOut.material = FRAME_WOOD;
-    hoveredIndex = newHover;
-    if (hoveredIndex !== -1 && !isAnyModalOpen()) {
-      INTERACTIVE_MESHES[hoveredIndex].userData.frameOut.material = FRAME_BRASS;
-      crosshairEl.classList.add('aiming');
-      aimToastEl.innerHTML = `<span class="hint-badge">KLIK / E</span>${EXHIBITS[hoveredIndex].title}`;
-      aimToastEl.classList.add('visible');
-      canvas.style.cursor = 'pointer';
-    } else {
-      crosshairEl.classList.remove('aiming');
-      aimToastEl.classList.remove('visible');
-      canvas.style.cursor = 'default';
+  // Hover raycast throttled every 3 frames (~20Hz) for zero CPU drag
+  if (frameCounter % 3 === 0) {
+    raycaster.setFromCamera(pointerNDC, camera);
+    const hits = raycaster.intersectObjects(INTERACTIVE_MESHES, false);
+    let newHover = (hits.length > 0 && hits[0].distance < 15.0) ? hits[0].object.userData.exhibitIndex : -1;
+    if (newHover !== hoveredIndex) {
+      if (hoveredIndex !== -1) INTERACTIVE_MESHES[hoveredIndex].userData.frameOut.material = FRAME_WOOD;
+      hoveredIndex = newHover;
+      if (hoveredIndex !== -1 && !isAnyModalOpen()) {
+        INTERACTIVE_MESHES[hoveredIndex].userData.frameOut.material = FRAME_HOVER;
+        aimToastEl.innerHTML = `<span class="hint-badge">KLIK / E</span>${EXHIBITS[hoveredIndex].title}`;
+        aimToastEl.classList.add('visible');
+        canvas.style.cursor = 'pointer';
+      } else {
+        aimToastEl.classList.remove('visible');
+        canvas.style.cursor = 'default';
+      }
     }
   }
 
-  drawMinimap();
+  if (frameCounter % 6 === 1) drawMinimap();
   renderer.render(scene, camera);
 }
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  updateResponsiveFov();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
 updateZoneHighlight();
+drawMinimap();
 animate();
 </script>
 </body>
