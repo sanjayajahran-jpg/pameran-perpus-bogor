@@ -3,19 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manual Book & Dokumentasi Sistem — Sistem Reservasi Perpustakaan Kota Bogor</title>
+<title>Manual Book Resmi Aplikasi Web — Reservasi Fasilitas Perpustakaan &amp; Galeri Kota Bogor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* ==========================================================================
-     GLOBAL RESET & MANUAL BOOK STYLES (SEMI-MAKALAH ACADEMIC THEME)
-     ========================================================================== */
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --primary: #2563eb;
@@ -23,7 +16,7 @@
     --primary-light: #eff6ff;
     --text-main: #0f172a;
     --text-muted: #475569;
-    --text-subtle: #94a3b8;
+    --text-subtle: #64748b;
     --bg-page: #f8fafc;
     --bg-card: #ffffff;
     --border: #e2e8f0;
@@ -31,6 +24,8 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
+
+  html { scroll-behavior: smooth; }
 
   body {
     font-family: var(--font-sans);
@@ -40,11 +35,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ==========================================================================
-     APP HEADER / NAVBAR (STICKY)
-     ========================================================================== */
+  /* HEADER NAVBAR */
   .manual-header {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -53,44 +47,30 @@
   }
 
   .header-container {
-    max-width: 1400px;
+    max-width: 1380px;
     margin: 0 auto;
     padding: 12px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    flex-wrap: wrap;
   }
 
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
 
   .header-logo {
-    width: 42px;
-    height: 42px;
+    width: 42px; height: 42px;
     background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    flex-shrink: 0;
   }
 
-  .header-titles h1 {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text-main);
-    line-height: 1.2;
-  }
-
-  .header-titles p {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
+  .header-titles h1 { font-size: 15px; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+  .header-titles p { font-size: 11.5px; color: var(--text-muted); }
 
   .header-badge {
     background: #dcfce7;
@@ -101,14 +81,11 @@
     padding: 3px 10px;
     border-radius: 9999px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
   }
 
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .btn {
     font-family: inherit;
@@ -121,56 +98,40 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     text-decoration: none;
   }
 
-  .btn-print {
-    background: var(--primary);
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
-  }
-  .btn-print:hover {
-    background: var(--primary-hover);
-  }
+  .btn-print { background: var(--primary); color: #ffffff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28); }
+  .btn-print:hover { background: var(--primary-hover); }
+  .btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+  .btn-secondary:hover { background: #e2e8f0; color: #0f172a; }
 
-  .btn-secondary {
-    background: #f1f5f9;
-    color: #334155;
-    border: 1px solid var(--border);
-  }
-  .btn-secondary:hover {
-    background: #e2e8f0;
-    color: #0f172a;
-  }
-
-  /* ==========================================================================
-     LAYOUT: SIDEBAR & MAIN CONTENT
-     ========================================================================== */
+  /* MAIN LAYOUT */
   .manual-layout {
-    max-width: 1400px;
+    max-width: 1380px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 310px 1fr;
-    gap: 32px;
-    padding: 28px 24px 80px;
+    gap: 28px;
+    padding: 26px 24px 72px;
   }
 
-  /* Sidebar Navigation */
+  /* SIDEBAR */
   .manual-sidebar {
     position: sticky;
-    top: 80px;
-    height: calc(100vh - 100px);
+    top: 82px;
+    height: calc(100vh - 102px);
     overflow-y: auto;
-    padding-right: 12px;
+    padding-right: 4px;
   }
 
   .sidebar-box {
     background: #ffffff;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 16px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
 
   .sidebar-title {
@@ -178,50 +139,30 @@
     font-weight: 800;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 6px;
   }
 
-  .search-box {
-    margin-bottom: 16px;
-    position: relative;
-  }
-
+  .search-box { margin-bottom: 14px; position: relative; }
   .search-box input {
     width: 100%;
     padding: 8px 12px 8px 32px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 12.5px;
     border: 1px solid var(--border);
     border-radius: 8px;
     outline: none;
-    transition: border 0.2s;
+    transition: border 0.2s, box-shadow 0.2s;
   }
+  .search-box input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
 
-  .search-box input:focus {
-    border-color: var(--border-focus);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-  }
-
-  .search-box svg {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-subtle);
-  }
-
-  .toc-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
+  .toc-nav { display: flex; flex-direction: column; gap: 2px; }
   .toc-chapter {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     color: var(--primary);
     text-transform: uppercase;
@@ -229,297 +170,176 @@
     padding: 8px 8px 4px;
     margin-top: 6px;
   }
-
   .toc-link {
     font-size: 12px;
     font-weight: 600;
     color: var(--text-muted);
-    padding: 5px 8px;
-    border-radius: 6px;
+    padding: 5px 9px;
+    border-radius: 7px;
     text-decoration: none;
     transition: all 0.15s ease;
     display: block;
     line-height: 1.35;
   }
+  .toc-link:hover { color: var(--primary); background: var(--primary-light); }
+  .toc-link.active { color: #ffffff; background: var(--primary); font-weight: 700; }
 
-  .toc-link:hover {
-    color: var(--primary);
-    background: var(--primary-light);
-  }
-
-  .toc-link.active {
-    color: #ffffff;
-    background: var(--primary);
-    font-weight: 700;
-  }
-
-  /* Main Manual Content Area */
+  /* CONTENT CARD */
   .manual-content {
     background: #ffffff;
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 40px 48px;
+    padding: 36px 44px;
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    min-width: 0;
   }
 
-  /* Typography Inside Manual */
+  .academic-cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 30px 32px;
+    border-radius: 14px;
+    margin-bottom: 32px;
+    border-left: 6px solid #38bdf8;
+  }
+  .academic-kicker { font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: 1.4px; text-transform: uppercase; }
+  .academic-title { font-size: 24px; font-weight: 900; margin: 8px 0 10px; color: #ffffff; line-height: 1.25; }
+  .academic-sub { color: #e2e8f0; font-size: 13.5px; max-width: 820px; margin-bottom: 16px; line-height: 1.65; }
+  .academic-meta-strip {
+    display: flex; flex-wrap: wrap; gap: 10px 16px;
+    font-size: 11.5px; color: #cbd5e1;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 12px;
+  }
+  .academic-meta-strip strong { color: #ffffff; }
+
   .chapter-header {
     border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 16px;
-    margin-bottom: 24px;
-    margin-top: 48px;
+    padding-bottom: 14px;
+    margin: 42px 0 22px;
+    scroll-margin-top: 90px;
   }
+  .chapter-header:first-of-type { margin-top: 0; }
+  .chapter-tag { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 4px; }
+  .chapter-title { font-size: 23px; font-weight: 900; color: #0f172a; letter-spacing: -0.4px; }
 
-  .chapter-header:first-of-type {
-    margin-top: 0;
-  }
-
-  .chapter-tag {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .chapter-title {
-    font-size: 25px;
-    font-weight: 900;
-    color: #0f172a;
-    letter-spacing: -0.5px;
-  }
-
-  .section-block {
-    margin-bottom: 32px;
-  }
-
+  .section-block { margin-bottom: 30px; scroll-margin-top: 90px; }
   .section-title {
-    font-size: 17px;
-    font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    letter-spacing: -0.3px;
+    font-size: 17px; font-weight: 800; color: #0f172a;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
   }
-
   .section-title::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 18px;
-    background: var(--primary);
-    border-radius: 2px;
+    content: ''; display: inline-block; width: 4px; height: 18px;
+    background: var(--primary); border-radius: 2px; flex-shrink: 0;
   }
 
-  p {
-    font-size: 14px;
-    color: #334155;
-    line-height: 1.7;
-    margin-bottom: 14px;
-  }
-
-  ol, ul {
-    margin-left: 20px;
-    margin-bottom: 16px;
-    font-size: 14px;
-    color: #334155;
-    line-height: 1.7;
-  }
-
-  li {
-    margin-bottom: 6px;
-  }
-
-  strong {
-    color: #0f172a;
-  }
+  p { font-size: 14px; color: #334155; line-height: 1.72; margin-bottom: 12px; }
+  ol, ul { margin-left: 20px; margin-bottom: 14px; font-size: 14px; color: #334155; line-height: 1.7; }
+  li { margin-bottom: 6px; }
+  strong { color: #0f172a; }
 
   code {
     font-family: var(--font-mono);
     font-size: 12px;
     background: #f1f5f9;
     border: 1px solid #e2e8f0;
-    padding: 2px 6px;
-    border-radius: 4px;
+    padding: 1px 6px;
+    border-radius: 5px;
     color: #0f172a;
   }
 
-  /* Academic Banner / Cover */
-  .academic-cover {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    color: #ffffff;
-    padding: 32px;
-    border-radius: 12px;
-    margin-bottom: 32px;
-    border-left: 6px solid #2563eb;
-  }
-
-  .academic-kicker {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #38bdf8;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-
-  .academic-title {
-    font-size: 24px;
-    font-weight: 900;
-    margin: 8px 0 10px;
-    color: #ffffff;
-  }
-
-  .academic-sub {
-    color: #cbd5e1;
-    font-size: 13.5px;
-    max-width: 820px;
-    margin-bottom: 16px;
-    line-height: 1.6;
-  }
-
-  .academic-meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 11px;
-    color: #94a3b8;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 12px;
-  }
-
-  /* Custom Callout Alerts */
+  /* CALLOUTS */
   .callout {
     border-radius: 10px;
-    padding: 14px 18px;
-    margin: 18px 0;
+    padding: 14px 16px;
+    margin: 14px 0 18px;
     display: flex;
     gap: 12px;
     align-items: flex-start;
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.62;
   }
-
-  .callout-icon {
+  .callout-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
     flex-shrink: 0;
+    text-transform: uppercase;
     margin-top: 2px;
   }
+  .callout-tip { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+  .callout-tip .callout-badge { background: #16a34a; color: #ffffff; }
+  .callout-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .callout-note .callout-badge { background: #2563eb; color: #ffffff; }
+  .callout-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+  .callout-warning .callout-badge { background: #d97706; color: #ffffff; }
+  .callout-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .callout-danger .callout-badge { background: #dc2626; color: #ffffff; }
 
-  .callout-tip {
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    color: #166534;
-  }
-
-  .callout-note {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
-  }
-
-  .callout-warning {
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #92400e;
-  }
-
-  .callout-danger {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
-  }
-
-  /* Tables */
+  /* TABLES */
   .manual-table-wrap {
     overflow-x: auto;
-    margin: 16px 0 24px;
+    margin: 14px 0 22px;
     border: 1px solid var(--border);
     border-radius: 10px;
   }
-
-  .manual-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
-    text-align: left;
-  }
-
+  .manual-table { width: 100%; border-collapse: collapse; font-size: 12.6px; text-align: left; }
   .manual-table th {
     background: #f8fafc;
     color: #0f172a;
     font-weight: 800;
-    padding: 10px 14px;
+    padding: 10px 13px;
     border-bottom: 1px solid var(--border);
+    white-space: nowrap;
   }
+  .manual-table td { padding: 9px 13px; border-bottom: 1px solid var(--border); color: #334155; vertical-align: top; }
+  .manual-table tr:last-child td { border-bottom: none; }
+  .manual-table tr:hover td { background: #f8fafc; }
 
-  .manual-table td {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    color: #334155;
+  /* ARCH BOX */
+  .arch-flow {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    border: 1px solid #334155;
   }
+  .arch-flow .hl { color: #38bdf8; font-weight: 700; }
 
-  .manual-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .manual-table tr:hover td {
-    background: #f8fafc;
-  }
-
-  /* Visual Screenshots Frame */
+  /* SCREENSHOT FIGURES */
   .screenshot-figure {
-    margin: 20px 0 28px;
+    margin: 18px 0 26px;
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   }
-
   .screenshot-header {
     background: #1e293b;
-    padding: 8px 16px;
+    padding: 8px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 11.5px;
+    font-weight: 600;
   }
-
-  .screenshot-dots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-  }
+  .screenshot-dots { display: flex; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dot-red { background: #ef4444; }
   .dot-yellow { background: #f59e0b; }
   .dot-green { background: #10b981; }
-
-  .screenshot-img-box {
-    background: #cbd5e1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .screenshot-img-box img {
-    width: 100%;
-    height: auto;
-    display: block;
-    max-height: 520px;
-    object-fit: contain;
-    background: #ffffff;
-  }
-
+  .screenshot-img-box { background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 6px; }
+  .screenshot-img-box img { width: 100%; height: auto; display: block; max-height: 540px; object-fit: contain; }
   .screenshot-caption {
-    padding: 8px 16px;
+    padding: 9px 14px;
     background: #f1f5f9;
     font-size: 12px;
     font-weight: 600;
@@ -528,56 +348,40 @@
     border-top: 1px solid #e2e8f0;
   }
 
-  /* ==========================================================================
-     PRINT STYLES (@media print)
-     ========================================================================== */
+  .grid-2-fig { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0 24px; }
+  .grid-2-fig .screenshot-figure { margin: 0; }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+  }
+  .faq-q { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .faq-a { font-size: 13.5px; color: #334155; margin: 0; }
+
+  @media (max-width: 960px) {
+    .manual-layout { grid-template-columns: 1fr; padding: 18px 16px 56px; }
+    .manual-sidebar { position: static; height: auto; }
+    .manual-content { padding: 24px 20px; }
+    .grid-2-fig { grid-template-columns: 1fr; }
+  }
+
   @media print {
-    body {
-      background: #ffffff !important;
-      padding: 0 !important;
-      color: #000000 !important;
-    }
-
-    .no-print, .manual-header, .manual-sidebar {
-      display: none !important;
-    }
-
-    .manual-layout {
-      display: block !important;
-      padding: 0 !important;
-      max-width: 100% !important;
-    }
-
-    .manual-content {
-      border: none !important;
-      padding: 0 !important;
-      box-shadow: none !important;
-    }
-
-    .chapter-header {
-      page-break-before: always;
-      margin-top: 0 !important;
-      padding-top: 20px !important;
-    }
-
-    .chapter-header:first-of-type {
-      page-break-before: avoid;
-    }
-
-    .screenshot-figure {
-      page-break-inside: avoid;
-    }
-
-    @page {
-      size: A4 portrait;
-      margin: 15mm 15mm 20mm 15mm;
-    }
+    body { background: #ffffff !important; padding: 0 !important; color: #000000 !important; }
+    .no-print, .manual-header, .manual-sidebar { display: none !important; }
+    .manual-layout { display: block !important; padding: 0 !important; max-width: 100% !important; }
+    .manual-content { border: none !important; padding: 0 !important; box-shadow: none !important; }
+    .chapter-header { page-break-before: always; margin-top: 0 !important; padding-top: 12px !important; }
+    .chapter-header:first-of-type { page-break-before: avoid; }
+    .screenshot-figure, .manual-table-wrap, .faq-item { page-break-inside: avoid; }
+    @page { size: A4 portrait; margin: 14mm; }
   }
 </style>
 </head>
 <body>
 
-<!-- TOP HEADER NAVBAR -->
 <header class="manual-header no-print">
   <div class="header-container">
     <div class="header-left">
@@ -588,18 +392,15 @@
         </svg>
       </div>
       <div class="header-titles">
-        <h1>Manual Book &amp; Dokumentasi Sistem (Semi-Makalah)</h1>
-        <p>Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor</p>
+        <h1>Manual Book Resmi Aplikasi Web (Sistem Reservasi Fasilitas)</h1>
+        <p>Perpustakaan dan Galeri Kota Bogor &bull; Dinas Kearsipan dan Perpustakaan Kota Bogor</p>
       </div>
-      <span class="header-badge">Edisi Akademik v2.0</span>
+      <span class="header-badge">Versi 3.0 Final (10 Tabel 1NF–3NF)</span>
     </div>
 
     <div class="header-actions">
-      <a href="index.html" class="btn btn-secondary">🏠 Portal</a>
-      <a href="PRESENTASI_HARVEST_MOON.html" class="btn btn-secondary" style="background:#dcfce7;color:#15803d;border-color:#86efac;">🎮 PPT Harvest Moon</a>
-      <a href="FLYER.html" class="btn btn-secondary">&larr; Flyer</a>
-      <a href="POSTER.html" class="btn btn-secondary">Poster</a>
-      <a href="POSTER_DAN_FLYER.html" class="btn btn-secondary">Showcase Hub</a>
+      <a href="index.html" class="btn btn-secondary">&larr; Hub Portal</a>
+      <a href="LAMPIRAN_MAKALAH.html" class="btn btn-secondary">Lampiran &amp; PHPUnit</a>
       <button type="button" class="btn btn-print" onclick="window.print()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -612,605 +413,589 @@
   </div>
 </header>
 
-<!-- MAIN CONTAINER -->
 <div class="manual-layout">
 
-  <!-- SIDEBAR NAVIGATION -->
+  <!-- SIDEBAR -->
   <aside class="manual-sidebar no-print">
     <div class="sidebar-box">
       <div class="sidebar-title">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-        Daftar Bab &amp; Bahasan
+        Daftar Isi Panduan
       </div>
 
       <div class="search-box">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="manualSearch" placeholder="Cari bab / materi..." onkeyup="filterManualContent()">
+        <input type="text" id="manualSearch" placeholder="Cari topik atau menu..." oninput="filterManualContent()">
       </div>
 
       <nav class="toc-nav">
         <span class="toc-chapter">Bagian I: Pendahuluan</span>
-        <a href="#sec-latar-belakang" class="toc-link">1.1 Latar Belakang Masalah</a>
-        <a href="#sec-identifikasi" class="toc-link">1.2 Identifikasi &amp; Rumusan Masalah</a>
-        <a href="#sec-tujuan" class="toc-link">1.3 Maksud &amp; Tujuan</a>
-        <a href="#sec-batasan" class="toc-link">1.4 Batasan Masalah &amp; Lingkup</a>
-        <a href="#sec-solusi" class="toc-link">1.5 Solusi yang Dihasilkan</a>
-        <a href="#sec-metodologi" class="toc-link">1.6 Metodologi Waterfall</a>
-        <a href="#sec-kebutuhan" class="toc-link">1.7 Analisis Kebutuhan Sistem</a>
+        <a href="#sec-latar-belakang" class="toc-link">1.1 Latar Belakang &amp; Masalah</a>
+        <a href="#sec-tujuan" class="toc-link">1.2 Rumusan &amp; Tujuan Sistem</a>
+        <a href="#sec-batasan" class="toc-link">1.3 Batasan &amp; Kebijakan Layanan</a>
+        <a href="#sec-metodologi" class="toc-link">1.4 Metodologi &amp; Kebutuhan</a>
 
-        <span class="toc-chapter">Bagian II: Arsitektur</span>
-        <a href="#sec-arsitektur" class="toc-link">2.1 Arsitektur Sistem Web MVC</a>
-        <a href="#sec-skema-db" class="toc-link">2.2 Skema Relasi Basis Data 3NF</a>
+        <span class="toc-chapter">Bagian II: Arsitektur &amp; Database</span>
+        <a href="#sec-arsitektur" class="toc-link">2.1 Arsitektur MVC &amp; Service</a>
+        <a href="#sec-skema-db" class="toc-link">2.2 Normalisasi 10 Tabel &amp; ERD</a>
         <a href="#sec-rbac" class="toc-link">2.3 Matriks Hak Akses (RBAC)</a>
-        <a href="#sec-aturan-bisnis" class="toc-link">2.4 Aturan Jam Layanan Ruangan</a>
+        <a href="#sec-aturan-bisnis" class="toc-link">2.4 Jadwal Operasional Ruangan</a>
 
-        <span class="toc-chapter">Bagian III: Panduan Pelanggan</span>
-        <a href="#sec-pelanggan-katalog" class="toc-link">3.1 Beranda &amp; 4 Ruangan</a>
-        <a href="#sec-pelanggan-kalender" class="toc-link">3.2 Kalender Ketersediaan Jadwal</a>
-        <a href="#sec-pelanggan-login" class="toc-link">3.3 Registrasi &amp; Login Google</a>
-        <a href="#sec-pelanggan-form" class="toc-link">3.4 Formulir Reservasi &amp; Upload PDF</a>
-        <a href="#sec-pelanggan-chat" class="toc-link">3.5 Konsultasi Live Chat</a>
-        <a href="#sec-pelanggan-tiket" class="toc-link">3.6 Riwayat &amp; Unduh Tiket Barcode</a>
+        <span class="toc-chapter">Bagian III: Panduan Pengguna</span>
+        <a href="#sec-pelanggan-katalog" class="toc-link">3.1 Beranda &amp; 4 Fasilitas</a>
+        <a href="#sec-pelanggan-kalender" class="toc-link">3.2 Cek Slot Jadwal Real-Time</a>
+        <a href="#sec-pelanggan-login" class="toc-link">3.3 Daftar, Login &amp; Lupa Sandi OTP</a>
+        <a href="#sec-pelanggan-form" class="toc-link">3.4 Formulir Reservasi &amp; Lampiran</a>
+        <a href="#sec-pelanggan-portal" class="toc-link">3.5 Portal Pelanggan, Profil &amp; Live Chat</a>
+        <a href="#sec-pelanggan-tiket" class="toc-link">3.6 Cek Status, Riwayat &amp; Cetak Bukti</a>
 
-        <span class="toc-chapter">Bagian IV: Panduan Admin</span>
-        <a href="#sec-admin-login" class="toc-link">4.1 Login &amp; Dashboard Operasional</a>
-        <a href="#sec-admin-verifikasi" class="toc-link">4.2 Verifikasi Berkas (PDF Viewer)</a>
-        <a href="#sec-admin-maintenance" class="toc-link">4.3 Kunci Jadwal Pemeliharaan</a>
-        <a href="#sec-admin-chat" class="toc-link">4.4 Meja Pelayanan Live Chat</a>
-        <a href="#sec-admin-laporan" class="toc-link">4.5 Cetak Rekapitulasi Laporan</a>
-        <a href="#sec-admin-super" class="toc-link">4.6 Manajemen Akun &amp; Master Data</a>
-        <a href="#sec-admin-audit" class="toc-link">4.7 Audit Log Aktivitas Sistem</a>
+        <span class="toc-chapter">Bagian IV: Panduan Pegawai</span>
+        <a href="#sec-admin-login" class="toc-link">4.1 Login Pegawai &amp; Dashboard KPI</a>
+        <a href="#sec-admin-verifikasi" class="toc-link">4.2 Kelola &amp; Verifikasi Reservasi</a>
+        <a href="#sec-admin-chat" class="toc-link">4.3 Inbox &amp; Balas Live Chat</a>
+        <a href="#sec-admin-laporan" class="toc-link">4.4 Katalog Ruangan &amp; Laporan PDF</a>
+        <a href="#sec-admin-super" class="toc-link">4.5 Kelola Anggota Admin (Super Admin)</a>
 
-        <span class="toc-chapter">Bagian V: Verifikasi &amp; FAQ</span>
-        <a href="#sec-uji-phpunit" class="toc-link">5.1 Ringkasan 79 Uji PHPUnit</a>
-        <a href="#sec-troubleshooting" class="toc-link">5.2 Troubleshooting Kendala</a>
-        <a href="#sec-faq" class="toc-link">5.3 Pertanyaan yang Sering Diajukan</a>
-        <a href="#sec-helpdesk" class="toc-link">5.4 Kontak Pengelola &amp; Helpdesk</a>
+        <span class="toc-chapter">Bagian V: Uji, SOP &amp; FAQ</span>
+        <a href="#sec-uji-phpunit" class="toc-link">5.1 Hasil Uji PHPUnit (79 / 330)</a>
+        <a href="#sec-troubleshooting" class="toc-link">5.2 Troubleshooting Kendala Teknis</a>
+        <a href="#sec-faq" class="toc-link">5.3 Pertanyaan Umum (FAQ)</a>
+        <a href="#sec-helpdesk" class="toc-link">5.4 Kontak Resmi Pengelola</a>
       </nav>
     </div>
   </aside>
 
-  <!-- MAIN DOCUMENT BODY -->
+  <!-- MAIN CONTENT -->
   <main class="manual-content">
 
-    <!-- ACADEMIC COVER BANNER -->
     <div class="academic-cover">
-      <div class="academic-kicker">DOKUMENTASI SISTEM &bull; KAJIAN RANCANG BANGUN &bull; USER MANUAL</div>
-      <h2 class="academic-title">Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Gedung Berbasis Web</h2>
+      <div class="academic-kicker">MANUAL BOOK &amp; DOKUMENTASI SISTEM WEB &bull; EDISI FINAL</div>
+      <h2 class="academic-title">Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Gedung Perpustakaan dan Galeri Kota Bogor</h2>
       <p class="academic-sub">
-        Dokumentasi semi-makalah komprehensif yang menguraikan latar belakang masalah, identifikasi kebutuhan, rancang bangun arsitektur perangkat lunak, serta panduan pengoperasian operasional lengkap bagi masyarakat dan staf pengelola Perpustakaan dan Galeri Kota Bogor.
+        Buku panduan pengoperasian resmi aplikasi web untuk pengunjung publik, pelanggan terdaftar, petugas verifikasi (Admin), dan Super Admin Dinas Kearsipan dan Perpustakaan Kota Bogor, selaras dengan basis data MySQL <code>booking_perpus</code> (10 tabel ternormalisasi 1NF–3NF/BCNF) dan 79 skenario uji PHPUnit.
       </p>
       <div class="academic-meta-strip">
-        <span><strong>Mata Kuliah:</strong> Proyek Perancangan Sistem Informasi (PSI)</span>
+        <span><strong>Mata Kuliah:</strong> Perancangan Sistem Informasi (PSI) &bull; Sem. 5 UBSI</span>
         <span>&bull;</span>
-        <span><strong>Semester / Kampus:</strong> Semester 5 UBSI</span>
+        <span><strong>Instansi:</strong> Disarpus Kota Bogor</span>
         <span>&bull;</span>
-        <span><strong>Mitra:</strong> Disarpus Kota Bogor</span>
+        <span><strong>Stack:</strong> Laravel 10 &bull; PHP 8.1+ &bull; MySQL 8.0</span>
         <span>&bull;</span>
-        <span><strong>Versi:</strong> 2.0 (Academic Comprehensive)</span>
+        <span><strong>Verifikasi:</strong> 79 Tests / 330 Assertions Lulus</span>
       </div>
     </div>
 
-    <!-- ==========================================================================
-         BAGIAN I: LANDASAN PENGEMBANGAN SISTEM (PENDAHULUAN)
-         ========================================================================== -->
+    <!-- BAGIAN I -->
     <header class="chapter-header" id="sec-latar-belakang">
-      <div class="chapter-tag">BAGIAN I &bull; PENDAHULUAN &amp; KAJIAN SISTEM</div>
-      <h2 class="chapter-title">Landasan Pengembangan &amp; Analisis Kebutuhan</h2>
+      <div class="chapter-tag">BAGIAN I &bull; PENDAHULUAN &amp; LINGKUP WEB</div>
+      <h2 class="chapter-title">Landasan Pengembangan &amp; Kebijakan Layanan</h2>
     </header>
 
     <div class="section-block">
-      <h3 class="section-title">1.1 Latar Belakang Masalah</h3>
+      <h3 class="section-title">1.1 Latar Belakang &amp; Masalah Operasional</h3>
       <p>
-        Gedung Perpustakaan dan Galeri Kota Bogor yang beralamat di Jl. Kapten Muslihat No. 21, Pabaton, Bogor Tengah, merupakan sarana publik terpadu di bawah naungan Dinas Kearsipan dan Perpustakaan Kota Bogor. Selain menyediakan layanan peminjaman buku dan koleksi galeri seni, gedung ini memiliki sejumlah fasilitas ruangan representatif yang dapat dipinjam oleh masyarakat, komunitas literasi, seniman, lembaga pendidikan, maupun instansi pemerintah daerah.
-      </p>
-      <p>
-        Berdasarkan observasi lapangan, sistem pelayanan peminjaman ruangan yang berjalan sebelumnya masih bersifat konvensional dan mengandalkan proses manual:
+        Gedung Perpustakaan dan Galeri Kota Bogor di Jl. Kapten Muslihat No. 21, Pabaton, Kecamatan Bogor Tengah, menyediakan 4 fasilitas pertemuan dan kegiatan literasi masyarakat yang dikelola oleh Dinas Kearsipan dan Perpustakaan Kota Bogor. Sebelum sistem web ini dibangun, layanan peminjaman ruangan masih menghadapi beberapa hambatan:
       </p>
       <ol>
-        <li><strong>Birokrasi Fisik &amp; Antrean:</strong> Pemohon wajib datang langsung ke kantor dinas untuk menanyakan jadwal kosong dan menyerahkan surat permohonan fisik bermaterai/berkop. Hal ini memakan waktu tempuh, biaya perjalanan, dan waktu tunggu.</li>
-        <li><strong>Keterbatasan Pemantauan Jadwal:</strong> Ketiadaan portal publik untuk memeriksa ketersediaan ruangan membuat masyarakat tidak mengetahui apakah ruangan yang diinginkan sudah dipesan atau masih kosong sebelum datang ke lokasi.</li>
-        <li><strong>Risiko Jadwal Bentrok (Double Booking):</strong> Pencatatan jadwal pada buku agenda fisik rentan menimbulkan kelalaian pencatatan ganda saat ada lebih dari satu pemohon yang mengajukan tanggal yang berdekatan.</li>
-        <li><strong>Ketidakpastian Status Disposisi:</strong> Pemohon membutuhkan waktu 3 hingga 5 hari kerja tanpa kepastian informasi apakah surat permohonan sedang diverifikasi, disetujui, atau ditolak oleh pejabat dinas.</li>
-        <li><strong>Rekapitulasi Pelaporan Terhambat:</strong> Penyusunan laporan penggunaan sarana bulanan bagi pimpinan dinas harus dikumpulkan manual dari tumpukan surat masuk, yang rentan terselip atau rusak.</li>
+        <li><strong>Proses Pengajuan Konvensional:</strong> Pemohon harus menghubungi pengelola melalui pesan tidak terstruktur atau menyerahkan berkas fisik langsung ke kantor.</li>
+        <li><strong>Keterbatasan Informasi Ketersediaan:</strong> Masyarakat tidak dapat melihat jam kosong ruangan secara <em>real-time</em> sebelum mengajukan permohonan.</li>
+        <li><strong>Risiko Jadwal Bentrok (<em>Double Booking</em>):</strong> Pencatatan manual berpotensi meloloskan dua kegiatan pada ruangan dan rentang jam yang sama.</li>
+        <li><strong>Kurangnya Transparansi Status &amp; Audit:</strong> Pemohon sulit memantau perkembangan pengajuan dan petugas tidak memiliki rekam log perubahan status terpusat.</li>
+        <li><strong>Rekapitulasi Laporan Manual:</strong> Penyusunan laporan penggunaan ruangan bulanan atau tahunan membutuhkan waktu lama karena data tersebar.</li>
       </ol>
-
       <div class="callout callout-tip">
-        <div class="callout-icon">💡</div>
+        <span class="callout-badge">Info</span>
         <div>
-          <strong>Komitmen Kebijakan Pemerintah Kota Bogor (100% Bebas Biaya):</strong> Seluruh peminjaman sarana ruangan publik difasilitasi tanpa pungutan biaya retribusi apa pun (*Non-Commercial Free Public Service*) untuk mendukung percepatan literasi dan kegiatan edukasi masyarakat.
+          <strong>Layanan Publik Gratis (Rp 0):</strong> Seluruh 4 fasilitas di Perpustakaan dan Galeri Kota Bogor dipinjamkan tanpa biaya sewa bagi kegiatan literasi, edukasi, organisasi, dan instansi sesuai ketentuan dinas.
         </div>
       </div>
     </div>
 
-    <div class="section-block" id="sec-identifikasi">
-      <h3 class="section-title">1.2 Identifikasi &amp; Rumusan Masalah</h3>
-      <p>Dari latar belakang di atas, dirumuskan masalah utama pengembangan sistem sebagai berikut:</p>
-      <ul>
-        <li>Bagaimana merancang sistem reservasi ruangan publik berbasis web yang mampu menyajikan informasi jadwal real-time dan mencegah terjadinya jadwal bentrok secara otomatis?</li>
-        <li>Bagaimana membangun mekanisme pengajuan dan verifikasi berkas permohonan secara digital (paperless) tanpa mengharuskan pemohon datang ke kantor dinas?</li>
-        <li>Bagaimana mengimplementasikan hak akses berjenjang (Customer, Admin, Super Admin) serta penerbitan tiket bukti izin reservasi resmi yang dilengkapi barcode digital?</li>
-        <li>Bagaimana menyediakan modul pelaporan terpadu yang mempermudah petugas dalam merekapitulasi data peminjaman ruangan secara otomatis dan akurat?</li>
-      </ul>
-    </div>
-
     <div class="section-block" id="sec-tujuan">
-      <h3 class="section-title">1.3 Maksud dan Tujuan Pengembangan</h3>
-      <p>
-        <strong>Maksud:</strong> Mengembangkan media pelayanan publik digital yang menghubungkan masyarakat peminjam sarana dengan pengelola gedung Dinas Kearsipan dan Perpustakaan Kota Bogor secara efisien, transparan, dan akuntabel.
-      </p>
-      <p><strong>Tujuan Khusus:</strong></p>
+      <h3 class="section-title">1.2 Rumusan Masalah &amp; Tujuan Sistem</h3>
+      <p>Aplikasi web ini dibangun untuk menjawab kebutuhan utama pengelola dan masyarakat:</p>
       <ul>
-        <li>Menyediakan kalender ketersediaan 4 fasilitas ruangan yang dapat dipantau masyarakat 24 jam sehari.</li>
-        <li>Menyediakan fitur autentikasi mandiri dan login cepat Google OAuth 2.0.</li>
-        <li>Menyediakan antarmuka peninjauan berkas digital (*Embedded PDF Viewer*) bagi petugas untuk mempercepat proses persetujuan atau penolakan permohonan.</li>
-        <li>Menerbitkan tiket digital resmi PDF ber-barcode sebagai bukti izin pemakaian ruangan di lokasi.</li>
-        <li>Menghadirkan fitur bantuan langsung (*Live Chat*) antara pemustaka dan admin dinas.</li>
-        <li>Menyediakan dashboard operasional dan cetak rekapitulasi laporan periodik bagi evaluasi pimpinan instansi.</li>
+        <li>Menyediakan portal katalog fasilitas beserta pemeriksa slot jadwal <em>real-time</em> berbasis aturan hari buka dan jam operasional resmi.</li>
+        <li>Menghadirkan autentikasi aman bagi pelanggan (Email/Kata Sandi, Google OAuth 2.0, Google reCAPTCHA v2, dan OTP Email 6-digit untuk lupa/ganti kata sandi).</li>
+        <li>Mencegah tumpang tindih jadwal ganda baik ketika pelanggan mengajukan reservasi maupun ketika Admin menekan tombol persetujuan akhir.</li>
+        <li>Menyediakan fitur Live Chat dua arah, portal pelanggan, riwayat dengan <code>localStorage</code>, cetak Surat Bukti Reservasi Resmi, panel verifikasi admin, laporan PDF dinas, serta manajemen peran khusus Super Admin.</li>
       </ul>
     </div>
 
     <div class="section-block" id="sec-batasan">
-      <h3 class="section-title">1.4 Batasan Masalah &amp; Lingkup Sistem</h3>
-      <p>Ruang lingkup sistem dibatasi pada ketentuan operasional berikut:</p>
+      <h3 class="section-title">1.3 Batasan Masalah &amp; Kebijakan Layanan Aktual</h3>
       <ul>
-        <li><strong>Fasilitas Ruangan:</strong> Khusus untuk 4 ruangan representatif: Auditorium Utama (<code>AUD-01</code>), Lobi Luar Galeri (<code>LOB-01</code>), Ruang Multimedia (<code>RMM-01</code>), dan Ruang Rapat Khusus (<code>RRP-01</code>).</li>
-        <li><strong>Waktu Operasional:</strong> Hari kerja (Senin–Kamis pukul 08:00–15:00 WIB); hari Jumat libur pemeliharaan sistem; akhir pekan (Sabtu–Minggu) dibuka khusus Auditorium dan Lobi Luar.</li>
-        <li><strong>Batas Minimal Pengajuan:</strong> Permohonan wajib disubmit paling lambat <strong>H-7</strong> sebelum hari pelaksanaan acara.</li>
-        <li><strong>Format Dokumen:</strong> Berkas surat permohonan resmi atau proposal wajib berformat <strong>PDF</strong> dengan ukuran berkas maksimal <strong>2 MB</strong>.</li>
+        <li><strong>4 Fasilitas Resmi Terdaftar:</strong> Auditorium (<code>AUD-01</code>, kapasitas 72 orang, Lantai 2), Ruang Multimedia (<code>RMM-01</code>, kapasitas 30 orang, Lantai 2), Ruang Rapat (<code>RRP-01</code>, kapasitas 16 orang, Lantai 1), dan Lobi Luar (<code>LOB-01</code>, kategori area terbuka <code>KAT-OUT</code>, kapasitas 50 orang, Lantai 1). <em>Fasilitas non-ruangan seperti videotron luar gedung tidak termasuk modul reservasi ini.</em></li>
+        <li><strong>Jam Layanan &amp; Jeda Istirahat:</strong> Layanan buka pukul <strong>08:00 – 15:00 WIB</strong>. Jeda istirahat pukul <strong>12:00 – 13:00 WIB</strong> tidak dapat dilintasi oleh mode <em>Pilih Jam Sendiri</em>, sedangkan mode <em>Satu Hari Penuh</em> otomatis mengunci pukul <code>08:00 – 15:00 WIB</code>.</li>
+        <li><strong>Hari Tutup &amp; Akhir Pekan:</strong> Hari <strong>Jumat tutup total</strong> untuk seluruh ruangan. Hari <strong>Sabtu &amp; Minggu</strong> hanya membuka <code>AUD-01</code> dan <code>LOB-01</code>; sedangkan <code>RMM-01</code> dan <code>RRP-01</code> tutup akhir pekan.</li>
+        <li><strong>Ketentuan Tanggal &amp; Lampiran:</strong> Peminjaman dapat diajukan mulai <strong>hari ini atau ke depan</strong> (<code>after_or_equal:today</code>). Lampiran surat/proposal bersifat <strong>opsional</strong> dengan format <strong>JPG, PNG, atau PDF</strong> berukuran maksimal <strong>10 MB</strong>.</li>
       </ul>
-    </div>
-
-    <div class="section-block" id="sec-solusi">
-      <h3 class="section-title">1.5 Solusi yang Dihasilkan</h3>
-      <div class="callout callout-note">
-        <div class="callout-icon">🚀</div>
-        <div>
-          <strong>Transformasi Layanan Digital Terpadu:</strong> Sistem menggantikan proses birokrasi manual 3–5 hari kerja menjadi pengajuan mandiri online dalam hitungan menit, didukung algoritma pencegah bentrok jadwal (*zero conflict schedule*), tiket resmi ber-barcode, dan pengawasan audit trail aktivitas.
-        </div>
-      </div>
     </div>
 
     <div class="section-block" id="sec-metodologi">
-      <h3 class="section-title">1.6 Metodologi Pengembangan Perangkat Lunak (Waterfall Model)</h3>
+      <h3 class="section-title">1.4 Metodologi Pengembangan (Waterfall) &amp; Kebutuhan Sistem</h3>
       <p>
-        Pengembangan sistem mengadopsi model sekuensial linier (*Classic Waterfall Model*) melalui 5 tahapan utama:
-      </p>
-      <ol>
-        <li><strong>Analisis Kebutuhan (Requirements Analysis):</strong> Wawancara alur SOP dinas, pengumpulan data fasilitas, dan identifikasi kebutuhan pemustaka.</li>
-        <li><strong>Perancangan Desain (System Design):</strong> Perancangan skema basis data 3NF, arsitektur MVC Laravel, dan UI/UX modern berbasis Vanilla CSS.</li>
-        <li><strong>Implementasi Kode (Implementation):</strong> Pengkodean backend PHP 8.2/Laravel dan integrasi database MySQL.</li>
-        <li><strong>Pengujian Sistem (Testing &amp; Verification):</strong> Pengujian otomatis dengan PHPUnit sebanyak 79 skenario (324 asersi) dengan status 100% Lulus (*Zero Error*).</li>
-        <li><strong>Dokumentasi &amp; Deployment (Documentation):</strong> Pembuatan panduan manual book dan persiapan sosialisasi operasional.</li>
-      </ol>
-    </div>
-
-    <!-- ==========================================================================
-         BAGIAN II: ARSITEKTUR & SKEMA PERANCANGAN SISTEM
-         ========================================================================== -->
-    <header class="chapter-header" id="sec-arsitektur">
-      <div class="chapter-tag">BAGIAN II &bull; ARSITEKTUR &amp; PERANCANGAN BASIS DATA</div>
-      <h2 class="chapter-title">Arsitektur MVC &amp; Skema Normalisasi 3NF</h2>
-    </header>
-
-    <div class="section-block">
-      <h3 class="section-title">2.1 Arsitektur Sistem Informasi Web MVC</h3>
-      <p>
-        Aplikasi dirancang dengan arsitektur Model-View-Controller (MVC) yang menjamin pemisahan yang bersih antara logika data, pemrosesan bisnis, dan antarmuka visual:
+        Pengembangan mengikuti model sekuensial <strong>Waterfall</strong> (Analisis Kebutuhan &rarr; Perancangan Sistem &amp; Basis Data 1NF–3NF/BCNF &rarr; Implementasi Laravel 10 &amp; MySQL &rarr; Pengujian Otomatis PHPUnit 79 Skenario / 330 Assertions &rarr; Penyusunan Dokumentasi &amp; Manual Book).
       </p>
       <ul>
-        <li><strong>Model:</strong> Berinteraksi langsung dengan MySQL via Eloquent ORM (<code>User</code>, <code>Room</code>, <code>Booking</code>, <code>AuditLog</code>, <code>ChatMessage</code>).</li>
-        <li><strong>View:</strong> Menggunakan Blade templating engine yang ringan, dipadu Vanilla CSS Civic Design System tanpa library bloated.</li>
-        <li><strong>Controller:</strong> Mengelola logika routing, validasi anti-bentrok, otentikasi Google OAuth 2.0, dan kompilasi tiket PDF.</li>
+        <li><strong>Keamanan &amp; Kinerja:</strong> Kata sandi di-hash menggunakan <em>Bcrypt</em>, seluruh formulir dilindungi token CSRF, login dilindungi reCAPTCHA, dan seluruh kunci utama domain menggunakan kode terstruktur non-auto-increment guna mencegah penebakan ID berurutan (<em>enumeration</em>).</li>
       </ul>
     </div>
 
+    <!-- BAGIAN II -->
+    <header class="chapter-header" id="sec-arsitektur">
+      <div class="chapter-tag">BAGIAN II &bull; ARSITEKTUR WEB &amp; NORMALISASI DATABASE</div>
+      <h2 class="chapter-title">Arsitektur MVC, Normalisasi 10 Tabel &amp; Matriks RBAC</h2>
+    </header>
+
+    <div class="section-block">
+      <h3 class="section-title">2.1 Arsitektur Aplikasi Web Laravel (MVC + Service Layer)</h3>
+      <p>Permintaan pengguna diproses berlapis melalui arsitektur Model-View-Controller (MVC) terstruktur:</p>
+      <div class="arch-flow">
+        [Browser Desktop / HP] &mdash;&gt; <span class="hl">Routing &amp; Middleware</span> (routes/web.php, auth, EnsureAdmin)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v<br>
+        <span class="hl">Controllers</span> (Booking, Admin, Customer, Chat, Google, PasswordReset) &lt;&mdash;&gt; <span class="hl">BookingScheduleService</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v<br>
+        <span class="hl">Eloquent ORM &amp; StructuredCodeGenerator</span> &lt;&mdash;&gt; <span class="hl">MySQL 8.0 booking_perpus</span> (10 Tabel 1NF–3NF/BCNF)
+      </div>
+    </div>
+
     <div class="section-block" id="sec-skema-db">
-      <h3 class="section-title">2.2 Struktur Data &amp; Skema Basis Data Ternormalisasi (3NF)</h3>
+      <h3 class="section-title">2.2 Normalisasi Basis Data (10 Tabel Inti) &amp; Penamaan ID Eksplisit</h3>
       <p>
-        Struktur basis data <code>booking_perpus</code> telah dirombak memenuhi kaidah Bentuk Normal Ketiga (3NF) sehingga tidak memiliki redundansi data:
+        Basis data MySQL <code>booking_perpus</code> telah dinormalisasi penuh memenuhi <strong>1NF, 2NF, 3NF, hingga BCNF</strong>: atribut multi-nilai daftar perlengkapan pada <code>rooms</code> dipecah ke tabel master <code>facilities</code> dan tabel pivot <code>room_facilities</code>, riwayat aksi dicatat di <code>booking_status_logs</code>, dan seluruh kolom Primary Key maupun Foreign Key dinamai secara eksplisit (tidak ada kolom <code>id</code> generik pada tabel domain).
       </p>
+
+      <div class="screenshot-figure">
+        <div class="screenshot-header">
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>ERD Notasi Chen &mdash; 10 Tabel Ternormalisasi (booking_perpus)</span>
+          <span>1NF–3NF / BCNF</span>
+        </div>
+        <div class="screenshot-img-box">
+          <img src="diagrams/gambar_2_4_erd.png" alt="Entity Relationship Diagram 10 Tabel booking_perpus">
+        </div>
+        <div class="screenshot-caption">Gambar 2.1 &bull; Entity Relationship Diagram (Notasi Chen) 10 Tabel Inti MySQL <code>booking_perpus</code></div>
+      </div>
 
       <div class="manual-table-wrap">
         <table class="manual-table">
           <thead>
             <tr>
-              <th>Nama Tabel</th>
-              <th>Primary Key</th>
+              <th>No</th>
+              <th>Tabel</th>
+              <th>Primary Key (Pola)</th>
               <th>Foreign Keys</th>
-              <th>Atribut Kunci &amp; Deskripsi Entitas</th>
+              <th>Peran &amp; Normalisasi</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>users</code></td>
-              <td><code>id</code></td>
-              <td>-</td>
-              <td><code>name</code>, <code>email</code>, <code>password</code>, <code>role</code> (customer, admin, super_admin), <code>google_id</code>, <code>phone</code></td>
-            </tr>
-            <tr>
-              <td><code>rooms</code></td>
-              <td><code>id</code></td>
-              <td>-</td>
-              <td><code>code</code> (AUD-01, LOB-01, RMM-01, RRP-01), <code>name</code>, <code>capacity</code>, <code>facilities</code>, <code>is_weekend_active</code></td>
-            </tr>
-            <tr>
-              <td><code>bookings</code></td>
-              <td><code>id</code></td>
-              <td><code>user_id</code>, <code>room_id</code></td>
-              <td><code>booking_code</code>, <code>event_name</code>, <code>booking_date</code>, <code>start_time</code>, <code>end_time</code>, <code>proposal_path</code>, <code>status</code></td>
-            </tr>
-            <tr>
-              <td><code>audit_logs</code></td>
-              <td><code>id</code></td>
-              <td><code>user_id</code></td>
-              <td><code>action</code>, <code>description</code>, <code>ip_address</code>, <code>user_agent</code>, <code>created_at</code></td>
-            </tr>
-            <tr>
-              <td><code>chat_messages</code></td>
-              <td><code>id</code></td>
-              <td><code>user_id</code>, <code>admin_id</code></td>
-              <td><code>message</code>, <code>is_read</code>, <code>created_at</code></td>
-            </tr>
+            <tr><td>1</td><td><code>users</code></td><td><code>user_id</code> (<code>SAD-*</code> / <code>ADM-*</code> / <code>USR-*</code>)</td><td>&mdash;</td><td>Data akun pemohon, Google OAuth &amp; staf admin/petugas</td></tr>
+            <tr><td>2</td><td><code>facility_categories</code></td><td><code>category_code</code> (<code>KAT-RNG</code>, <code>KAT-OUT</code>)</td><td>&mdash;</td><td>Master kategori fasilitas (3NF terpisah dari <code>rooms</code>)</td></tr>
+            <tr><td>3</td><td><code>rooms</code></td><td><code>room_code</code> (<code>AUD-01</code>, <code>RMM-01</code>, <code>RRP-01</code>, <code>LOB-01</code>)</td><td><code>category_code</code></td><td>Master ruangan &amp; kapasitas (atribut atomik 1NF)</td></tr>
+            <tr><td>4</td><td><code>facilities</code></td><td><code>facility_code</code> (<code>FSL-001</code>, ...)</td><td>&mdash;</td><td>Master item perlengkapan ruangan (<code>facility_name</code> unique)</td></tr>
+            <tr><td>5</td><td><code>room_facilities</code></td><td><code>room_facility_id</code> (<code>RFS-0001</code>, ...)</td><td><code>room_code</code>, <code>facility_code</code></td><td>Tabel penghubung M:N <code>rooms</code> &harr; <code>facilities</code></td></tr>
+            <tr><td>6</td><td><code>bookings</code></td><td><code>booking_code</code> (<code>BKG-YYYYMMDD-XXX</code>)</td><td><code>user_id</code>, <code>room_code</code>, <code>verified_by_user_id</code></td><td>Transaksi sewa &amp; jejak verifikator (status Indonesia)</td></tr>
+            <tr><td>7</td><td><code>booking_status_logs</code></td><td><code>status_log_id</code> (<code>LOG-YYYYMMDD-XXXX</code>)</td><td><code>booking_code</code>, <code>actor_user_id</code></td><td>Riwayat transisi status reservasi &amp; aktor pelaksana (3NF)</td></tr>
+            <tr><td>8</td><td><code>chat_conversations</code></td><td><code>conversation_id</code> (<code>CHT-0001</code>, ...)</td><td><code>user_id</code></td><td>Sesi konsultasi Live Chat pelanggan</td></tr>
+            <tr><td>9</td><td><code>chat_messages</code></td><td><code>message_id</code> (<code>MSG-00001</code>, ...)</td><td><code>conversation_id</code>, <code>sender_user_id</code></td><td>Pesan chat pelanggan/admin &amp; status <code>is_read</code></td></tr>
+            <tr><td>10</td><td><code>password_reset_tokens</code></td><td><code>email</code></td><td><code>email</code> &rarr; <code>users.email</code></td><td>Token hash OTP 6-digit reset password (berlaku 10 menit)</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <div class="section-block" id="sec-rbac">
-      <h3 class="section-title">2.3 Matriks Hak Akses Peran Pengguna (RBAC)</h3>
-      <p>Hak akses dibagi ke dalam empat tingkatan peran pengguna:</p>
-      <ul>
-        <li><strong>Tamu (Guest):</strong> Membaca beranda, katalog ruangan, kalender jadwal, dan memulai live chat.</li>
-        <li><strong>Pelanggan (Customer):</strong> Mengajukan formulir reservasi, mengunggah surat PDF, melihat riwayat peminjaman, dan mengunduh tiket PDF ber-barcode.</li>
-        <li><strong>Admin (Petugas):</strong> Memeriksa berkas pemohon via PDF viewer, menyetujui/menolak reservasi, mengunci jadwal maintenance, membalas chat, dan mencetak laporan bulanan.</li>
-        <li><strong>Super Admin:</strong> Mengelola akun staf admin, memanipulasi master data ruangan (CRUD), dan mengawasi audit log aktivitas sistem.</li>
-      </ul>
+      <h3 class="section-title">2.3 Matriks Hak Akses Pengguna (RBAC 4 Peran)</h3>
+      <div class="manual-table-wrap">
+        <table class="manual-table">
+          <thead>
+            <tr>
+              <th>Modul / Endpoint Web</th>
+              <th>Tamu</th>
+              <th>Pelanggan</th>
+              <th>Admin / Petugas</th>
+              <th>Super Admin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Beranda, Katalog 4 Ruangan &amp; Cek Slot (<code>/beranda</code>, <code>/api/room-slots</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td></tr>
+            <tr><td>Cek Status, Riwayat &amp; Cetak Bukti Resmi (<code>/cek-booking</code>, <code>/riwayat</code>, <code>/booking/cetak/{code}</code>)</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td></tr>
+            <tr><td>Registrasi, Login Pelanggan, Google OAuth &amp; Lupa Password OTP</td><td>Ya</td><td>Ya</td><td>Dialihkan</td><td>Dialihkan</td></tr>
+            <tr><td>Ajukan Reservasi (<code>POST /booking</code>), Portal Profil &amp; Live Chat Pelanggan</td><td>Tidak</td><td>Ya</td><td>Via Panel Admin</td><td>Via Panel Admin</td></tr>
+            <tr><td>Panel Admin: Dashboard, Verifikasi Booking, Chat, Laporan PDF &amp; Ruangan</td><td>Tidak</td><td>Ditolak</td><td>Ya</td><td>Ya</td></tr>
+            <tr><td>Kelola Anggota Admin &amp; Pengaturan Peran RBAC (<code>/admin/users</code>)</td><td>Tidak</td><td>Tidak</td><td>Tidak</td><td><strong>Ya (Eksklusif)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- ==========================================================================
-         BAGIAN III: PANDUAN PELANGGAN (CUSTOMER MANUAL)
-         ========================================================================== -->
+    <div class="section-block" id="sec-aturan-bisnis">
+      <h3 class="section-title">2.4 Jadwal Operasional &amp; Aturan Validasi (<code>BookingScheduleService</code>)</h3>
+      <div class="manual-table-wrap">
+        <table class="manual-table">
+          <thead>
+            <tr><th>Kode</th><th>Nama Fasilitas</th><th>Kapasitas</th><th>Senin – Kamis</th><th>Jumat</th><th>Sabtu – Minggu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AUD-01</code></td><td>Auditorium (Lantai 2)</td><td>72 Orang</td><td>08:00–15:00 WIB</td><td>Libur Layanan</td><td>Buka 08:00–15:00 WIB</td></tr>
+            <tr><td><code>LOB-01</code></td><td>Lobi Luar (Lantai 1, Outdoor)</td><td>50 Orang</td><td>08:00–15:00 WIB</td><td>Libur Layanan</td><td>Buka 08:00–15:00 WIB</td></tr>
+            <tr><td><code>RMM-01</code></td><td>Ruang Multimedia (Lantai 2)</td><td>30 Orang</td><td>08:00–15:00 WIB</td><td>Libur Layanan</td><td>Tutup Akhir Pekan</td></tr>
+            <tr><td><code>RRP-01</code></td><td>Ruang Rapat (Lantai 1)</td><td>16 Orang</td><td>08:00–15:00 WIB</td><td>Libur Layanan</td><td>Tutup Akhir Pekan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BAGIAN III -->
     <header class="chapter-header" id="sec-pelanggan-katalog">
-      <div class="chapter-tag">BAGIAN III &bull; PANDUAN PENGGUNA MASYARAKAT</div>
-      <h2 class="chapter-title">Alur Pengajuan Reservasi Ruangan Mandiri</h2>
+      <div class="chapter-tag">BAGIAN III &bull; PANDUAN PENGGUNA PUBLIK &amp; PELANGGAN</div>
+      <h2 class="chapter-title">Panduan Pengoperasian Sisi Pemohon</h2>
     </header>
 
     <div class="section-block">
-      <h3 class="section-title">3.1 Menjelajahi Beranda &amp; 4 Ruangan Fasilitas</h3>
-      <p>
-        Buka peramban dan akses portal web resmi. Halaman beranda menyajikan profil gedung dan 4 fasilitas representatif yang siap dipinjam:
-      </p>
+      <h3 class="section-title">3.1 Menjelajahi Beranda (<code>/beranda</code>) &amp; Katalog 4 Fasilitas</h3>
+      <ol>
+        <li>Buka halaman utama <code>/beranda</code> melalui peramban desktop maupun ponsel.</li>
+        <li>Gunakan bilah navigasi untuk berpindah antara <strong>Beranda</strong>, <strong>Fasilitas</strong>, <strong>Jadwal &amp; Slot</strong>, dan <strong>Panduan</strong>, serta tombol cepat <strong>Riwayat</strong>, <strong>Notifikasi</strong>, <strong>Cek Status</strong>, dan <strong>Ajukan Booking</strong>.</li>
+        <li>Pada bagian katalog ruangan, tekan tombol <strong>Lihat Detail</strong> pada salah satu kartu (<code>AUD-01</code>, <code>RMM-01</code>, <code>RRP-01</code>, atau <code>LOB-01</code>) untuk melihat rincian kapasitas, lantai, foto ruangan, dan daftar perlengkapan.</li>
+      </ol>
 
-      <div class="screenshot-figure">
-        <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
+      <div class="grid-2-fig">
+        <div class="screenshot-figure">
+          <div class="screenshot-header">
+            <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span>Halaman Utama (/beranda)</span>
           </div>
-          <span>Gambar 1: Halaman Utama Web Portal Publik</span>
-          <span>1440 x 900</span>
+          <div class="screenshot-img-box"><img src="screenshots/gambar_2_5_halaman_utama.png" alt="Halaman Utama Web"></div>
+          <div class="screenshot-caption">Gambar 3.1 &bull; Antarmuka Beranda Portal Publik</div>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/gambar_2_5_halaman_utama.png" alt="Halaman Utama Web">
-        </div>
-        <div class="screenshot-caption">Gambar 1 &bull; Tampilan Beranda Portal Publik Perpustakaan dan Galeri Kota Bogor</div>
-      </div>
-
-      <div class="screenshot-figure">
-        <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
+        <div class="screenshot-figure">
+          <div class="screenshot-header">
+            <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span>Katalog &amp; Informasi Fasilitas</span>
           </div>
-          <span>Gambar 2: Modal Detail Spesifikasi Ruangan</span>
-          <span>Spesifikasi Fasilitas</span>
+          <div class="screenshot-img-box"><img src="screenshots/hasil_informasi_fasilitas.png" alt="Informasi Fasilitas"></div>
+          <div class="screenshot-caption">Gambar 3.2 &bull; Kartu Katalog 4 Fasilitas Ruangan</div>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/hasil_informasi_fasilitas.png" alt="Detail Amenitas Ruangan">
-        </div>
-        <div class="screenshot-caption">Gambar 2 &bull; Jendela Modal Rincian Amenitas dan Kapasitas Ruangan</div>
       </div>
     </div>
 
     <div class="section-block" id="sec-pelanggan-kalender">
-      <h3 class="section-title">3.2 Pemantauan Kalender Ketersediaan Jadwal Real-Time</h3>
+      <h3 class="section-title">3.2 Cek Slot Jadwal &amp; Ketersediaan Real-Time (<code>/api/room-slots</code>)</h3>
       <p>
-        Sebelum mengajukan reservasi, periksa kalender interaktif pada menu <strong>"Ketersediaan Jadwal"</strong> untuk melihat tanggal dan jam yang berstatus kosong (Hijau: *Tersedia*, Merah: *Terisi/Booked*, Abu-abu: *Libur/Maintenance*):
+        Klik menu <strong>Jadwal &amp; Slot</strong> untuk memantau status ketersediaan per jam pada tanggal yang dipilih. Sistem menampilkan 4 indikator warna utama:
       </p>
-
+      <ul>
+        <li><strong>Hijau (Kosong):</strong> Jam tersedia dan dapat dipilih saat mengajukan booking.</li>
+        <li><strong>Kuning (Menunggu):</strong> Terdapat pengajuan peminjam lain yang sedang diverifikasi petugas.</li>
+        <li><strong>Merah (Penuh / Disetujui):</strong> Slot jam sudah resmi terisi oleh jadwal berstatus <code>disetujui</code>.</li>
+        <li><strong>Abu-abu (Istirahat / Libur):</strong> Jeda istirahat <code>12:00–13:00 WIB</code>, hari Jumat libur, atau Sabtu–Minggu untuk <code>RMM-01</code>/<code>RRP-01</code>.</li>
+      </ul>
       <div class="screenshot-figure">
         <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span>Gambar 3: Kalender Ketersediaan Jadwal</span>
-          <span>Real-Time Calendar</span>
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Jadwal &amp; Ketersediaan Slot (/api/room-slots)</span>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/hasil_ketersediaan_jadwal.png" alt="Kalender Jadwal">
-        </div>
-        <div class="screenshot-caption">Gambar 3 &bull; Tampilan Kalender Ketersediaan Jadwal Pemakaian Ruangan</div>
+        <div class="screenshot-img-box"><img src="screenshots/hasil_ketersediaan_jadwal.png" alt="Kalender Jadwal Real-Time"></div>
+        <div class="screenshot-caption">Gambar 3.3 &bull; Pemeriksa Jadwal dan Status Slot Per Jam Secara Real-Time</div>
       </div>
     </div>
 
     <div class="section-block" id="sec-pelanggan-login">
-      <h3 class="section-title">3.3 Registrasi Akun Mandiri &amp; Login Google OAuth 2.0</h3>
-      <p>
-        Pemohon wajib terautentikasi demi validitas data penanggung jawab. Tersedia pilihan registrasi manual atau masuk instan dengan <strong>Google OAuth 2.0</strong>:
-      </p>
-
-      <div class="screenshot-figure">
-        <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
+      <h3 class="section-title">3.3 Registrasi, Login Email/Google OAuth &amp; Lupa Kata Sandi OTP</h3>
+      <ol>
+        <li><strong>Daftar Akun Baru (<code>/pelanggan/daftar</code>):</strong> Isikan nama lengkap, email aktif, NIM/NIP (opsional saat mendaftar), nomor WhatsApp/HP, dan kata sandi (minimal 6 karakter + konfirmasi). Sistem otomatis menerbitkan akun dengan kode <code>USR-XXXX</code> dan langsung login ke Portal Pelanggan.</li>
+        <li><strong>Masuk Pelanggan (<code>/pelanggan/login</code>):</strong> Login menggunakan email &amp; kata sandi (beserta Google reCAPTCHA bila diaktifkan) atau klik <strong>Masuk dengan Google</strong> untuk autentikasi instan via Google OAuth 2.0.</li>
+        <li><strong>Lupa Kata Sandi OTP (<code>/lupa-password</code>):</strong> Masukkan alamat email terdaftar untuk menerima <strong>6 digit kode OTP</strong> (berlaku <strong>10 menit</strong>), verifikasi di <code>/verifikasi-otp</code>, lalu buat kata sandi baru.</li>
+      </ol>
+      <div class="grid-2-fig">
+        <div class="screenshot-figure">
+          <div class="screenshot-header">
+            <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span>Login Pelanggan (/pelanggan/login)</span>
           </div>
-          <span>Gambar 4: Halaman Masuk Pelanggan (Google OAuth 2.0)</span>
-          <span>Autentikasi Aman</span>
+          <div class="screenshot-img-box"><img src="screenshots/hasil_login_pelanggan.png" alt="Login Pelanggan"></div>
+          <div class="screenshot-caption">Gambar 3.4 &bull; Halaman Masuk Pelanggan &amp; Tombol Google OAuth</div>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/hasil_login_pelanggan.png" alt="Login Pelanggan">
+        <div class="screenshot-figure">
+          <div class="screenshot-header">
+            <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span>Registrasi Akun (/pelanggan/daftar)</span>
+          </div>
+          <div class="screenshot-img-box"><img src="screenshots/hasil_registrasi_pelanggan.png" alt="Registrasi Pelanggan"></div>
+          <div class="screenshot-caption">Gambar 3.5 &bull; Formulir Pendaftaran Akun Pelanggan</div>
         </div>
-        <div class="screenshot-caption">Gambar 4 &bull; Halaman Masuk Pelanggan dengan Pilihan Google OAuth 2.0</div>
       </div>
     </div>
 
     <div class="section-block" id="sec-pelanggan-form">
-      <h3 class="section-title">3.4 Formulir Pengajuan Reservasi Ruangan &amp; Unggah PDF</h3>
-      <p>
-        Setelah login, klik tombol <strong>"Ajukan Reservasi"</strong>. Lengkapi pilihan ruangan, tanggal minimal **H-7**, jam acara (08:00–15:00 WIB), data acara, dan unggah surat permohonan resmi dalam format **PDF (Maks. 2 MB)**:
-      </p>
-
+      <h3 class="section-title">3.4 Formulir Pengajuan Reservasi (<code>POST /booking</code>)</h3>
+      <ol>
+        <li>Pastikan Anda sudah login sebagai pelanggan, lalu klik <strong>Ajukan Booking</strong>.</li>
+        <li>Identitas akun (Nama, Email, NIM/NIP/KTP, dan Nomor HP/WhatsApp) terisi otomatis dan disinkronkan saat pengajuan.</li>
+        <li>Pilih ruangan tujuan, <strong>Tanggal Peminjaman</strong> (minimal hari ini), dan opsi durasi:
+          <ul>
+            <li><strong>Pilih Jam Sendiri (<em>Custom</em>):</strong> Jam antara <code>08:00 – 15:00 WIB</code> dengan <code>jam_selesai &gt; jam_mulai</code> dan tidak melintasi jeda <code>12:00 – 13:00 WIB</code>.</li>
+            <li><strong>Satu Hari Penuh (<em>Full Day</em>):</strong> Mengunci jam <code>08:00 – 15:00 WIB</code> apabila tidak ada slot yang terisi pada hari tersebut.</li>
+          </ul>
+        </li>
+        <li>Isikan jumlah peserta, keperluan acara, serta unggah berkas surat/proposal bila ada (<strong>opsional</strong>, <code>JPG / PNG / PDF</code> maks. <strong>10 MB</strong>), lalu kirim. Sistem akan menerbitkan kode <code>BKG-YYYYMMDD-XXX</code> berstatus <code>menunggu</code> dan mencatat log awal di <code>booking_status_logs</code>.</li>
+      </ol>
       <div class="screenshot-figure">
         <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span>Gambar 5: Formulir Reservasi &amp; Upload Berkas PDF</span>
-          <span>Validasi Otomatis</span>
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Modal Formulir Reservasi Fasilitas</span>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/gambar_2_6_formulir_reservasi.png" alt="Formulir Reservasi">
-        </div>
-        <div class="screenshot-caption">Gambar 5 &bull; Formulir Pengajuan Reservasi Ruangan dan Unggah Surat Permohonan PDF</div>
+        <div class="screenshot-img-box"><img src="screenshots/gambar_2_6_formulir_reservasi.png" alt="Modal Formulir Reservasi"></div>
+        <div class="screenshot-caption">Gambar 3.6 &bull; Antarmuka Modal Formulir Pengajuan Reservasi Pelanggan</div>
       </div>
     </div>
 
-    <div class="section-block" id="sec-pelanggan-chat">
-      <h3 class="section-title">3.5 Pemanfaatan Fitur Konsultasi Langsung (Live Chat)</h3>
-      <p>
-        Pemohon dapat berkonsultasi mengenai teknis acara melalui widget Live Chat interaktif di pojok kanan bawah layar:
-      </p>
-
-      <div class="screenshot-figure">
-        <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span>Gambar 6: Widget Live Chat Konsultasi</span>
-          <span>Interaksi Real-Time</span>
-        </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/hasil_live_chat.png" alt="Live Chat Bantuan">
-        </div>
-        <div class="screenshot-caption">Gambar 6 &bull; Antarmuka Live Chat Interaktif bagi Pemustaka / Pelanggan</div>
-      </div>
+    <div class="section-block" id="sec-pelanggan-portal">
+      <h3 class="section-title">3.5 Portal Pelanggan (<code>/pelanggan</code>), Profil OTP &amp; Live Chat</h3>
+      <ul>
+        <li><strong>Portal Pelanggan (<code>/pelanggan</code>):</strong> Menampilkan ringkasan metrik reservasi pribadi dan daftar seluruh permohonan yang pernah diajukan oleh akun tersebut.</li>
+        <li><strong>Edit Profil &amp; Ganti Sandi:</strong> Klik <strong>Edit Profil</strong> untuk memperbarui biodata maupun mengunggah foto avatar (<code>JPG/PNG/WEBP/GIF</code> maks. <strong>10 MB</strong>). Khusus perubahan kata sandi di profil, klik tombol minta OTP (<code>/pelanggan/profil/kirim-otp</code>) dan masukkan 6 digit kode OTP yang dikirim ke email akun.</li>
+        <li><strong>Live Chat Pelanggan:</strong> Klik tombol obrolan biru mengambang di pojok kanan bawah layar untuk mengirim pesan langsung kepada admin/petugas perpustakaan (<code>/chat/conversation</code> &amp; <code>/chat/send</code>).</li>
+      </ul>
     </div>
 
-    <!-- ==========================================================================
-         BAGIAN IV: PANDUAN ADMINISTRATOR & SUPER ADMIN
-         ========================================================================== -->
+    <div class="section-block" id="sec-pelanggan-tiket">
+      <h3 class="section-title">3.6 Cek Status (<code>/cek-booking</code>), Riwayat (<code>/riwayat</code>) &amp; Cetak Bukti Resmi</h3>
+      <ul>
+        <li><strong>Cek Status &amp; Notifikasi:</strong> Gunakan modal <strong>Cek Status</strong> atau halaman <code>/cek-booking?code=BKG-...</code> untuk melihat status terbaru dan catatan admin; klik ikon lonceng <strong>Notifikasi</strong> di header untuk melihat pembaruan status persetujuan.</li>
+        <li><strong>Halaman Riwayat (<code>/riwayat</code>):</strong> Menyediakan pencarian berdasarkan Kode Booking, Email, HP, NIM/NIP, atau Nama, serta sinkronisasi kode pada <code>localStorage</code> peramban.</li>
+        <li><strong>Cetak Surat Bukti Resmi (<code>/booking/cetak/{code}</code>):</strong> Klik <strong>Cetak Bukti</strong> untuk membuka lembar surat bukti resmi berkop Dinas Kearsipan dan Perpustakaan Kota Bogor siap cetak atau simpan PDF.</li>
+      </ul>
+    </div>
+
+    <!-- BAGIAN IV -->
     <header class="chapter-header" id="sec-admin-login">
-      <div class="chapter-tag">BAGIAN IV &bull; PANDUAN PENGELOLA &amp; ADMINISTRATOR</div>
-      <h2 class="chapter-title">Operasional Petugas, Verifikasi, &amp; Manajemen</h2>
+      <div class="chapter-tag">BAGIAN IV &bull; PANDUAN STAF, ADMIN &amp; SUPER ADMIN</div>
+      <h2 class="chapter-title">Panduan Pengoperasian Panel Pegawai</h2>
     </header>
 
     <div class="section-block">
-      <h3 class="section-title">4.1 Login &amp; Dashboard Operasional Petugas</h3>
-      <p>
-        Staf admin mengakses dashboard operasional kedinasan di <code>/login</code> untuk memantau metrik permohonan masuk, grafik bulanan, dan jadwal ruangan hari ini:
-      </p>
-
+      <h3 class="section-title">4.1 Login Pegawai (<code>/admin/login</code>) &amp; Dashboard KPI (<code>/admin/dashboard</code>)</h3>
+      <ol>
+        <li>Staf operasional (<code>admin</code>, <code>petugas</code>, atau <code>super_admin</code>) wajib masuk melalui halaman khusus <code>/admin/login</code> dan menyelesaikan verifikasi Google reCAPTCHA.</li>
+        <li>Halaman <strong>Dashboard</strong> menampilkan statistik KPI (Total Pengajuan, Menunggu Verifikasi, Disetujui, Selesai, serta jumlah pesan Live Chat pelanggan yang belum dibaca), antrean 5 pengajuan terbaru butuh aksi, agenda jadwal aktif hari ini, dan daftar chat terbaru.</li>
+      </ol>
       <div class="screenshot-figure">
         <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span>Gambar 7: Dashboard Administrator Operasional</span>
-          <span>Ringkasan Metrik</span>
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Dashboard Administrator Operasional (/admin/dashboard)</span>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/gambar_2_7_dashboard_admin.png" alt="Dashboard Admin">
-        </div>
-        <div class="screenshot-caption">Gambar 7 &bull; Dashboard Utama Administrator Operasional Dinas</div>
+        <div class="screenshot-img-box"><img src="screenshots/gambar_2_7_dashboard_admin.png" alt="Dashboard Admin"></div>
+        <div class="screenshot-caption">Gambar 4.1 &bull; Dashboard KPI dan Antrean Verifikasi Panel Admin</div>
       </div>
     </div>
 
     <div class="section-block" id="sec-admin-verifikasi">
-      <h3 class="section-title">4.2 Verifikasi Berkas Permohonan (Embedded PDF Viewer)</h3>
-      <p>
-        Buka menu <strong>"Kelola Reservasi"</strong>. Petugas dapat memeriksa surat permohonan pemohon langsung di layar menggunakan fitur <em>Embedded PDF Viewer</em>, menyetujui (*Approve*) untuk menerbitkan tiket barcode resmi, atau menolak (*Reject*) dengan mencantumkan alasan penolakan:
-      </p>
-
+      <h3 class="section-title">4.2 Kelola &amp; Verifikasi Permohonan Reservasi (<code>/admin/bookings</code>)</h3>
+      <ol>
+        <li>Buka menu <strong>Kelola Reservasi</strong>, lalu saring data memakai tab status (<em>Semua Data</em>, <em>Menunggu Verifikasi</em>, <em>Disetujui</em>, <em>Ditolak</em>, <em>Selesai</em>), kata kunci pencarian, pilihan ruangan (<code>room_code</code>), atau rentang tanggal.</li>
+        <li>Periksa keperluan acara dan klik berkas lampiran bila tersedia.</li>
+        <li>Pilih aksi verifikasi:
+          <ul>
+            <li><strong>Setujui:</strong> Sistem otomatis memeriksa ulang apakah ada jadwal berstatus <code>disetujui</code> lain yang bertabrakan. Jika aman, status diperbarui ke <code>disetujui</code> beserta penyimpanan <code>verified_by_user_id</code>, <code>verified_at</code>, dan entri log pada <code>booking_status_logs</code>.</li>
+            <li><strong>Tolak:</strong> Masukkan catatan alasan penolakan (<code>admin_notes</code>) sebelum mengonfirmasi.</li>
+            <li><strong>Selesai / Batalkan:</strong> Tandai kegiatan selesai sesudah acara berakhir atau batalkan jika diperlukan.</li>
+          </ul>
+        </li>
+      </ol>
       <div class="screenshot-figure">
         <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span>Gambar 8: Jendela Verifikasi Dokumen &amp; Tindakan Admin</span>
-          <span>Embedded PDF Viewer</span>
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Kelola &amp; Verifikasi Reservasi (/admin/bookings)</span>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/hasil_verifikasi_admin.png" alt="Verifikasi Dokumen Admin">
+        <div class="screenshot-img-box"><img src="screenshots/hasil_verifikasi_admin.png" alt="Verifikasi Reservasi Admin"></div>
+        <div class="screenshot-caption">Gambar 4.2 &bull; Antarmuka Verifikasi Permohonan Reservasi pada Panel Pegawai</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="sec-admin-chat">
+      <h3 class="section-title">4.3 Inbox Layanan Live Chat &amp; Chat Baru (<code>/admin/chats</code>)</h3>
+      <ol>
+        <li>Buka menu <strong>Live Chat</strong> untuk melihat daftar percakapan pelanggan beserta lencana jumlah pesan belum dibaca.</li>
+        <li>Saat percakapan dibuka, pesan masuk dari pelanggan otomatis ditandai sudah dibaca (<code>is_read = true</code>). Ketik balasan dan kirim langsung dari kotak pesan di sisi kanan.</li>
+        <li>Gunakan tombol <strong>+ Chat Baru</strong> untuk mencari pengguna terdaftar dan memulai percakapan langsung ke pelanggan yang bersangkutan.</li>
+      </ol>
+      <div class="screenshot-figure">
+        <div class="screenshot-header">
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Meja Layanan Live Chat (/admin/chats)</span>
         </div>
-        <div class="screenshot-caption">Gambar 8 &bull; Modal Verifikasi Berkas Surat Permohonan Peminjam</div>
+        <div class="screenshot-img-box"><img src="screenshots/hasil_live_chat.png" alt="Live Chat Panel Admin"></div>
+        <div class="screenshot-caption">Gambar 4.3 &bull; Ruang Kerja Inbox &amp; Balas Live Chat Pelanggan</div>
       </div>
     </div>
 
     <div class="section-block" id="sec-admin-laporan">
-      <h3 class="section-title">4.5 Pencetakan Laporan Rekapitulasi Reservasi</h3>
-      <p>
-        Buka menu <strong>"Laporan &amp; Rekapitulasi"</strong>. Tentukan filter rentang tanggal dan status untuk menghasilkan lembar laporan resmi siap cetak bagi evaluasi pimpinan dinas:
-      </p>
-
+      <h3 class="section-title">4.4 Katalog Ruangan (<code>/admin/rooms</code>) &amp; Laporan Rekapitulasi PDF (<code>/admin/reports</code>)</h3>
+      <ul>
+        <li><strong>Pemantauan Ruangan (<code>/admin/rooms</code>):</strong> Memantau ketersediaan masing-masing ruangan hari ini, jumlah total/menunggu/disetujui, serta daftar perlengkapan dari tabel master <code>facilities</code>.</li>
+        <li><strong>Laporan Rekapitulasi (<code>/admin/reports</code>):</strong> Pilih periode <strong>Harian</strong>, <strong>Mingguan</strong>, <strong>Bulanan</strong>, <strong>Tahunan</strong>, atau <strong>Rentang Khusus</strong> disertai filter fasilitas &amp; status. Klik <strong>Cetak Laporan Resmi (PDF)</strong> (<code>/admin/reports/print</code>) untuk menampilkan dokumen laporan siap cetak berkop Dinas Kearsipan dan Perpustakaan Kota Bogor.</li>
+      </ul>
       <div class="screenshot-figure">
         <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span>Gambar 9: Modul Laporan Rekapitulasi &amp; Statistik</span>
-          <span>Siap Cetak PDF</span>
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Statistik Penggunaan &amp; Laporan Rekapitulasi (/admin/reports)</span>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/hasil_statistik_laporan.png" alt="Laporan dan Statistik">
-        </div>
-        <div class="screenshot-caption">Gambar 9 &bull; Tampilan Modul Laporan Rekapitulasi Reservasi Bulanan</div>
+        <div class="screenshot-img-box"><img src="screenshots/hasil_statistik_laporan.png" alt="Statistik dan Laporan"></div>
+        <div class="screenshot-caption">Gambar 4.4 &bull; Rekapitulasi Statistik Fasilitas &amp; Tombol Cetak Laporan Resmi</div>
       </div>
     </div>
 
     <div class="section-block" id="sec-admin-super">
-      <h3 class="section-title">4.6 Pengelolaan Pengguna &amp; Master Data Fasilitas (Super Admin)</h3>
+      <h3 class="section-title">4.5 Kelola Anggota Admin &amp; Hak Akses RBAC — Khusus Super Admin (<code>/admin/users</code>)</h3>
       <p>
-        Peran Super Administrator berwenang mengelola akun petugas staf dan master data ruangan:
+        Pengguna berstatus <code>super_admin</code> memiliki akses eksklusif ke menu <strong>Kelola Admin</strong> (otomatis menolak akun admin biasa) untuk mengelola seluruh akun staf dan pelanggan:
       </p>
-
-      <div class="screenshot-figure">
-        <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
+      <ul>
+        <li>Melihat dan mencari akun berdasarkan nama, email, NIM/NIP, serta filter peran (<code>super_admin</code>, <code>admin</code>, <code>customer</code>).</li>
+        <li>Menambah akun baru (<code>SAD-*</code>, <code>ADM-*</code>, <code>USR-*</code>), mengubah peran/profil, maupun mereset kata sandi akun anggota.</li>
+        <li>Menghapus akun anggota dengan pengaman sistem agar Super Admin tidak dapat menghapus dirinya sendiri maupun Super Admin terakhir yang aktif.</li>
+      </ul>
+      <div class="grid-2-fig">
+        <div class="screenshot-figure">
+          <div class="screenshot-header">
+            <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span>Dashboard Super Admin</span>
           </div>
-          <span>Gambar 10: Dashboard Utama Super Administrator</span>
-          <span>Kendali Sistem Penuh</span>
+          <div class="screenshot-img-box"><img src="screenshots/gambar_2_8_dashboard_super_admin.png" alt="Dashboard Super Admin"></div>
+          <div class="screenshot-caption">Gambar 4.5 &bull; Dashboard Super Admin dengan Menu Eksklusif Kelola Admin</div>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/gambar_2_8_dashboard_super_admin.png" alt="Dashboard Super Admin">
-        </div>
-        <div class="screenshot-caption">Gambar 10 &bull; Dashboard Kendali Penuh Super Administrator</div>
-      </div>
-
-      <div class="screenshot-figure">
-        <div class="screenshot-header">
-          <div class="screenshot-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
+        <div class="screenshot-figure">
+          <div class="screenshot-header">
+            <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span>Manajemen Anggota Admin (/admin/users)</span>
           </div>
-          <span>Gambar 11: Modul Kelola Akun Administrator &amp; Staf</span>
-          <span>Manajemen Pengguna</span>
+          <div class="screenshot-img-box"><img src="screenshots/gambar_2_8b_kelola_admin_super_admin.png" alt="Kelola Anggota Admin"></div>
+          <div class="screenshot-caption">Gambar 4.6 &bull; Halaman Kelola Anggota Staf &amp; Pengaturan Peran RBAC</div>
         </div>
-        <div class="screenshot-img-box">
-          <img src="screenshots/gambar_2_8b_kelola_admin_super_admin.png" alt="Kelola Akun Admin">
-        </div>
-        <div class="screenshot-caption">Gambar 11 &bull; Modul Manajemen Akun Petugas dan Staf Kedinasan</div>
       </div>
     </div>
 
-    <!-- ==========================================================================
-         BAGIAN V: VERIFIKASI PENGUJIAN SISTEM & TROUBLESHOOTING
-         ========================================================================== -->
+    <!-- BAGIAN V -->
     <header class="chapter-header" id="sec-uji-phpunit">
-      <div class="chapter-tag">BAGIAN V &bull; VERIFIKASI PENGUJIAN &amp; TROUBLESHOOTING</div>
-      <h2 class="chapter-title">Bukti Uji PHPUnit, Penanganan Kendala &amp; FAQ</h2>
+      <div class="chapter-tag">BAGIAN V &bull; VERIFIKASI SISTEM, TROUBLESHOOTING &amp; FAQ</div>
+      <h2 class="chapter-title">Hasil Pengujian PHPUnit, Penanganan Kendala &amp; FAQ</h2>
     </header>
 
     <div class="section-block">
-      <h3 class="section-title">5.1 Validasi Keandalan Sistem (79 Uji PHPUnit / 324 Asersi)</h3>
+      <h3 class="section-title">5.1 Hasil Pengujian Otomatis PHPUnit (79 Tests / 330 Assertions)</h3>
       <p>
-        Seluruh fungsionalitas sistem telah diuji secara otomatis menggunakan framework pengujian standar industri **PHPUnit** dengan rincian hasil:
+        Aplikasi web beserta skema database 10 tabel 1NF–3NF telah diuji otomatis menggunakan <code>php artisan test</code> pada MySQL <code>booking_perpus</code> dengan hasil <strong>100% lulus (0 gagal, 0 dilewati)</strong>:
       </p>
       <ul>
-        <li><strong>Total Skenario Uji:</strong> 79 Tests (Unit Tests &amp; Feature Tests).</li>
-        <li><strong>Total Asersi:</strong> 324 Assertions.</li>
-        <li><strong>Status Hasil:</strong> <strong>100% Lulus (OK / Zero Error)</strong>.</li>
-        <li><strong>Cakupan Pengujian:</strong> Validasi autentikasi Google OAuth, pencegahan bentrok jadwal, batas pengajuan minimal H-7, batasan hari libur Jumat, aturan akhir pekan khusus AUD-01 dan LOB-01, proteksi unggah berkas PDF 2 MB, transisi status approval admin, penerbitan barcode tiket, dan live chat.</li>
+        <li><strong>Unit Testing (12 Test, 53 Assertions — 0,72 detik):</strong> Memvalidasi aturan libur hari Jumat, tutup akhir pekan <code>RMM-01</code>/<code>RRP-01</code>, rentang jam <code>08:00–15:00 WIB</code>, jeda istirahat <code>12:00–13:00 WIB</code>, <code>hasTimeOverlap()</code>, dan validasi <code>Recaptcha</code>.</li>
+        <li><strong>Feature Testing (67 Test, 277 Assertions — 6,67 detik):</strong> Memvalidasi integrasi registrasi, login, Google OAuth (Mockery), profil OTP 6-digit, pengajuan reservasi, cek bentrok API <code>/api/room-slots</code>, verifikasi anti-bentrok admin, audit <code>booking_status_logs</code>, pembatasan peran RBAC, Live Chat, KPI dashboard, laporan PDF, dan kode struktur/normalisasi 10 tabel.</li>
       </ul>
+      <div class="screenshot-figure">
+        <div class="screenshot-header">
+          <div class="screenshot-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <span>Hasil Eksekusi PHPUnit (79 Passed, 330 Assertions)</span>
+        </div>
+        <div class="screenshot-img-box"><img src="diagrams/phpunit_summary.png" alt="Ringkasan PHPUnit 79 Test 330 Assertions"></div>
+        <div class="screenshot-caption">Gambar 5.1 &bull; Bukti Eksekusi Suite Unit, Feature &amp; Gabungan PHPUnit</div>
+      </div>
     </div>
 
     <div class="section-block" id="sec-troubleshooting">
-      <h3 class="section-title">5.2 Panduan Penanganan Kendala (Troubleshooting SOP)</h3>
-      
-      <div class="callout callout-note">
-        <div class="callout-icon">ℹ️</div>
+      <h3 class="section-title">5.2 Panduan Penanganan Kendala Teknis (Troubleshooting SOP)</h3>
+
+      <div class="callout callout-warning">
+        <span class="callout-badge">Jadwal</span>
         <div>
-          <strong>Kendala Pemilihan Tanggal Kalender (Batas H-7):</strong><br>
-          Sesuai SOP resmi Disarpus Kota Bogor, pengajuan reservasi wajib dilakukan minimal 7 hari kalender sebelum hari pelaksanaan acara. Sistem secara otomatis menonaktifkan pemilihan tanggal dalam rentang 1–6 hari ke depan.
+          <strong>Hari Jumat / Akhir Pekan Tertolak:</strong><br>
+          Sistem otomatis menutup peminjaman di hari Jumat untuk seluruh fasilitas, serta menutup hari Sabtu &amp; Minggu khusus untuk <strong>Ruang Multimedia (<code>RMM-01</code>)</strong> dan <strong>Ruang Rapat (<code>RRP-01</code>)</strong>. Pilih hari Senin–Kamis atau gunakan Auditorium / Lobi Luar di akhir pekan.
         </div>
       </div>
 
-      <div class="callout callout-warning">
-        <div class="callout-icon">ℹ️</div>
+      <div class="callout callout-note">
+        <span class="callout-badge">Jam</span>
         <div>
-          <strong>Kendala Hari Jumat Tidak Dapat Dipilih:</strong><br>
-          Hari Jumat dialokasikan khusus untuk pemeliharaan teknis sistem, sanitasi gedung, dan sterilisasi perangkat audio-visual.
+          <strong>Jam Istirahat 12:00–13:00 WIB Ditolak pada Mode Pilih Jam Sendiri:</strong><br>
+          Mode kustom tidak mengizinkan rentang jam melintasi pukul 12:00–13:00 WIB. Gunakan sesi pagi/siang terpisah, atau pilih opsi <strong>Satu Hari Penuh (08:00–15:00 WIB)</strong>.
         </div>
       </div>
 
       <div class="callout callout-danger">
-        <div class="callout-icon">⚠️</div>
+        <span class="callout-badge">Berkas / Login</span>
         <div>
-          <strong>Kendala Gagal Mengunggah Berkas Surat:</strong><br>
-          Pastikan berkas berekstensi <code>.pdf</code> dengan ukuran berkas di bawah 2 MB (2048 KB). Jika ukuran melebihi batas, lakukan kompresi PDF secara online sebelum mengunggah kembali.
+          <strong>Gagal Unggah Lampiran atau Gagal Masuk Panel Pegawai:</strong><br>
+          Pastikan file lampiran berformat <code>JPG</code>, <code>PNG</code>, atau <code>PDF</code> maksimal <strong>10 MB</strong>. Selain itu, akun pelanggan biasa hanya bisa masuk melalui <code>/pelanggan/login</code> (halaman <code>/admin/login</code> khusus untuk Admin/Petugas/Super Admin).
         </div>
       </div>
     </div>
 
+    <div class="section-block" id="sec-faq">
+      <h3 class="section-title">5.3 Pertanyaan yang Sering Diajukan (FAQ)</h3>
+
+      <div class="faq-item">
+        <div class="faq-q">1. Apakah peminjaman ruangan dikenakan biaya?</div>
+        <p class="faq-a">Tidak. Seluruh fasilitas (<code>AUD-01</code>, <code>RMM-01</code>, <code>RRP-01</code>, <code>LOB-01</code>) dipinjamkan <strong>100% gratis (Rp 0)</strong> untuk kegiatan literasi, edukasi, kemasyarakatan, dan kedinasan non-komersial.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">2. Berapa batas ukuran berkas lampiran dan format yang diterima?</div>
+        <p class="faq-a">Kolom lampiran menerima berkas berformat <code>PDF</code>, <code>JPG</code>, atau <code>PNG</code> hingga ukuran maksimal <strong>10 MB</strong> (<code>10240 KB</code>) dan bersifat opsional secara teknis, namun sangat dianjurkan melampirkan surat permohonan resmi untuk mempercepat persetujuan petugas.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">3. Bagaimana jika lupa kata sandi atau tidak menerima kode OTP?</div>
+        <p class="faq-a">Akses halaman <code>/lupa-password</code> untuk mengirim ulang OTP 6-digit (berlaku 10 menit). Pastikan memeriksa folder inbox maupun spam email terdaftar.</p>
+      </div>
+    </div>
+
     <div class="section-block" id="sec-helpdesk">
-      <h3 class="section-title">5.4 Kontak Pengelola &amp; Saluran Bantuan Helpdesk</h3>
-      <p>
-        Bila mengalami kendala teknis lebih lanjut, silakan hubungi kontak resmi berikut:
-      </p>
+      <h3 class="section-title">5.4 Kontak Pengelola &amp; Saluran Helpdesk</h3>
       <ul>
-        <li><strong>Alamat Kantor:</strong> Dinas Kearsipan dan Perpustakaan Kota Bogor &bull; Jl. Kapten Muslihat No. 21, Kel. Pabaton, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121.</li>
-        <li><strong>Email Layanan:</strong> <code>perpustakaan@kotabogor.go.id</code></li>
-        <li><strong>Telepon Resmi:</strong> (0251) 8321075</li>
-        <li><strong>Live Chat Portal:</strong> Pojok kanan bawah website (Senin–Kamis pukul 08:00–15:00 WIB).</li>
+        <li><strong>Instansi Pengelola:</strong> Dinas Kearsipan dan Perpustakaan Kota Bogor</li>
+        <li><strong>Lokasi Gedung:</strong> Jl. Kapten Muslihat No. 21, Kel. Pabaton, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121</li>
+        <li><strong>Telepon:</strong> <code>(0251) 8321075</code></li>
+        <li><strong>Email Resmi:</strong> <code>perpustakaan@kotabogor.go.id</code></li>
+        <li><strong>Layanan Online:</strong> Fitur <strong>Live Chat</strong> pada pojok kanan bawah halaman web setelah masuk menggunakan akun pelanggan.</li>
       </ul>
     </div>
 
   </main>
 </div>
 
-<!-- SCRIPT UNTUK PENCARIAN TEMA & NAVIGASI -->
 <script>
   function filterManualContent() {
-    const input = document.getElementById('manualSearch').value.toLowerCase();
-    const links = document.querySelectorAll('.toc-link');
-
-    links.forEach(link => {
+    const q = document.getElementById('manualSearch').value.toLowerCase().trim();
+    document.querySelectorAll('.toc-link').forEach(link => {
       const text = link.innerText.toLowerCase();
-      if (text.includes(input)) {
-        link.style.display = 'block';
-      } else {
-        link.style.display = 'none';
-      }
+      link.style.display = (!q || text.includes(q)) ? 'block' : 'none';
     });
   }
 
-  // Smooth scroll with active class
-  document.querySelectorAll('.toc-link').forEach(link => {
-    link.addEventListener('click', function(e) {
-      document.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+  const tocLinks = document.querySelectorAll('.toc-link');
+  tocLinks.forEach(link => {
+    link.addEventListener('click', function () {
+      tocLinks.forEach(l => l.classList.remove('active'));
       this.classList.add('active');
     });
   });
+
+  const targets = Array.from(document.querySelectorAll('.chapter-header[id], .section-block[id]'));
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 120;
+    let activeId = null;
+    for (const el of targets) {
+      if (el.offsetTop <= y) activeId = el.id;
+    }
+    if (activeId) {
+      tocLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + activeId);
+      });
+    }
+  }, { passive: true });
 </script>
 
 </body>
