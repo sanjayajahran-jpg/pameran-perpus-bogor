@@ -914,7 +914,7 @@
         <img src="assets/hm/Th_Thomas.png" title="01. Thomas — Latar Belakang" class="cast-mini">
         <img src="assets/hm/Mary_portrait_FoMT_.png" title="02. Mary — Fasilitas & Keunggulan" class="cast-mini">
         <img src="assets/hm/Doctor_portrait_FoMT_.png" title="03. Doctor — Waterfall & Diagram Alur" class="cast-mini">
-        <img src="assets/hm/Gotz_portrait_FoMT_.png" title="04. Gotz — ERD, 8 Tabel & Tools" class="cast-mini">
+        <img src="assets/hm/Gotz_portrait_FoMT_.png" title="04. Gotz — ERD, 10 Tabel & Tools" class="cast-mini">
         <img src="assets/hm/Harris_portrait_FoMT_.png" title="05. Harris — Hak Akses RBAC" class="cast-mini">
         <img src="assets/hm/Zack_portrait_FoMT_.png" title="06. Zack — Pemanfaatan AI" class="cast-mini">
         <img src="assets/hm/Elli_portrait_FoMT_.png" title="07. Elli — Antarmuka & Pelanggan" class="cast-mini">
@@ -1335,7 +1335,7 @@ const VILLAGERS = [
     code: '04',
     name: 'Gotz',
     role: 'Arsitek Database & Teknis',
-    topicShort: 'ERD, 8 Tabel & Tools',
+    topicShort: 'ERD, 10 Tabel & Tools',
     building: 'Bengkel Sistem',
     x: 742, y: 232,
     standX: 742, standY: 277,
@@ -1343,11 +1343,11 @@ const VILLAGERS = [
     portraitSrc: 'assets/hm/Gotz_portrait_FoMT_.png',
     moodIcon: '🔨',
     dialogues: [
-      "Halo, Pete. Di bengkel teknis ini kami merancang basis data MySQL booking_perpus dengan delapan tabel inti yang saling terhubung lewat Primary Key terstruktur.",
+      "Halo, Pete. Di bengkel teknis ini kami merancang basis data MySQL booking_perpus dengan sepuluh tabel inti ternormalisasi 1NF–3NF lewat Primary Key dan Foreign Key terstruktur yang jelas.",
       "Untuk pembangunannya, tim memadukan HTML/CSS/JavaScript di frontend, Laravel PHP di backend, Antigravity sebagai code editor, serta Git v2.53.0 dan GitHub."
     ],
-    slideKicker: 'BAGIAN 04 • BAB II (2.1.2.B & 2.2): BASIS DATA 8 TABEL & TEKNOLOGI',
-    slideTitle: 'Perancangan ERD, 8 Tabel MySQL (booking_perpus) & Tools Sistem',
+    slideKicker: 'BAGIAN 04 • BAB II (2.1.2.B & 2.2): BASIS DATA 10 TABEL (1NF–3NF) & TEKNOLOGI',
+    slideTitle: 'Perancangan ERD, 10 Tabel MySQL (booking_perpus) & Tools Sistem',
     slideHtml: `
       <div class="grid-2" style="margin-bottom:10px;">
         <div style="display:flex;flex-direction:column;gap:8px;">
@@ -1366,16 +1366,18 @@ const VILLAGERS = [
           </table>
         </div>
         <div class="info-card highlight">
-          <div class="card-title">8 Tabel Inti MySQL <code>booking_perpus</code> (Tabel 2.1–2.8)</div>
-          <ol style="margin-left:18px;font-size:11.6px;color:#334155;line-height:1.58;">
+          <div class="card-title">10 Tabel Inti MySQL <code>booking_perpus</code> (1NF–3NF)</div>
+          <ol style="margin-left:18px;font-size:11.2px;color:#334155;line-height:1.48;">
             <li><code>users</code> (PK: <code>user_id</code> / <code>USR-*</code>) &mdash; Akun pemohon, Google ID, &amp; staf.</li>
             <li><code>facility_categories</code> (PK: <code>category_code</code>) &mdash; Kategori fasilitas.</li>
             <li><code>rooms</code> (PK: <code>room_code</code>) &mdash; Data 4 ruangan &amp; kapasitas.</li>
-            <li><code>bookings</code> (PK: <code>booking_code</code>) &mdash; Transaksi &amp; verifikasi.</li>
-            <li><code>booking_status_logs</code> (PK: <code>log_id</code>) &mdash; Log perubahan status.</li>
+            <li><code>facilities</code> (PK: <code>facility_code</code>) &mdash; Master perlengkapan (1NF/3NF).</li>
+            <li><code>room_facilities</code> (PK: <code>room_facility_id</code>) &mdash; Relasi M:N ruangan &harr; perlengkapan.</li>
+            <li><code>bookings</code> (PK: <code>booking_code</code>, FK: <code>verified_by_user_id</code>) &mdash; Transaksi sewa.</li>
+            <li><code>booking_status_logs</code> (PK: <code>status_log_id</code>, FK: <code>actor_user_id</code>) &mdash; Audit log.</li>
             <li><code>chat_conversations</code> (PK: <code>conversation_id</code>) &mdash; Sesi Live Chat.</li>
-            <li><code>chat_messages</code> (PK: <code>message_id</code>) &mdash; Isi pesan &amp; status <code>is_read</code>.</li>
-            <li><code>password_reset_tokens</code> (PK: <code>email</code>) &mdash; Token OTP sandi.</li>
+            <li><code>chat_messages</code> (PK: <code>message_id</code>, FK: <code>sender_user_id</code>) &mdash; Isi pesan.</li>
+            <li><code>password_reset_tokens</code> (PK/FK: <code>email</code>) &mdash; Token OTP sandi.</li>
           </ol>
         </div>
       </div>
@@ -1425,7 +1427,7 @@ const VILLAGERS = [
         <div class="info-card highlight">
           <div class="card-title">Audit &amp; Tanggung Jawab Data</div>
           <ul style="margin-left:18px;font-size:11.8px;color:#334155;line-height:1.52;">
-            <li>Verifikasi mencatat <code>verified_by</code> &amp; <code>verified_at</code>.</li>
+            <li>Verifikasi mencatat <code>verified_by_user_id</code> &amp; <code>verified_at</code>.</li>
             <li>Setiap ubah status masuk tabel <code>booking_status_logs</code>.</li>
             <li>Hanya <strong>Super Admin</strong> dapat tambah/ubah/hapus akun admin.</li>
           </ul>
@@ -1493,7 +1495,7 @@ const VILLAGERS = [
           <ul style="margin-left:18px;font-size:11.8px;color:#78350f;line-height:1.52;">
             <li>Keluaran AI <strong>tidak langsung dipakai mentah</strong>.</li>
             <li>Tim memeriksa logika, struktur kode, &amp; dampak antarfirur.</li>
-            <li>Diuji lewat <strong>79 kasus uji / 324 assertions PHPUnit</strong>.</li>
+            <li>Diuji lewat <strong>79 kasus uji / 330 assertions PHPUnit</strong>.</li>
             <li>Tanggung jawab kualitas akhir tetap di tim pengembang.</li>
           </ul>
         </div>
@@ -1631,7 +1633,7 @@ const VILLAGERS = [
     portraitSrc: 'assets/hm/Popuri_portrait_FoMT_.png',
     moodIcon: '🧪',
     dialogues: [
-      "Halo, Pete. Pada tahap pengujian dengan PHPUnit, ke-12 Unit Test dan 67 Feature Test berhasil lulus dengan total 324 assertions dalam 5,82 detik.",
+      "Halo, Pete. Pada tahap pengujian dengan PHPUnit, ke-12 Unit Test dan 67 Feature Test berhasil lulus dengan total 330 assertions dalam 6,25 detik.",
       "Selain mencatat batasan pengujian saat ini, kami juga menyusun langkah pemeliharaan perangkat lunak, perangkat keras, hingga rencana pemantauan pasca-implementasi."
     ],
     slideKicker: 'BAGIAN 09 • BAB II (2.1.4 & 2.1.5): PENGUJIAN PHPUNIT & PEMELIHARAAN',
@@ -1641,7 +1643,7 @@ const VILLAGERS = [
         <div class="info-card green">
           <div class="stat-num" style="color:#15803d;">12 Tests</div>
           <ul style="margin-left:16px;font-size:11.4px;color:#334155;line-height:1.45;">
-            <li><strong>53 assertions</strong> (0,99 detik)</li>
+            <li><strong>53 assertions</strong> (0,72 detik)</li>
             <li>Validasi jadwal, jeda, Jumat, akhir pekan</li>
             <li><code>hasTimeOverlap()</code> &amp; rule <code>Recaptcha</code></li>
           </ul>
@@ -1649,15 +1651,15 @@ const VILLAGERS = [
         <div class="info-card green">
           <div class="stat-num" style="color:#15803d;">67 Tests</div>
           <ul style="margin-left:16px;font-size:11.4px;color:#334155;line-height:1.45;">
-            <li><strong>271 assertions</strong> (6,99 detik)</li>
+            <li><strong>277 assertions</strong> (6,67 detik)</li>
             <li>Auth/OAuth, booking, slot API 422</li>
             <li>Verifikasi, RBAC, chat, KPI, &amp; laporan</li>
           </ul>
         </div>
         <div class="info-card highlight">
-          <div class="stat-num">79 / 324</div>
+          <div class="stat-num">79 / 330</div>
           <ul style="margin-left:16px;font-size:11.4px;color:#334155;line-height:1.45;">
-            <li>Total eksekusi: <strong>5,82 detik</strong></li>
+            <li>Total eksekusi: <strong>6,25 detik</strong></li>
             <li>Status: <strong>100% Lulus</strong></li>
             <li>0 skipped, 0 incomplete</li>
           </ul>
@@ -1838,8 +1840,8 @@ const VILLAGERS = [
             <li>Fitur publik &amp; admin: <strong>Selesai</strong></li>
           </ul>
           <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.45;">
-            <li>Database MySQL 3NF: <strong>8 tabel siap</strong></li>
-            <li>PHPUnit: <strong>79 test / 324 assert lulus</strong></li>
+            <li>Database MySQL 1NF–3NF: <strong>10 tabel siap</strong></li>
+            <li>PHPUnit: <strong>79 test / 330 assert lulus</strong></li>
           </ul>
           <ul style="margin-left:16px;font-size:11.6px;color:#334155;line-height:1.45;">
             <li>Media promosi: <strong>Poster, Flyer, Manual</strong></li>
@@ -1854,7 +1856,7 @@ const VILLAGERS = [
             <li>Mengganti alur manual WA/Excel menjadi sistem web terintegrasi.</li>
             <li>Melayani 4 ruangan gratis dengan opsi durasi <em>Custom</em> &amp; <em>Full Day</em>.</li>
             <li>Validasi jadwal otomatis cegah bentrok saat pengajuan &amp; verifikasi.</li>
-            <li>Basis data 8 tabel &amp; RBAC 4 peran teruji via 79 skenario PHPUnit.</li>
+            <li>Basis data 10 tabel 1NF–3NF &amp; RBAC 4 peran teruji via 79 PHPUnit.</li>
             <li>Aspek Digital Creative memperkuat tampilan, media cetak, &amp; edukasi.</li>
           </ul>
         </div>

@@ -1044,7 +1044,7 @@ const EXHIBITS = [
     src: 'screenshots/laporan_semifinal/Gambar_2_8_Formulir_Pengajuan_Reservasi.png',
     wall: { x: 21.35, y: 2.35, z: 6.25, rotY: -Math.PI / 2, maxW: 4.1, maxH: 2.45 },
     desc: 'Pelanggan memilih slot jam atau mode Full Day, mengisi tujuan acara, jumlah peserta, serta mengunggah berkas surat pengantar resmi (PDF/JPG/PNG maks. 10 MB).',
-    bullets: ['Otomatis menerbitkan kode booking BKG-YYYYMMDD-XXX', 'Mencatat jejak awal di tabel booking_status_logs (log_id)', 'Menolak bentrok jadwal pada transaksi database']
+    bullets: ['Otomatis menerbitkan kode booking BKG-YYYYMMDD-XXX', 'Mencatat jejak awal di tabel booking_status_logs (status_log_id)', 'Menolak bentrok jadwal pada transaksi database']
   },
   {
     key: 'ui_login', zone: 'aplikasi', zoneLabel: 'Zona 2 • Keamanan & Autentikasi',
@@ -1071,7 +1071,7 @@ const EXHIBITS = [
     src: 'screenshots/laporan_semifinal/Gambar_2_10_Kelola_dan_Verifikasi_Reservasi.png',
     wall: { x: 11.65, y: 2.35, z: 0, rotY: Math.PI / 2, maxW: 3.9, maxH: 2.4 },
     desc: 'Admin memfilter pengajuan berdasarkan ruangan, status, atau rentang tanggal, memverifikasi surat permohonan, lalu menyetujui/menolak beserta catatan resmi.',
-    bullets: ['Menolak persetujuan ganda jika jadwal bentrok', 'Mencatat verified_by -> users.user_id & verified_at', 'Cetak Surat Bukti Reservasi resmi oleh pemohon']
+    bullets: ['Menolak persetujuan ganda jika jadwal bentrok', 'Mencatat verified_by_user_id -> users.user_id & verified_at', 'Cetak Surat Bukti Reservasi resmi oleh pemohon']
   },
   {
     key: 'ui_chat', zone: 'aplikasi', zoneLabel: 'Zona 2 • Komunikasi Real-Time',
@@ -1128,23 +1128,23 @@ const EXHIBITS = [
     bullets: ['Tamu hanya mengakses katalog & cek kode booking', 'Pelanggan mengajukan reservasi & Live Chat', 'Super Admin mewarisi hak Admin + Kelola Anggota']
   },
   {
-    key: 'diag_erd', zone: 'arsitektur', zoneLabel: 'Zona 3 • ERD Notasi Chen (PK Baru)',
+    key: 'diag_erd', zone: 'arsitektur', zoneLabel: 'Zona 3 • ERD Notasi Chen (10 Tabel 1NF–3NF)',
     title: 'Gambar 2.4 — Entity Relationship Diagram (Notasi Chen)',
-    subtitle: '8 Tabel Ternormalisasi dengan Primary Key Spesifik',
+    subtitle: '10 Tabel Ternormalisasi 1NF–3NF dengan ID & FK Eksplisit',
     src: 'diagrams/gambar_2_4_erd.png',
     wall: { x: -21.35, y: 2.35, z: 11.4, rotY: Math.PI / 2, maxW: 4.3, maxH: 2.5 },
-    desc: 'Skema basis data MySQL booking_perpus dalam notasi Chen hitam-putih standar akademik dengan nama Primary Key eksplisit (bukan id/code generik).',
-    bullets: ['PK: user_id, category_code, room_code, booking_code', 'PK Log & Chat: log_id, conversation_id, message_id, email', 'Foreign key relasi 1:N & 0..1 dengan integritas referensial'],
+    desc: 'Skema basis data MySQL booking_perpus dalam notasi Chen hitam-putih standar akademik: perlengkapan ruangan dinormalisasi ke facilities & room_facilities serta seluruh ID & FK dinamai secara eksplisit.',
+    bullets: ['PK: user_id, category_code, room_code, facility_code, room_facility_id', 'Transaksi & Log: booking_code, status_log_id, conversation_id, message_id', 'FK jelas: verified_by_user_id, actor_user_id, sender_user_id & email'],
     link: { href: 'LAMPIRAN_MAKALAH.html', label: 'Lihat Tabel Struktur & Salin ke Word (Lampiran 1)' }
   },
   {
     key: 'test_phpunit_summary', zone: 'arsitektur', zoneLabel: 'Zona 3 • Hasil Uji Otomatis',
-    title: 'Ringkasan Uji PHPUnit — 79 Passed (324 Assertions)',
+    title: 'Ringkasan Uji PHPUnit — 79 Passed (330 Assertions)',
     subtitle: 'Verifikasi Sistem End-to-End pada Database MySQL',
     src: 'diagrams/phpunit_summary.png',
     wall: { x: -11.65, y: 2.35, z: -3.2, rotY: -Math.PI / 2, maxW: 3.9, maxH: 2.4 },
-    desc: 'Eksekusi penuh seluruh skenario pengujian Unit (12 tes) dan Feature (67 tes) pasca pembaruan nama kolom Primary Key berjalan mulus tanpa error.',
-    bullets: ['Unit Testing: 12 passed (53 assertions) dalam 0.97s', 'Feature Testing: 67 passed (271 assertions) dalam 7.08s', 'Seluruh transaksi, RBAC, chat & validasi jadwal lulus 100%']
+    desc: 'Eksekusi penuh seluruh skenario pengujian Unit (12 tes) dan Feature (67 tes) pasca normalisasi 10 tabel dan kejelasan penamaan ID berjalan mulus 100%.',
+    bullets: ['Unit Testing: 12 passed (53 assertions) dalam 0.72s', 'Feature Testing: 67 passed (277 assertions) dalam 6.67s', 'Seluruh transaksi, normalisasi, RBAC, chat & jadwal lulus 100%']
   },
   {
     key: 'test_phpunit_detail', zone: 'arsitektur', zoneLabel: 'Zona 3 • Rincian 79 Skenario',
@@ -1565,7 +1565,7 @@ function addWingBanner(x, y, z, rotY, zoneNum, title, sub) {
 }
 addWingBanner(0, 4.45, -17.34, 0, 'Zona 1 • Pameran Ruangan', 'Katalog Fasilitas & Gedung', 'Auditorium • Multimedia • Ruang Rapat • Lobi Luar');
 addWingBanner(21.34, 4.45, 0, -Math.PI / 2, 'Zona 2 • Eksplorasi Sistem', 'Web Pelanggan & Panel RBAC', 'Jadwal Real-Time • Verifikasi • Live Chat • Laporan');
-addWingBanner(-21.34, 4.45, 0, Math.PI / 2, 'Zona 3 • Rekayasa Perangkat Lunak', 'UML, ERD Notasi Chen & PHPUnit', '8 Tabel PK Spesifik • 79 Uji Lulus (324 Assertions)');
+addWingBanner(-21.34, 4.45, 0, Math.PI / 2, 'Zona 3 • Rekayasa Perangkat Lunak', 'UML, ERD Notasi Chen & PHPUnit', '10 Tabel 1NF–3NF • 79 Uji Lulus (330 Assertions)');
 addWingBanner(-11.16, 2.55, 0, Math.PI / 2, 'Pintu Masuk Zona 3 • Sayap Barat', 'Galeri Diagram UML, ERD & PHPUnit', 'Silakan berbelok mengitari dinding ini untuk meninjau karya');
 addWingBanner(0, 4.45, 17.34, Math.PI, 'Zona 4 • Publikasi Digital', 'Poster, Brosur & Presentasi', 'Materi Sosialisasi Resmi Perpustakaan Kota Bogor');
 

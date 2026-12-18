@@ -194,8 +194,8 @@
 
     <!-- LAMPIRAN 1 -->
     <section id="lampiran-1">
-      <h2>LAMPIRAN 1 &mdash; Spesifikasi File &amp; Struktur Lengkap 8 Tabel Basis Data MySQL (<code>booking_perpus</code>)</h2>
-      <p>Seluruh tabel inti pada skema <code>booking_perpus</code> menggunakan penyandian <code>utf8mb4_unicode_ci</code>, mode SQL <em>strict</em>, serta <strong>Primary Key terstruktur non-auto-increment</strong> (dikelola melalui <code>App\Support\StructuredCodeGenerator</code> &amp; trait <code>HasStructuredCode</code>) dengan relasi Foreign Key ternormalisasi (3NF).</p>
+      <h2>LAMPIRAN 1 &mdash; Spesifikasi File &amp; Struktur Lengkap 10 Tabel Basis Data MySQL (<code>booking_perpus</code>)</h2>
+      <p>Seluruh tabel inti pada skema <code>booking_perpus</code> menggunakan penyandian <code>utf8mb4_unicode_ci</code>, mode SQL <em>strict</em>, telah ternormalisasi penuh (<strong>1NF–3NF/BCNF</strong>), serta memakai <strong>Primary Key &amp; Foreign Key terstruktur non-auto-increment</strong> (dikelola melalui <code>App\Support\StructuredCodeGenerator</code> &amp; trait <code>HasStructuredCode</code>) dengan penamaan ID yang eksplisit.</p>
 
       <h3>Ringkasan Format Kode Primary Key Terstruktur</h3>
       <table>
@@ -206,11 +206,13 @@
           <tr><td><code>users</code></td><td><code>user_id</code></td><td><code>varchar(16)</code></td><td><code>SAD-XXXX</code> / <code>ADM-XXXX</code> / <code>USR-XXXX</code></td><td><code>SAD-0001</code>, <code>ADM-0001</code>, <code>USR-0001</code></td></tr>
           <tr><td><code>facility_categories</code></td><td><code>category_code</code></td><td><code>varchar(15)</code></td><td><code>KAT-XXX</code></td><td><code>KAT-RNG</code>, <code>KAT-OUT</code></td></tr>
           <tr><td><code>rooms</code></td><td><code>room_code</code></td><td><code>varchar(15)</code></td><td>Kode fasilitas (<code>AUD-01</code>, <code>FAC-XXX</code>)</td><td><code>AUD-01</code>, <code>RMM-01</code>, <code>RRP-01</code>, <code>LOB-01</code></td></tr>
+          <tr><td><code>facilities</code></td><td><code>facility_code</code></td><td><code>varchar(15)</code></td><td><code>FSL-XXX</code></td><td><code>FSL-001</code>, <code>FSL-002</code></td></tr>
+          <tr><td><code>room_facilities</code></td><td><code>room_facility_id</code></td><td><code>varchar(20)</code></td><td><code>RFS-XXXX</code></td><td><code>RFS-0001</code>, <code>RFS-0002</code></td></tr>
           <tr><td><code>bookings</code></td><td><code>booking_code</code></td><td><code>varchar(25)</code></td><td><code>BKG-YYYYMMDD-XXX</code></td><td><code>BKG-20261110-001</code></td></tr>
-          <tr><td><code>booking_status_logs</code></td><td><code>log_id</code></td><td><code>varchar(20)</code></td><td><code>LOG-YYYYMMDD-XXXX</code></td><td><code>LOG-20261110-0001</code></td></tr>
+          <tr><td><code>booking_status_logs</code></td><td><code>status_log_id</code></td><td><code>varchar(20)</code></td><td><code>LOG-YYYYMMDD-XXXX</code></td><td><code>LOG-20261110-0001</code></td></tr>
           <tr><td><code>chat_conversations</code></td><td><code>conversation_id</code></td><td><code>varchar(16)</code></td><td><code>CHT-XXXX</code></td><td><code>CHT-0001</code></td></tr>
           <tr><td><code>chat_messages</code></td><td><code>message_id</code></td><td><code>varchar(20)</code></td><td><code>MSG-XXXXX</code></td><td><code>MSG-00001</code></td></tr>
-          <tr><td><code>password_reset_tokens</code></td><td><code>email</code></td><td><code>varchar(120)</code></td><td>Alamat email terdaftar</td><td><code>budi.pratama@gmail.com</code></td></tr>
+          <tr><td><code>password_reset_tokens</code></td><td><code>email</code></td><td><code>varchar(120)</code></td><td>Alamat email terdaftar (FK &rarr; <code>users.email</code>)</td><td><code>budi.pratama@gmail.com</code></td></tr>
         </tbody>
       </table>
 
@@ -259,16 +261,40 @@
           <tr><td>3</td><td>Nama Ruangan</td><td><code>name</code></td><td>Varchar</td><td>80</td><td>&mdash;</td></tr>
           <tr><td>4</td><td>Lokasi Lantai</td><td><code>floor</code></td><td>Varchar</td><td>30</td><td>&mdash;</td></tr>
           <tr><td>5</td><td>Kapasitas</td><td><code>capacity</code></td><td>Smallint</td><td>5</td><td>Jumlah peserta maksimal</td></tr>
-          <tr><td>6</td><td>Daftar Perlengkapan</td><td><code>facilities</code></td><td>Text</td><td>-</td><td>Sarana pendukung ruangan</td></tr>
-          <tr><td>7</td><td>Deskripsi</td><td><code>description</code></td><td>Text</td><td>-</td><td>&mdash;</td></tr>
-          <tr><td>8</td><td>Foto Utama</td><td><code>image</code></td><td>Varchar</td><td>255</td><td>&mdash;</td></tr>
-          <tr><td>9</td><td>Status Fasilitas</td><td><code>status</code></td><td>Enum</td><td>-</td><td>Status ketersediaan ruangan</td></tr>
-          <tr><td>10</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
-          <tr><td>11</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>6</td><td>Deskripsi</td><td><code>description</code></td><td>Text</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>7</td><td>Foto Utama</td><td><code>image</code></td><td>Varchar</td><td>255</td><td>&mdash;</td></tr>
+          <tr><td>8</td><td>Status Fasilitas</td><td><code>status</code></td><td>Enum</td><td>-</td><td>Status ketersediaan ruangan</td></tr>
+          <tr><td>9</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>10</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
         </tbody>
       </table>
 
-      <h3>4. Tabel <code>bookings</code></h3>
+      <h3>4. Tabel <code>facilities</code> <em>(Normalisasi 1NF/3NF)</em></h3>
+      <div class="spec-box">Nama File : Master Perlengkapan | Akronim : facilities.MYD | Tipe File : File Master | Akses File : Random | Panjang Record : 115 bytes | Field Key : facility_code | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kode Perlengkapan</td><td><code>facility_code</code></td><td>Varchar</td><td>15</td><td>Primary Key (<code>FSL-*</code>)</td></tr>
+          <tr><td>2</td><td>Nama Perlengkapan</td><td><code>facility_name</code></td><td>Varchar</td><td>100</td><td>Unique</td></tr>
+          <tr><td>3</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>4</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5. Tabel <code>room_facilities</code> <em>(Relasi M:N Ruangan &harr; Perlengkapan)</em></h3>
+      <div class="spec-box">Nama File : Relasi Perlengkapan Ruangan | Akronim : room_facilities.MYD | Tipe File : File Relasi / Pivot | Akses File : Random | Panjang Record : 50 bytes | Field Key : room_facility_id | Software : MySQL</div>
+      <table>
+        <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ID Relasi Perlengkapan</td><td><code>room_facility_id</code></td><td>Varchar</td><td>20</td><td>Primary Key (<code>RFS-*</code>)</td></tr>
+          <tr><td>2</td><td>Kode Ruangan</td><td><code>room_code</code></td><td>Varchar</td><td>15</td><td>Foreign Key &rarr; <code>rooms.room_code</code></td></tr>
+          <tr><td>3</td><td>Kode Perlengkapan</td><td><code>facility_code</code></td><td>Varchar</td><td>15</td><td>Foreign Key &rarr; <code>facilities.facility_code</code></td></tr>
+          <tr><td>4</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+          <tr><td>5</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6. Tabel <code>bookings</code></h3>
       <div class="spec-box">Nama File : Bookings | Akronim : bookings.MYD | Tipe File : File Transaksi | Akses File : Random | Panjang Record : 227 bytes | Field Key : booking_code | Software : MySQL</div>
       <table>
         <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
@@ -285,21 +311,21 @@
           <tr><td>10</td><td>Lampiran Surat</td><td><code>attachment</code></td><td>Varchar</td><td>150</td><td>Nullable (PDF/JPG/PNG maks. 10 MB)</td></tr>
           <tr><td>11</td><td>Status Reservasi</td><td><code>status</code></td><td>Enum</td><td>-</td><td><code>menunggu</code>, <code>disetujui</code>, <code>ditolak</code>, <code>selesai</code>, <code>dibatalkan</code></td></tr>
           <tr><td>12</td><td>Catatan Admin</td><td><code>admin_notes</code></td><td>Text</td><td>-</td><td>Nullable</td></tr>
-          <tr><td>13</td><td>ID Verifikator</td><td><code>verified_by</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code> (Nullable)</td></tr>
+          <tr><td>13</td><td>ID User Verifikator</td><td><code>verified_by_user_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code> (Nullable)</td></tr>
           <tr><td>14</td><td>Waktu Verifikasi</td><td><code>verified_at</code></td><td>Timestamp</td><td>-</td><td>Nullable</td></tr>
           <tr><td>15</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
           <tr><td>16</td><td>Tanggal Diperbarui</td><td><code>updated_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
         </tbody>
       </table>
 
-      <h3>5. Tabel <code>booking_status_logs</code></h3>
-      <div class="spec-box">Nama File : Log Status Reservasi | Akronim : booking_status_logs.MYD | Tipe File : File Log / Transaksi | Akses File : Random | Panjang Record : 561 bytes | Field Key : log_id | Software : MySQL</div>
+      <h3>7. Tabel <code>booking_status_logs</code></h3>
+      <div class="spec-box">Nama File : Log Status Reservasi | Akronim : booking_status_logs.MYD | Tipe File : File Log / Transaksi | Akses File : Random | Panjang Record : 561 bytes | Field Key : status_log_id | Software : MySQL</div>
       <table>
         <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>ID Log Status</td><td><code>log_id</code></td><td>Varchar</td><td>20</td><td>Primary Key</td></tr>
+          <tr><td>1</td><td>ID Log Status</td><td><code>status_log_id</code></td><td>Varchar</td><td>20</td><td>Primary Key</td></tr>
           <tr><td>2</td><td>Kode Booking</td><td><code>booking_code</code></td><td>Varchar</td><td>25</td><td>Foreign Key &rarr; <code>bookings.booking_code</code></td></tr>
-          <tr><td>3</td><td>ID Pelaku Aksi</td><td><code>actor_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
+          <tr><td>3</td><td>ID User Pelaku Aksi</td><td><code>actor_user_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
           <tr><td>4</td><td>Status Sebelumnya</td><td><code>previous_status</code></td><td>Enum</td><td>-</td><td>Nullable saat pengajuan awal</td></tr>
           <tr><td>5</td><td>Status Terbaru</td><td><code>new_status</code></td><td>Enum</td><td>-</td><td>&mdash;</td></tr>
           <tr><td>6</td><td>Catatan Perubahan</td><td><code>notes</code></td><td>Varchar</td><td>500</td><td>Nullable</td></tr>
@@ -307,7 +333,7 @@
         </tbody>
       </table>
 
-      <h3>6. Tabel <code>chat_conversations</code></h3>
+      <h3>8. Tabel <code>chat_conversations</code></h3>
       <div class="spec-box">Nama File : Chat Conversations | Akronim : chat_conversations.MYD | Tipe File : File Transaksi | Akses File : Random | Panjang Record : 32 bytes | Field Key : conversation_id | Software : MySQL</div>
       <table>
         <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
@@ -321,14 +347,14 @@
         </tbody>
       </table>
 
-      <h3>7. Tabel <code>chat_messages</code></h3>
+      <h3>9. Tabel <code>chat_messages</code></h3>
       <div class="spec-box">Nama File : Chat Messages | Akronim : chat_messages.MYD | Tipe File : File Transaksi | Akses File : Random | Panjang Record : 53 bytes | Field Key : message_id | Software : MySQL</div>
       <table>
         <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>ID Pesan</td><td><code>message_id</code></td><td>Varchar</td><td>20</td><td>Primary Key (<code>MSG-*</code>)</td></tr>
           <tr><td>2</td><td>ID Percakapan</td><td><code>conversation_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>chat_conversations.conversation_id</code></td></tr>
-          <tr><td>3</td><td>ID Pengirim</td><td><code>sender_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
+          <tr><td>3</td><td>ID User Pengirim</td><td><code>sender_user_id</code></td><td>Varchar</td><td>16</td><td>Foreign Key &rarr; <code>users.user_id</code></td></tr>
           <tr><td>4</td><td>Isi Pesan</td><td><code>message</code></td><td>Text</td><td>-</td><td>&mdash;</td></tr>
           <tr><td>5</td><td>Status Dibaca</td><td><code>is_read</code></td><td>Tinyint</td><td>1</td><td><code>0</code> (belum dibaca) / <code>1</code> (dibaca)</td></tr>
           <tr><td>6</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>&mdash;</td></tr>
@@ -336,17 +362,17 @@
         </tbody>
       </table>
 
-      <h3>8. Tabel <code>password_reset_tokens</code></h3>
+      <h3>10. Tabel <code>password_reset_tokens</code></h3>
       <div class="spec-box">Nama File : Password Reset Tokens | Akronim : password_reset_tokens.MYD | Tipe File : File Keamanan / Token | Akses File : Random | Panjang Record : 220 bytes | Field Key : email | Software : MySQL</div>
       <table>
         <thead><tr><th style="width:45px;">No</th><th>Elemen Data</th><th>Akronim</th><th>Tipe Data</th><th style="width:70px;">Panjang</th><th>Keterangan</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Email Akun</td><td><code>email</code></td><td>Varchar</td><td>120</td><td>Primary Key</td></tr>
+          <tr><td>1</td><td>Email Akun</td><td><code>email</code></td><td>Varchar</td><td>120</td><td>Primary Key &amp; Foreign Key &rarr; <code>users.email</code></td></tr>
           <tr><td>2</td><td>Hash Token / OTP</td><td><code>token</code></td><td>Varchar</td><td>100</td><td>Hash kode OTP 6 digit</td></tr>
           <tr><td>3</td><td>Tanggal Dibuat</td><td><code>created_at</code></td><td>Timestamp</td><td>-</td><td>Acuan masa berlaku OTP (10 menit)</td></tr>
         </tbody>
       </table>
-      <div class="note-box"><strong>Catatan:</strong> Selain 8 tabel inti di atas, sistem juga menyimpan 3 tabel utilitas bawaan Laravel yakni <code>personal_access_tokens</code>, <code>failed_jobs</code>, dan <code>migrations</code>.</div>
+      <div class="note-box"><strong>Catatan:</strong> Selain 10 tabel inti di atas, sistem juga menyimpan 3 tabel utilitas bawaan Laravel yakni <code>personal_access_tokens</code>, <code>failed_jobs</code>, dan <code>migrations</code>.</div>
     </section>
 
     <!-- LAMPIRAN 2 -->
@@ -378,7 +404,7 @@
           <tr><td>9</td><td>Live Chat Pelanggan (<code>/chat/conversation</code>, <code>/chat/send</code>)</td><td>Tidak</td><td>Ya</td><td>Tidak*</td><td>Tidak*</td><td>Dilindungi <code>auth</code>; *Admin membalas melalui inbox panel admin</td></tr>
           <tr><td>10</td><td>Login Panel Pegawai (<code>/admin/login</code>, <code>POST /login/email</code>)</td><td>Tidak</td><td>Ditolak</td><td>Ya</td><td>Ya</td><td>Wajib status <code>isAdmin()</code> &amp; verifikasi Google reCAPTCHA</td></tr>
           <tr><td>11</td><td>Dashboard Pegawai &amp; KPI Operasional (<code>GET /admin/dashboard</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Dilindungi middleware <code>auth</code> &amp; <code>admin</code> (<code>EnsureAdmin</code>)</td></tr>
-          <tr><td>12</td><td>Kelola &amp; Verifikasi Reservasi: Setujui, Tolak, Selesai, Batal (<code>/admin/bookings</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Mencatat <code>verified_by</code>, <code>verified_at</code>, &amp; <code>booking_status_logs</code></td></tr>
+          <tr><td>12</td><td>Kelola &amp; Verifikasi Reservasi: Setujui, Tolak, Selesai, Batal (<code>/admin/bookings</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Mencatat <code>verified_by_user_id</code>, <code>verified_at</code>, &amp; <code>booking_status_logs</code></td></tr>
           <tr><td>13</td><td>Inbox, Mulai Chat &amp; Balas Chat Pelanggan (<code>/admin/chats</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Dilindungi middleware <code>auth</code> &amp; <code>admin</code></td></tr>
           <tr><td>14</td><td>Laporan Rekapitulasi &amp; Cetak PDF (<code>/admin/reports</code>, <code>/admin/reports/print</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Filter harian, mingguan, bulanan, tahunan, &amp; kustom</td></tr>
           <tr><td>15</td><td>Pemantauan Katalog &amp; Okupansi Fasilitas (<code>/admin/rooms</code>)</td><td>Tidak</td><td>Tidak</td><td>Ya</td><td>Ya</td><td>Dilindungi middleware <code>auth</code> &amp; <code>admin</code></td></tr>
@@ -398,12 +424,12 @@
           <tr><th>Jenis Pengujian</th><th style="width:110px;">Jumlah Test</th><th style="width:130px;">Jumlah Assertion</th><th style="width:110px;">Durasi</th><th style="width:90px;">Status</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Unit Testing</strong> (<code>--testsuite=Unit</code>)</td><td>12 test</td><td>53 assertions</td><td>13,65 detik*</td><td><span class="pill-pass">Lulus</span></td></tr>
-          <tr><td><strong>Feature Testing</strong> (<code>--testsuite=Feature</code>)</td><td>67 test</td><td>271 assertions</td><td>26,48 detik*</td><td><span class="pill-pass">Lulus</span></td></tr>
-          <tr><td><strong>Total Gabungan</strong> (<code>php artisan test --compact</code>)</td><td><strong>79 test</strong></td><td><strong>324 assertions</strong></td><td><strong>5,06 detik</strong></td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td><strong>Unit Testing</strong> (<code>--testsuite=Unit</code>)</td><td>12 test</td><td>53 assertions</td><td>0,72 detik</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td><strong>Feature Testing</strong> (<code>--testsuite=Feature</code>)</td><td>67 test</td><td>277 assertions</td><td>6,67 detik</td><td><span class="pill-pass">Lulus</span></td></tr>
+          <tr><td><strong>Total Gabungan</strong> (<code>php artisan test --compact</code>)</td><td><strong>79 test</strong></td><td><strong>330 assertions</strong></td><td><strong>6,25 detik</strong></td><td><span class="pill-pass">Lulus</span></td></tr>
         </tbody>
       </table>
-      <p style="font-size:11.8px;color:#475569;"><em>*Eksekusi berulang <code>php artisan test</code> menghasilkan total gabungan 79 passed (324 assertions) dalam 5,06–5,09 detik tanpa satu pun kasus uji berstatus skipped atau incomplete.</em></p>
+      <p style="font-size:11.8px;color:#475569;"><em>*Eksekusi <code>php artisan test --compact</code> lulus seluruh 79 test (330 assertions) dalam 6,25 detik tanpa satu pun kasus uji berstatus skipped atau incomplete.</em></p>
 
       <h3>B. Rincian Skenario Pengujian Unit Testing (12 Test pada 3 Berkas Uji)</h3>
       <table>
@@ -447,7 +473,7 @@
       <h3>E. Bukti Tangkapan Layar Eksekusi PHPUnit</h3>
       <div class="shot-frame">
         <img src="screenshots/laporan_semifinal/Hasil_PHPUnit_Ringkas.png" alt="Ringkasan Eksekusi PHPUnit Unit, Feature, dan Gabungan">
-        <div class="shot-cap">Gambar L3.1 — Tangkapan layar eksekusi <code>php artisan test</code> (Unit 12/12, Feature 67/67, Gabungan 79/79 passed — 324 assertions).</div>
+        <div class="shot-cap">Gambar L3.1 — Tangkapan layar eksekusi <code>php artisan test</code> (Unit 12/12, Feature 67/67, Gabungan 79/79 passed — 330 assertions).</div>
       </div>
       <div class="shot-frame">
         <img src="screenshots/laporan_semifinal/Hasil_PHPUnit_Detail_79_Test.png" alt="Rincian 79 Kasus Uji PHPUnit">
