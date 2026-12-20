@@ -395,12 +395,13 @@
         <h1>Manual Book Resmi Aplikasi Web (Sistem Reservasi Fasilitas)</h1>
         <p>Perpustakaan dan Galeri Kota Bogor &bull; Dinas Kearsipan dan Perpustakaan Kota Bogor</p>
       </div>
-      <span class="header-badge">Versi 3.0 Final (10 Tabel 1NF–3NF)</span>
+      <span class="header-badge">Versi 4.0 (Proyek Sistem Informasi 0691)</span>
     </div>
 
     <div class="header-actions">
-      <a href="index.html" class="btn btn-secondary">&larr; Hub Portal</a>
-      <a href="LAMPIRAN_MAKALAH.html" class="btn btn-secondary">Lampiran &amp; PHPUnit</a>
+      <a href="../docs/MAKALAH_PROYEK_SISTEM_INFORMASI.html" class="btn btn-secondary">Makalah PSI</a>
+      <a href="PRESENTASI_HARVEST_MOON.html" class="btn btn-secondary">Presentasi</a>
+      <a href="POSTER_DAN_FLYER.html" class="btn btn-secondary">Poster &amp; Flyer</a>
       <button type="button" class="btn btn-print" onclick="window.print()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -475,13 +476,16 @@
         Buku panduan pengoperasian resmi aplikasi web untuk pengunjung publik, pelanggan terdaftar, petugas verifikasi (Admin), dan Super Admin Dinas Kearsipan dan Perpustakaan Kota Bogor, selaras dengan basis data MySQL <code>booking_perpus</code> (10 tabel ternormalisasi 1NF–3NF/BCNF) dan 79 skenario uji PHPUnit.
       </p>
       <div class="academic-meta-strip">
-        <span><strong>Mata Kuliah:</strong> Perancangan Sistem Informasi (PSI) &bull; Sem. 5 UBSI</span>
+        <span><strong>Mata Kuliah:</strong> Proyek Sistem Informasi (0691) &bull; Sem. 5 UBSI</span>
+        <span>&bull;</span>
+        <span><strong>Dosen Pembimbing:</strong> Fuad Nur Hasan</span>
         <span>&bull;</span>
         <span><strong>Instansi:</strong> Disarpus Kota Bogor</span>
         <span>&bull;</span>
-        <span><strong>Stack:</strong> Laravel 10 &bull; PHP 8.1+ &bull; MySQL 8.0</span>
+        <span><strong>Stack:</strong> Laravel 10 &bull; PHP 8.3 (lokal) &bull; MySQL 8.0</span>
         <span>&bull;</span>
-        <span><strong>Verifikasi:</strong> 79 Tests / 330 Assertions Lulus</span>
+        <span><strong>Verifikasi:</strong> 79/330 (acuan) &bull; 64/211 (workspace)</span>
+        <div style="width:100%;margin-top:6px;font-size:11.5px;"><strong>Tim Penyusun:</strong> 1. Adam Bayu Saputra (19232307) &bull; 2. Azriel Fikri Saputra (19230873) &bull; 3. Muhammad Alif Riswandi (19240451) &bull; 4. Muhammad Nabil Indrawan (19240440) &bull; 5. Muhammad Zahran Sanjaya (19240482)</div>
       </div>
     </div>
 
@@ -887,13 +891,14 @@
     </header>
 
     <div class="section-block">
-      <h3 class="section-title">5.1 Hasil Pengujian Otomatis PHPUnit (79 Tests / 330 Assertions)</h3>
+      <h3 class="section-title">5.1 Hasil Pengujian Otomatis PHPUnit (Pendekatan STLC)</h3>
       <p>
-        Aplikasi web beserta skema database 10 tabel 1NF–3NF telah diuji otomatis menggunakan <code>php artisan test</code> pada MySQL <code>booking_perpus</code> dengan hasil <strong>100% lulus (0 gagal, 0 dilewati)</strong>:
+        Selaras dengan <strong>Bab II Subbab 2.2.4 Makalah Proyek Sistem Informasi (0691)</strong>, pengujian mengikuti 4 tahap <em>Software Testing Life Cycle</em> (STLC): perencanaan pengujian, desain skenario dan kasus uji, pelaksanaan PHPUnit 10, serta pencatatan hasil uji dan batasan cakupannya:
       </p>
       <ul>
-        <li><strong>Unit Testing (12 Test, 53 Assertions — 0,72 detik):</strong> Memvalidasi aturan libur hari Jumat, tutup akhir pekan <code>RMM-01</code>/<code>RRP-01</code>, rentang jam <code>08:00–15:00 WIB</code>, jeda istirahat <code>12:00–13:00 WIB</code>, <code>hasTimeOverlap()</code>, dan validasi <code>Recaptcha</code>.</li>
-        <li><strong>Feature Testing (67 Test, 277 Assertions — 6,67 detik):</strong> Memvalidasi integrasi registrasi, login, Google OAuth (Mockery), profil OTP 6-digit, pengajuan reservasi, cek bentrok API <code>/api/room-slots</code>, verifikasi anti-bentrok admin, audit <code>booking_status_logs</code>, pembatasan peran RBAC, Live Chat, KPI dashboard, laporan PDF, dan kode struktur/normalisasi 10 tabel.</li>
+        <li><strong>Acuan <code>booking_perpus</code> (PHP 8.1.10, bukti gambar):</strong> Total <strong>79 passed (330 assertions)</strong> dalam 6,25 detik, terdiri atas <strong>Unit Testing (12 Test, 53 Assertions, 0,72 detik)</strong> dan <strong>Feature Testing (67 Test, 277 Assertions, 6,67 detik)</strong>.</li>
+        <li><strong>Verifikasi Workspace <code>db_booking_ruangan_perpus</code> (PHP 8.3.11):</strong> Total <strong>64 passed (211 assertions)</strong> dalam 40,74 detik, terdiri atas <strong>Unit Testing (6 Test, 11 Assertions, 0,77 detik)</strong> dan <strong>Feature Testing (58 Test, 200 Assertions)</strong>. Basis data telah di-<em>reset</em> kembali ke kondisi <em>seed</em> bersih setelah eksekusi.</li>
+        <li><strong>Batasan cakupan:</strong> Google OAuth disimulasikan (<code>Mockery</code>), reCAPTCHA memakai <code>Http::fake()</code>, email memakai driver <code>array</code>; belum mengukur <em>code coverage</em>, rute lupa sandi OTP publik (<code>PasswordResetController</code>), dan uji konkurensi.</li>
       </ul>
       <div class="screenshot-figure">
         <div class="screenshot-header">

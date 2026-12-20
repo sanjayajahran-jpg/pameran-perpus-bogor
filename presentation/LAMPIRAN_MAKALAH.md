@@ -1,4 +1,4 @@
-# LAMPIRAN LAPORAN DIGITAL CREATIVE
+# LAMPIRAN MAKALAH PROYEK SISTEM INFORMASI (0691)
 **Perancangan Sistem Informasi Reservasi Ruangan dan Fasilitas Berbasis Web Pada Dinas Arsip dan Perpustakaan Kota Bogor**
 
 ---

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi Pengujian Sistem (PHPUnit) — Makalah PSI</title>
+<style>
+  @page { size: A4; margin: 20mm 20mm 20mm 25mm; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 920px;
+    margin: 28px auto;
+    padding: 0 24px 60px 24px;
+    background: #ffffff;
+  }
+  .toolbar {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+  .toolbar button {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  h1 { font-size: 15pt; text-align: center; margin-bottom: 4px; text-transform: uppercase; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-weight: bold; margin-bottom: 20px; color: #1f2937; }
+  h2 { font-size: 13pt; margin-top: 22px; margin-bottom: 8px; border-bottom: 1.5px solid #1f2937; padding-bottom: 4px; }
+  p, li { text-align: justify; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 4px 0 16px 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    color: #000000;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 4px 6px;
+    vertical-align: top;
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    line-height: 1.25;
+    background: #ffffff;
+    color: #000000;
+    overflow-wrap: break-word;
+  }
+  th { font-weight: bold; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  .table-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 4px 0; }
+  .table-caption { font-family: 'Times New Roman', Times, serif; font-size: 10pt; font-weight: bold; text-align: center; flex: 1; }
+  .copy-btn {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 3px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: #dbeafe; }
+  .note-file { font-size: 10pt; font-style: italic; color: #374151; margin: -8px 0 14px 0; text-align: left; }
+  .proof-box {
+    font-family: Consolas, monospace;
+    font-size: 9.2pt;
+    line-height: 1.45;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: #0f172a;
+    white-space: pre-wrap;
+    margin: 6px 0 16px 0;
+  }
+  ol.limit-list { padding-left: 20px; margin: 6px 0 14px 0; }
+  ol.limit-list li { margin-bottom: 6px; }
+  @media print { .toolbar, .no-print, .copy-btn { display: none !important; } body { margin: 0; padding: 0; max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <span><strong>Tip Makalah Word:</strong> Klik tombol <em>Salin Tabel</em> (atau blok + <em>Ctrl+C</em>) untuk menempel tabel dengan font <strong>Times New Roman 10 pt</strong> langsung ke Microsoft Word.</span>
+  <button onclick="window.print()">Cetak / Simpan PDF</button>
+</div>
+
+<h1>Pengujian Aplikasi Menggunakan PHPUnit</h1>
+<div class="subtitle">Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor</div>
+
+<h2>3.1 Strategi Pengujian (Feature Testing &amp; Unit Testing)</h2>
+<p>Pengujian aplikasi dilakukan secara otomatis menggunakan <strong>PHPUnit</strong> dengan pembagian dua jenis pengujian:</p>
+<ul>
+  <li><strong>Feature Testing (Fokus Utama — 67 Test, 271 Assertions):</strong> Menguji alur menyeluruh lintas <em>routing</em>, <em>middleware</em> autentikasi/peran (RBAC), validasi formulir, transaksi database (<code>bookings</code>, <code>booking_status_logs</code>, <code>chat_messages</code>), integrasi Google OAuth, serta pencetakan laporan dan bukti reservasi.</li>
+  <li><strong>Unit Testing (Fungsi Terisolasi — 12 Test, 53 Assertions):</strong> Menguji fungsi logika terpisah tanpa ketergantungan HTTP, khususnya validasi jadwal operasional pada <code>BookingScheduleService</code> dan aturan keamanan <code>Recaptcha</code>.</li>
+</ul>
+
+<div class="tbl-wrap">
+  <div class="table-bar">
+    <div class="table-caption">Tabel 3.1 Rekapitulasi Eksekusi Pengujian PHPUnit</div>
+    <button type="button" class="copy-btn no-print" onclick="copyTbl(this)">Salin Tabel</button>
+  </div>
+  <table style="font-family:'Times New Roman', Times, serif; font-size:10pt; border-collapse:collapse; width:100%; table-layout:fixed;">
+    <thead>
+      <tr><th style="width:32%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Jenis Pengujian</th><th style="width:17%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Jumlah Test</th><th style="width:20%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Jumlah Assertion</th><th style="width:16%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Durasi</th><th style="width:15%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Status</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Unit Testing</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">12 test</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">53 assertions</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">0,72 detik</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Feature Testing</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">67 test</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">277 assertions</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">6,67 detik</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Total Gabungan</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">79 test</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">330 assertions</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">6,25 detik</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note-file">Dieksekusi langsung melalui <code>php artisan test --testsuite=Unit --compact</code>, <code>php artisan test --testsuite=Feature --compact</code>, dan <code>php artisan test --compact</code> (seluruh 79 kasus uji lulus tanpa skipped atau incomplete test).</p>
+
+<h2>3.2 Skenario dan Hasil Unit Testing</h2>
+<p>Ringkasan kasus uji terisolasi untuk aturan jadwal operasional fasilitas dan validasi keamanan formulir:</p>
+
+<div class="tbl-wrap">
+  <div class="table-bar">
+    <div class="table-caption">Tabel 3.2 Hasil Pengujian Unit Testing (PHPUnit)</div>
+    <button type="button" class="copy-btn no-print" onclick="copyTbl(this)">Salin Tabel</button>
+  </div>
+  <table style="font-family:'Times New Roman', Times, serif; font-size:10pt; border-collapse:collapse; width:100%; table-layout:fixed;">
+    <thead>
+      <tr><th style="width:6%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">No</th><th style="width:20%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Fungsi / Aturan</th><th style="width:35%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Skenario yang Diuji</th><th style="width:30%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Hasil yang Diharapkan</th><th style="width:9%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Status</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">1</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Libur Layanan Jumat</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi hari Jumat tutup pada seluruh fasilitas</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">is_open = false dan error pada booking_date</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">2</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Tutup Akhir Pekan</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi Sabtu/Minggu untuk Multimedia/Rapat vs Auditorium/Lobi</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">RMM/RRP ditolak; AUD-01 &amp; LOB-01 lolos aturan jadwal service</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">3</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Batas Jam Layanan</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi jam &lt; 08:00, &gt; 15:00, serta jam selesai &lt;= mulai</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi ditolak pada field end_time / start_time</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">4</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Jeda Istirahat</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi jam kustom 11:00–13:00 vs sesi pagi/siang &amp; Full Day</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Kustom bentrok ditolak; sesi split &amp; Full Day valid</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">5</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Deteksi Bentrok Jam</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Fungsi hasTimeOverlap() pada jam beririsan vs bersebelahan</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Beririsan = true; bersebelahan = false</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">6</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi reCAPTCHA</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Rule Recaptcha via Http::fake() &amp; widget form login</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Token valid lolos; token invalid ditolak; widget tampil</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note-file">Catatan pemetaan: 6 baris di atas merangkum 12 unit test aktual pada <code>tests/Unit/BookingScheduleServiceTest.php</code> (6), <code>tests/Unit/RecaptchaRuleTest.php</code> (5), dan <code>tests/Unit/ExampleTest.php</code> (1). Status &ldquo;lolos aturan jadwal service&rdquo; pada baris ke-2 hanya menilai logika tanggal/jam <code>BookingScheduleService</code> tanpa lapisan autentikasi; penolakan Tamu tanpa login dan penerbitan kode <code>BKG-*</code> diuji pada lapisan Feature Testing.</p>
+
+<h2>3.3 Skenario dan Hasil Feature Testing (10 Fitur Utama)</h2>
+<p>Ringkasan pengujian menyeluruh terhadap 10 skenario fungsional utama aplikasi:</p>
+
+<div class="tbl-wrap">
+  <div class="table-bar">
+    <div class="table-caption">Tabel 3.3 Hasil Pengujian Feature Testing (PHPUnit)</div>
+    <button type="button" class="copy-btn no-print" onclick="copyTbl(this)">Salin Tabel</button>
+  </div>
+  <table style="font-family:'Times New Roman', Times, serif; font-size:10pt; border-collapse:collapse; width:100%; table-layout:fixed;">
+    <thead>
+      <tr><th style="width:6%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">No</th><th style="width:17%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Fitur</th><th style="width:34%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Skenario yang Diuji</th><th style="width:34%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Hasil yang Diharapkan</th><th style="width:9%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Status</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">1</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Registrasi dan Login</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi daftar akun pelanggan, login email/sandi, dan ubah sandi OTP</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Akun USR-* terdaftar &amp; login berhasil; input/sandi salah ditolak</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">2</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Google OAuth</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pengalihan login Google serta callback akun baru maupun akun lama</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Redirect Google berhasil; akun baru dibuat tanpa duplikasi data</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">3</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Reservasi</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pengajuan data valid (pelanggan login), data tidak lengkap, &amp; akses Tamu</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Data valid terbit BKG-*; data invalid &amp; Tamu tanpa login ditolak</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">4</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Ketersediaan Jadwal</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Cek slot kosong/terisi via /api/room-slots &amp; tolak pengajuan jam bentrok</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Status tersedia/menunggu/terisi akurat; jadwal bentrok ditolak (422)</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">5</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Jam Operasional</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi Jumat libur, akhir pekan RMM/RRP, jam 08:00–15:00, &amp; istirahat</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pelanggaran hari/jam operasional ditolak; jadwal sesuai aturan diterima</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">6</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Verifikasi</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Persetujuan/penolakan reservasi admin &amp; pencegahan setujui jadwal bentrok</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Status &amp; log audit tercatat; persetujuan bentrok final ditolak</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">7</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Hak Akses</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pembatasan akses lintas peran Tamu, Pelanggan, Admin, dan Super Admin</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Setiap peran hanya dapat mengakses rute/fitur sesuai hak akses RBAC</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">8</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Live Chat</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Kirim pesan pelanggan, balasan admin, status terbaca, &amp; tolak pesan kosong</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pesan MSG-* tersimpan &amp; is_read diperbarui; pesan kosong ditolak</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">9</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Dashboard</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Ketepatan angka statistik KPI pengajuan, jadwal hari ini, &amp; pesan baru</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Jumlah menunggu, disetujui, total, &amp; chat belum dibaca cocok dengan DB</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    <tr>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">10</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Laporan</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Filter laporan rekapitulasi, cetak laporan dinas, cek status, &amp; cetak bukti</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Laporan periode, surat bukti /booking/cetak, &amp; lampiran tampil valid</td>
+      <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">Lulus</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note-file">Catatan pemetaan: 10 baris fitur di atas merangkum 67 feature test aktual pada <code>tests/Feature/AdminPanelTest.php</code> (24), <code>tests/Feature/GoogleAuthAndChatTest.php</code> (19), <code>tests/Feature/NewScheduleRulesAndUuidTest.php</code> (12), <code>tests/Feature/CustomerProfileOtpTest.php</code> (8), dan <code>tests/Feature/ExampleTest.php</code> (4).</p>
+
+<h2>3.4 Batasan Cakupan Pengujian</h2>
+<p>Capaian <strong>79 test dan 330 assertions</strong> menunjukkan bahwa seluruh skenario uji otomatis yang didefinisikan pada suite PHPUnit lulus pada eksekusi tersebut, <strong>bukan bukti bahwa seluruh kemungkinan kondisi atau jalur eksekusi aplikasi telah teruji secara menyeluruh (<em>exhaustive testing</em>)</strong>. Batasan pengujian otomatis pada proyek ini meliputi:</p>
+<ol class="limit-list">
+  <li><strong>Simulasi layanan eksternal (<em>mocking</em>):</strong> Alur Google OAuth disimulasikan dengan <code>Mockery</code> (<code>Socialite</code>), rule <code>Recaptcha</code> menggunakan <code>Http::fake()</code> serta melewati verifikasi jaringan saat <code>APP_ENV=testing</code> (<code>phpunit.xml</code>), dan pengiriman email menggunakan driver <code>MAIL_MAILER=array</code> (tidak menembak server SMTP eksternal).</li>
+  <li><strong>Belum mengukur persentase <em>code coverage</em>:</strong> Eksekusi PHPUnit tidak menyertakan metrik persentase cakupan baris kode atau percabangan melalui Xdebug/PCOV.</li>
+  <li><strong>Alur lupa kata sandi OTP publik:</strong> Rute <code>PasswordResetController</code> (<code>/lupa-password</code>, <code>/verifikasi-otp</code>, <code>/kirim-ulang-otp</code>, <code>/reset-password/{token}</code>) belum tercakup oleh berkas feature test khusus (pengujian OTP yang tersedia berfokus pada perubahan kata sandi di halaman profil pelanggan pada <code>CustomerProfileOtpTest</code>).</li>
+  <li><strong>Interaksi browser &amp; JavaScript sisi klien:</strong> PHPUnit memverifikasi respons HTTP, JSON, struktur HTML dari server, dan kondisi database; perilaku JavaScript interaktif browser (modal dinamis, sinkronisasi <code>localStorage</code> pada <code>/riwayat</code>, dan tampilan responsif) tetap membutuhkan verifikasi manual/browser.</li>
+  <li><strong>Konkurensi (<em>race condition</em>):</strong> Pengujian belum mensimulasikan dua permintaan pengajuan jadwal identik yang masuk bersamaan dalam satu waktu.</li>
+</ol>
+
+<h2>3.5 Bukti Ringkas Eksekusi PHPUnit</h2>
+<div class="proof-box">&gt; php artisan test --testsuite=Unit --compact
+Tests:    12 passed (53 assertions)
+Duration: 0.72s
+
+&gt; php artisan test --testsuite=Feature --compact
+Tests:    67 passed (277 assertions)
+Duration: 6.67s
+
+&gt; php artisan test --compact
+Tests:    79 passed (330 assertions)
+Duration: 6.25s</div>
+
+<script>
+function copyTbl(btn) {
+  const wrap = btn.closest('.tbl-wrap');
+  const tbl = wrap ? wrap.querySelector('table') : null;
+  if (!tbl) return;
+  const range = document.createRange();
+  range.selectNode(tbl);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    document.execCommand('copy');
+    const orig = btn.textContent;
+    btn.textContent = 'Tersalin!';
+    setTimeout(() => { btn.textContent = orig; sel.removeAllRanges(); }, 1500);
+  } catch (e) {
+    alert('Silakan tekan Ctrl+C untuk menyalin tabel.');
+  }
+}
+</script>
+</body>
+</html>

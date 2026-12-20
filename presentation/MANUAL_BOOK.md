@@ -1,19 +1,21 @@
 # BUKU PANDUAN PENGOPERASIAN & DOKUMENTASI SISTEM (MANUAL BOOK)
 ## Sistem Informasi Pelayanan dan Reservasi Fasilitas Gedung Berbasis Web
 ### Perpustakaan dan Galeri Kota Bogor — Dinas Kearsipan dan Perpustakaan Kota Bogor
-**Mata Kuliah:** Proyek Perancangan Sistem Informasi (PSI) — Semester 5  
-**Program Studi Sistem Informasi — Universitas Bina Sarana Informatika (UBSI)**
+**Mata Kuliah:** Proyek Sistem Informasi (Kode MK: 0691), Semester 5  
+**Program Studi Sistem Informasi, Fakultas Teknik dan Informatika, Universitas Bina Sarana Informatika (UBSI)**
 
 ---
 
 ### Identitas Dokumen & Proyek
 * **Judul Proyek:** Sistem Informasi Pelayanan & Reservasi Fasilitas Gedung Perpustakaan dan Galeri Kota Bogor Berbasis Web
-* **Jenis Dokumen:** Dokumentasi Teknis, Kajian Rancang Bangun & Buku Panduan Pengoperasian (*User Manual*)
-* **Versi Dokumen:** 3.0 (*Final Normalized Web Edition*)
+* **Jenis Dokumen:** Buku Panduan Pengoperasian (*User Manual*) Selaras Makalah *Capstone Project* (`MAKALAH_PROYEK_SISTEM_INFORMASI.md`)
+* **Versi Dokumen:** 4.0 (Edisi Proyek Sistem Informasi 0691)
+* **Dosen Pembimbing:** Fuad Nur Hasan
+* **Tim Penyusun:** Adam Bayu Saputra (19232307), Azriel Fikri Saputra (19230873), Muhammad Alif Riswandi (19240451), Muhammad Nabil Indrawan (19240440), Muhammad Zahran Sanjaya (19240482)
 * **Tanggal Pemutakhiran:** Desember 2026
-* **Mitra Instansi:** Dinas Kearsipan dan Perpustakaan Kota Bogor
+* **Mitra Studi Kasus:** Dinas Kearsipan dan Perpustakaan Kota Bogor
 * **Alamat Fasilitas:** Jl. Kapten Muslihat No. 21, Kel. Pabaton, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121
-* **Teknologi Utama:** PHP 8.1+, Framework Laravel 10.x, Basis Data MySQL 8.0 (`booking_perpus`, 10 Tabel 1NF–3NF/BCNF), Vanilla CSS, Google OAuth 2.0 (Socialite), Google reCAPTCHA v2, PHPUnit (`79 Tests / 330 Assertions`)
+* **Teknologi Utama:** PHP 8.3.11 (lokal), Framework Laravel 10.x, Basis Data MySQL 8.0 (acuan `booking_perpus`, 10 Tabel 1NF-3NF/BCNF; snapshot workspace `db_booking_ruangan_perpus`, 8 migrasi UUID), CSS3, Google OAuth 2.0 (Socialite), Google reCAPTCHA, PHPUnit (`79 Tests / 330 Assertions` acuan; `64 Tests / 211 Assertions` workspace)
 
 ---
 
@@ -97,7 +99,9 @@ Ketentuan operasional yang diterapkan di dalam aplikasi web meliputi:
 4. **Biaya Layanan:** Seluruh fasilitas dipinjamkan **gratis (Rp 0)** untuk kegiatan literasi, pendidikan, sosial masyarakat, dan instansi.
 
 ### 1.5 Metodologi Pengembangan (*Waterfall Model*) & Analisis Kebutuhan
-Aplikasi dikembangkan menggunakan metode *Waterfall* melalui lima fase: **Analisis Kebutuhan**, **Perancangan Sistem & Basis Data (1NF–3NF/BCNF)**, **Implementasi Laravel 10 & MySQL**, **Pengujian Otomatis PHPUnit (`79 Tests / 330 Assertions`)**, dan **Dokumentasi Manual Book**.
+Selaras dengan **Bab II Makalah Proyek Sistem Informasi (Subbab 2.1 dan 2.2)**, aplikasi dikembangkan menggunakan model **Waterfall** melalui enam tahap: **Analisis Kebutuhan**, **Desain Sistem & Basis Data (1NF-3NF/BCNF)**, **Implementasi Laravel 10 & MySQL**, **Pengujian Otomatis PHPUnit dengan pendekatan 4 tahap STLC (`0691-P09` & `P10`)**, **Evaluasi dan Revisi**, serta **Dokumentasi**.
+
+> **Catatan Keselarasan Lingkungan Lokal:** Seluruh diagram dan skema 10 tabel pada dokumen ini mengacu pada basis data `booking_perpus` (`SAD-0001`, `ADM-0001`, `USR-0001`, `BKG-YYYYMMDD-001`, 79 test / 330 assertions). Pada workspace kerja `Booking Ruangan Perpus (2)`, file `.env` terhubung ke `db_booking_ruangan_perpus` (telah dimigrasi dan di-*seed* dengan 8 migrasi UUID, 5 akun, 4 ruangan, dan lulus 64 test / 211 assertions PHPUnit). Status aplikasi secara keseluruhan masih tahap pengembangan lokal (*pre-deployment*).
 
 * **Kebutuhan Fungsional Utama:** Katalog & modal detail ruangan, API slot jadwal real-time (`/api/room-slots`), autentikasi terpisah Pelanggan vs Pegawai, Google OAuth 2.0, OTP Email 6-digit (lupa sandi & ubah sandi profil), formulir modal reservasi anti-bentrok, cek status & riwayat (+ `localStorage`), jendela notifikasi persetujuan, cetak Surat Bukti Resmi (`/booking/cetak/{code}`), Live Chat dua arah, dashboard KPI, laporan PDF periodik, dan CRUD anggota khusus Super Admin.
 * **Kebutuhan Non-Fungsional:** Hash password *Bcrypt*, proteksi CSRF, Google reCAPTCHA v2, middleware autentikasi & peran (`EnsureAdmin`), primary key terstruktur non-auto-increment, dan antarmuka responsif di desktop maupun ponsel.
@@ -246,11 +250,19 @@ Menu **Kelola Admin** (`/admin/users`) dilindungi pengecekan `checkSuperAdmin()`
 
 ## BAGIAN V: VERIFIKASI PENGUJIAN, TROUBLESHOOTING & FAQ
 
-### 5.1 Hasil Pengujian Otomatis PHPUnit (`79 Tests / 330 Assertions Lulus`)
-Seluruh modul aplikasi web beserta hasil normalisasi database 10 tabel 1NF–3NF dan kejelasan ID telah diverifikasi melalui suite PHPUnit pada database MySQL (`booking_perpus`):
-* **Unit Testing (`--testsuite=Unit --compact`):** **12 passed (53 assertions)** dalam `0.72s` — menguji `BookingScheduleServiceTest` (hari Jumat libur, akhir pekan Multimedia/Rapat tutup vs Auditorium/Lobi buka, batas jam `08:00–15:00`, jeda istirahat `12:00–13:00`, `hasTimeOverlap()`), `RecaptchaRuleTest` (`Http::fake()` & widget login), serta `Unit/ExampleTest`.
-* **Feature Testing (`--testsuite=Feature --compact`):** **67 passed (277 assertions)** dalam `6.67s` — menguji `AdminPanelTest`, `GoogleAuthAndChatTest`, `NewScheduleRulesAndUuidTest`, `CustomerProfileOtpTest`, dan `ExampleTest` (termasuk verifikasi schema 1NF `facilities` & `room_facilities`, `verified_by_user_id`, `status_log_id`, `actor_user_id`, dan `sender_user_id`).
-* **Total Gabungan (`php artisan test --compact`):** **79 passed (330 assertions)** (`0` gagal, `0` dilewati).
+### 5.1 Hasil Pengujian Otomatis PHPUnit (Pendekatan STLC)
+Selaras dengan **Bab II Subbab 2.2.4 Makalah Proyek Sistem Informasi**, pengujian mengikuti empat tahap ***Software Testing Life Cycle* (STLC)** sesuai materi `0691-P09.pdf` dan `0691-P10.pdf`: (1) perencanaan pengujian, (2) desain skenario dan kasus uji, (3) pelaksanaan pengujian PHPUnit 10, serta (4) pencatatan hasil uji dan batasan cakupannya.
+
+* **Acuan Dokumentasi `booking_perpus` (PHP 8.1.10, bukti `diagrams/phpunit_summary.png`):**
+  * **Unit Testing (`--testsuite=Unit --compact`):** **12 passed (53 assertions)** dalam `0.72s`, menguji `BookingScheduleServiceTest`, `RecaptchaRuleTest`, dan `Unit/ExampleTest`.
+  * **Feature Testing (`--testsuite=Feature --compact`):** **67 passed (277 assertions)** dalam `6.67s`, menguji `AdminPanelTest`, `GoogleAuthAndChatTest`, `NewScheduleRulesAndUuidTest`, `CustomerProfileOtpTest`, dan `ExampleTest`.
+  * **Total Gabungan (`php artisan test --compact`):** **79 passed (330 assertions)** (`0` gagal, `0` dilewati).
+* **Verifikasi Langsung Workspace `Booking Ruangan Perpus (2)` / `db_booking_ruangan_perpus` (PHP 8.3.11):**
+  * **Unit Testing:** **6 passed (11 assertions)** dalam `0.77s`.
+  * **Feature Testing:** **58 passed (200 assertions)**.
+  * **Total Gabungan:** **64 passed (211 assertions)** dalam `40.74s` (basis data telah di-*reset* ulang ke *seed* bersih sesudah pengujian).
+
+*(Batasan cakupan: Google OAuth disimulasikan dengan `Mockery`, reCAPTCHA memakai `Http::fake()`, email memakai driver `array`; belum mengukur *code coverage*, alur lupa kata sandi OTP publik `PasswordResetController`, serta uji konkurensi.)*
 
 ![Bukti Eksekusi PHPUnit 79 Test Lulus](diagrams/phpunit_summary.png)
 

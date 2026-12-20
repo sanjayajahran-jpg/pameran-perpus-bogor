@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi 2.2 Teknologi/Tools yang Digunakan — Makalah PSI</title>
+<style>
+  @page { size: A4; margin: 20mm 20mm 20mm 25mm; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 920px;
+    margin: 28px auto;
+    padding: 0 24px 60px 24px;
+    background: #ffffff;
+  }
+  .toolbar {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+  .toolbar button {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  h1 { font-size: 14.5pt; text-align: center; margin-bottom: 4px; text-transform: uppercase; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-weight: bold; margin-bottom: 20px; color: #1f2937; }
+  h2 { font-size: 13pt; margin-top: 22px; margin-bottom: 8px; border-bottom: 1.5px solid #1f2937; padding-bottom: 4px; }
+  h3 { font-size: 11.5pt; margin-top: 16px; margin-bottom: 6px; }
+  p { text-align: justify; margin: 0 0 10px 0; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 4px 0 16px 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    color: #000000;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 4px 6px;
+    vertical-align: top;
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    line-height: 1.25;
+    background: #ffffff;
+    color: #000000;
+    overflow-wrap: break-word;
+  }
+  th { font-weight: bold; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  .table-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 4px 0; }
+  .table-caption { font-family: 'Times New Roman', Times, serif; font-size: 10pt; font-weight: bold; text-align: center; flex: 1; }
+  .copy-btn {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 3px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: #dbeafe; }
+  .note-file { font-size: 10pt; font-style: italic; color: #374151; margin: -8px 0 14px 0; text-align: left; }
+  @media print { .toolbar, .no-print, .copy-btn { display: none !important; } body { margin: 0; padding: 0; max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <span><strong>Tip Makalah Word:</strong> Klik tombol <em>Salin Tabel</em> (atau blok + <em>Ctrl+C</em>) untuk menempel tabel dengan font <strong>Times New Roman 10 pt</strong> langsung ke Microsoft Word.</span>
+  <button onclick="window.print()">Cetak / Simpan PDF</button>
+</div>
+
+<h1>Bab II — Perancangan &amp; Teknologi Sistem</h1>
+<div class="subtitle">Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor</div>
+
+<h2>2.2 Teknologi/Tools yang Digunakan</h2>
+<p>Dalam proses pengembangan <strong>Sistem Informasi Reservasi Ruangan Perpustakaan dan Galeri Kota Bogor Berbasis Web</strong>, tim menggunakan sejumlah teknologi dan perangkat pendukung yang disesuaikan dengan kebutuhan pengembangan aplikasi web—mulai dari antarmuka pengguna (<em>frontend</em>), logika sisi peladen (<em>backend</em>), basis data relasional, lingkungan pengkodean, hingga pengelolaan versi kode.</p>
+<p>Ringkasan spesifikasi dan fungsi teknis masing-masing perangkat disajikan pada tabel berikut.</p>
+
+<div class="tbl-wrap">
+  <div class="table-bar">
+    <div class="table-caption">Tabel Spesifikasi Teknologi dan Tools Pengembangan Sistem</div>
+    <button type="button" class="copy-btn no-print" onclick="copyTbl(this)">Salin Tabel</button>
+  </div>
+  <table style="font-family:'Times New Roman', Times, serif; font-size:10pt; border-collapse:collapse; width:100%; table-layout:fixed;">
+    <thead>
+      <tr>
+        <th style="width:6%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">No</th>
+        <th style="width:20%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Kategori</th>
+        <th style="width:32%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Teknologi &amp; Spesifikasi</th>
+        <th style="width:42%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Fungsi Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">1</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Frontend (UI)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">HTML5, CSS3 (style.css), Laravel Blade, Plus Jakarta Sans</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Struktur halaman, formulir reservasi, tata letak responsif, &amp; tema terang/gelap.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">2</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Frontend (Interaktif)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">JavaScript ES6+ (app.js), Fetch API, localStorage</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi input, modal dinamis, &amp; cek jadwal real-time /api/room-slots.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">3</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Backend</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">PHP 8.3.11, Laravel 10.50.3 (MVC, Eloquent ORM)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Routing, autentikasi, RBAC, BookingScheduleService, &amp; API JSON.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">4</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Keamanan &amp; Integrasi</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Laravel Socialite, Guzzle ^7.2, reCAPTCHA, OTP 6-digit</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Login Google OAuth 2.0, anti-bot form admin, &amp; verifikasi OTP sandi.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">5</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Basis Data (DBMS)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">MySQL (pdo_mysql, utf8mb4_unicode_ci, mode strict)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Penyimpanan data relasional terintegrasi pada skema booking_perpus.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">6</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Code Editor</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Antigravity</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Menulis/menyunting kode Laravel, navigasi proyek, &amp; terminal Artisan/Git.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">7</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Version Control</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Git 2.53.0 &amp; GitHub (booking-perpus)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pencatatan riwayat perubahan kode (commit/branch) &amp; kolaborasi tim daring.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">8</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Desain Antarmuka</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Code-First UI (Tanpa Figma)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Merancang sekaligus membangun UI langsung pada kode Blade, CSS3, &amp; JS.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note-file">Catatan penulisan: sesuaikan penomoran tabel (misalnya Tabel 2.x) mengikuti urutan nomor tabel pada Bab II naskah makalah Anda.</p>
+
+<h3>2.2.1 Teknologi Frontend</h3>
+<p>Pengembangan antarmuka pengguna (<em>frontend</em>) dibangun menggunakan kombinasi <strong>HTML5</strong>, <strong>CSS3</strong>, <strong>JavaScript</strong>, serta mesin templat <strong>Laravel Blade</strong> agar tampilan halaman dinamis terhubung langsung dengan data dari peladen (<em>server</em>).</p>
+<p><strong>HTML5</strong> digunakan untuk membangun kerangka semantik setiap halaman web, mencakup elemen navigasi, katalog fasilitas, tabel pemantauan, hingga formulir pengajuan reservasi. Penataan gaya visual diatur menggunakan <strong>CSS3</strong> secara <em>native/vanilla</em> (<code>public/css/style.css</code>) bersama tipografi <em>Plus Jakarta Sans</em> untuk mengatur tata letak responsif lintas ukuran layar serta dukungan pergantian tema terang dan gelap (<em>light/dark mode</em>).</p>
+<p>Sementara itu, <strong>JavaScript (ES6+)</strong> (<code>public/js/app.js</code> dan skrip interaksi halaman) berperan memberikan responsivitas interaktif di sisi browser, meliputi validasi awal formulir, pengelolaan jendela modal pemesanan, pemanggilan asinkron melalui <strong>Fetch API</strong> ke <em>endpoint</em> <code>/api/room-slots</code> guna mengecek jadwal bentrok sebelum pengajuan, serta sinkronisasi riwayat menggunakan <code>localStorage</code>.</p>
+
+<h3>2.2.2 Teknologi Backend</h3>
+<p>Pada sisi peladen (<em>backend</em>), aplikasi dikembangkan menggunakan bahasa pemrograman <strong>PHP (v8.3.11)</strong> dengan kerangka kerja <strong>Laravel (v10.50.3)</strong> yang menerapkan pola arsitektur <strong>MVC (<em>Model–View–Controller</em>)</strong>. Pemilihan Laravel memungkinkan pemisahan yang jelas antara logika <em>routing</em>, pengendali (<em>controller</em>), layanan bisnis, model data, dan tampilan.</p>
+<p>Secara teknis, Laravel menangani manajemen sesi autentikasi, pembatasan hak akses berbasis peran (<em>Role-Based Access Control</em>) melalui <em>middleware</em> <code>auth</code> dan <code>admin</code> untuk peran Tamu, Pelanggan, Admin/Petugas, dan Super Admin, serta pemusatan aturan jadwal pada kelas layanan khusus (<code>BookingScheduleService</code>). Dukungan paket <strong>Laravel Socialite</strong> dan <strong>Guzzle HTTP</strong> juga dimanfaatkan untuk mengintegrasikan login Google OAuth 2.0, verifikasi Google reCAPTCHA, serta pengiriman OTP 6-digit pada alur keamanan akun.</p>
+
+<h3>2.2.3 Database Management System</h3>
+<p>Penyimpanan seluruh data operasional dikelola menggunakan <strong>MySQL</strong> sebagai <em>Relational Database Management System</em> (RDBMS) pada basis data <code>booking_perpus</code>. Pengonfigurasian pada Laravel menggunakan driver <code>pdo_mysql</code> dengan penyandian karakter <code>utf8mb4_unicode_ci</code> dan mode SQL <em>strict</em> untuk menjaga integritas tipe data.</p>
+<p>Seluruh entitas sistem—mulai dari akun pengguna (<code>users</code>), kategori fasilitas (<code>facility_categories</code>), daftar ruangan (<code>rooms</code>), transaksi reservasi (<code>bookings</code>), riwayat status (<code>booking_status_logs</code>), hingga pesan percakapan (<code>chat_messages</code>)—dirancang secara relasional dengan <em>Primary Key</em> terstruktur non-<em>auto-increment</em> dan <em>Foreign Key</em> antar tabel. Akses baca-tulis dari aplikasi ke MySQL dijalankan secara terstandarisasi menggunakan <strong>Eloquent ORM</strong> dan <em>Query Builder</em> Laravel sehingga meminimalkan risiko <em>SQL injection</em>.</p>
+<p>Untuk memperjelas hubungan antar teknologi dari sisi antarmuka hingga basis data, pemetaan komponen teknis per lapisan sistem dirangkum pada tabel berikut.</p>
+
+<div class="tbl-wrap">
+  <div class="table-bar">
+    <div class="table-caption">Tabel Pemetaan Komponen Teknis per Lapisan Sistem</div>
+    <button type="button" class="copy-btn no-print" onclick="copyTbl(this)">Salin Tabel</button>
+  </div>
+  <table style="font-family:'Times New Roman', Times, serif; font-size:10pt; border-collapse:collapse; width:100%; table-layout:fixed;">
+    <thead>
+      <tr>
+        <th style="width:6%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">No</th>
+        <th style="width:20%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Lapisan</th>
+        <th style="width:32%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Komponen Utama</th>
+        <th style="width:42%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Fungsi Teknis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">1</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Presentasi (Client)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">View Blade, style.css, app.js</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Render HTML, styling tema, serta cek jadwal &amp; notifikasi via Fetch API.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">2</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Logika (Backend)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">routes/web.php, Controller, BookingScheduleService</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Validasi middleware RBAC, proses booking, verifikasi admin, chat, &amp; cetak laporan.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">3</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Data (Database)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">MySQL booking_perpus, Model Eloquent, storage/</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Operasi CRUD relasional (PK terstruktur) &amp; penyimpanan berkas lampiran proposal.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>2.2.4 Code Editor</h3>
+<p>Selama tahap penulisan, penyuntingan, dan pemeliharaan kode program, tim menggunakan <strong>Antigravity</strong> sebagai <em>code editor</em> utama. Perangkat lunak ini digunakan secara terpusat untuk mengelola kode <strong>HTML/Blade</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, serta <strong>PHP</strong> dalam proyek Laravel.</p>
+<p>Pemilihan Antigravity mendukung pengelolaan struktur direktori proyek secara terorganisasi, penyuntingan kode <em>frontend</em> dan <em>backend</em> dalam satu lingkungan kerja, eksekusi perintah terminal terintegrasi (<code>php artisan</code>, <code>git</code>, dan pengujian <strong>PHPUnit</strong>), serta bantuan asisten AI untuk mempercepat penulisan, pengecekan konsistensi kode, dan penyelesaian masalah teknis selama pengembangan.</p>
+
+<h3>2.2.5 Version Control</h3>
+<p>Pengelolaan riwayat perubahan kode sumber dan kolaborasi antarpengembang dilakukan menggunakan <strong>Git (v2.53.0)</strong> sebagai sistem <em>version control</em> terdistribusi bersama <strong>GitHub</strong> sebagai layanan <em>hosting</em> repositori daring (<code>booking-perpus</code>).</p>
+<p>Git digunakan di lingkungan lokal masing-masing pengembang untuk mencatat setiap penambahan fitur maupun perbaikan <em>bug</em> melalui tahapan <code>commit</code> dan pengelolaan cabang (<code>branch</code>), sehingga perubahan kode dapat ditelusuri kembali kapan saja apabila diperlukan pemulihan versi. Sementara itu, GitHub berfungsi sebagai pusat sinkronisasi (<em>remote repository</em>) tempat anggota tim menggabungkan hasil pekerjaan secara terkoordinasi tanpa saling menimpa kode.</p>
+
+<h3>2.2.6 Perancangan Antarmuka Pengguna</h3>
+<p>Perancangan antarmuka pengguna (<em>User Interface / UI</em>) pada proyek ini menerapkan pendekatan <strong>Code-First UI Design</strong>, yaitu perancangan tata letak yang dilakukan secara langsung dalam proses pengkodean tanpa melalui pembuatan prototipe terpisah pada perangkat lunak desain seperti Figma.</p>
+<p>Dengan pendekatan ini, penyusunan komposisi halaman katalog fasilitas, modal formulir reservasi, panel riwayat pelanggan, hingga <em>dashboard</em> administrator langsung diimplementasikan ke dalam <strong>HTML/Blade</strong>, <strong>CSS3</strong>, dan <strong>JavaScript</strong>, kemudian dievaluasi secara langsung di peramban (<em>browser</em>). Metode ini mempercepat iterasi penyesuaian desain ketika terdapat perubahan aturan reservasi, validasi jadwal, maupun tata letak responsif antara tampilan desktop dan seluler.</p>
+
+<script>
+function copyTbl(btn) {
+  const wrap = btn.closest('.tbl-wrap');
+  const tbl = wrap ? wrap.querySelector('table') : null;
+  if (!tbl) return;
+  const range = document.createRange();
+  range.selectNode(tbl);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    document.execCommand('copy');
+    const orig = btn.textContent;
+    btn.textContent = 'Tersalin!';
+    setTimeout(() => { btn.textContent = orig; sel.removeAllRanges(); }, 1500);
+  } catch (e) {
+    alert('Silakan tekan Ctrl+C untuk menyalin tabel.');
+  }
+}
+</script>
+</body>
+</html>

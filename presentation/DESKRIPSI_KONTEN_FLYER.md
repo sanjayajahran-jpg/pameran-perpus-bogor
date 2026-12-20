@@ -1,7 +1,7 @@
 # DESKRIPSI DAN RINCIAN ISI KONTEN FLYER PROMOSI (BROSUR 2 SISI)
 **Sistem Informasi Pelayanan & Reservasi Fasilitas Gedung Berbasis Web**  
-**Perpustakaan dan Galeri Kota Bogor — Dinas Kearsipan dan Perpustakaan Kota Bogor**  
-*Mata Kuliah: Proyek Perancangan Sistem Informasi (PSI) — Semester 5 UBSI*
+**Perpustakaan dan Galeri Kota Bogor, Dinas Kearsipan dan Perpustakaan Kota Bogor**  
+*Mata Kuliah: Proyek Sistem Informasi (Kode MK: 0691), Semester 5 UBSI*
 
 ---
 
@@ -31,7 +31,7 @@ Sisi depan dirancang sebagai **daya tarik visual utama (*Visual Hook & Katalog F
 │           & 100% Mandiri"                                       │
 ├─────────────────────────────────────────────────────────────────┤
 │ 4 VALUE PILLARS: Jadwal Real-Time | Anti-Bentrok | Login Google │
-│                  | Tiket PDF Ber-barcode                        │
+│                  | Bukti Reservasi Resmi PDF                    │
 ├─────────────────────────────────────────────────────────────────┤
 │ KATALOG BENTO GRID (4 RUANGAN):                                 │
 │ [AUD-01 Auditorium Utama 72] [LOB-01 Lobi Luar Galeri 50]       │
@@ -58,7 +58,7 @@ Sisi depan dirancang sebagai **daya tarik visual utama (*Visual Hook & Katalog F
 1. **Jadwal Real-Time:** Kalender ketersediaan ruangan dapat diakses secara transparan selama 24 jam nonstop.
 2. **Anti-Jadwal Bentrok:** Algoritma validasi sistem secara otomatis menolak pengajuan pada rentang tanggal/jam yang telah terisi.
 3. **Login Praktis Google OAuth:** Masuk instan dengan satu kali klik menggunakan akun Google tanpa perlu mengingat kata sandi.
-4. **Tiket Digital PDF Resmi:** Bukti persetujuan dilengkapi kode barcode unik yang divalidasi langsung oleh petugas di lokasi.
+4. **Surat Bukti Reservasi Resmi PDF:** Bukti pengajuan dan persetujuan bernomor registrasi unik (`BKG-YYYYMMDD-XXX`) yang siap dicetak atau disimpan sebagai PDF untuk ditunjukkan kepada petugas saat hari pelaksanaan.
 
 #### D. Katalog Fasilitas Representatif (Bento Grid 4 Ruangan)
 Menampilkan 4 entitas ruangan aktif sesuai skema basis data 3NF aplikasi:
@@ -103,8 +103,8 @@ Sisi belakang dirancang sebagai **Panduan Prosedural & Ketentuan Operasional (*S
 │ DUA KOLOM INFORMASI:                                            │
 │ [Papan Matriks Jam Layanan]   | [Checklist Tata Tertib]         │
 │ • Senin–Kamis: 08:00–15:00    | • Bebas Biaya Retribusi         │
-│ • ISHOMA: 12:00–13:00         | • Wajib Pengajuan Min H-7       │
-│ • Jumat: Tutup Pemeliharaan   | • Wajib Surat Resmi/Proposal    │
+│ • ISHOMA: 12:00–13:00         | • Lampiran Opsional (maks 10MB) │
+│ • Jumat: Tutup Pemeliharaan   | • Surat/Proposal Disarankan     │
 │ • Sabtu–Minggu: Khusus AUD/LOB| • Dilarang Merokok/Vaping       │
 ├─────────────────────────────────────────────────────────────────┤
 │ FITUR BANTUAN INTERAKTIF: LIVE CHAT KONSULTASI DENGAN PETUGAS   │
@@ -122,8 +122,8 @@ Sisi belakang dirancang sebagai **Panduan Prosedural & Ketentuan Operasional (*S
 #### B. Infografis Subway Roadmap Alur Pengajuan (4 Langkah Mudah)
 1. **Tahap 1 — Login Akun:** Masuk ke portal menggunakan akun Google (*1-klik Google OAuth 2.0*) atau lakukan pendaftaran akun baru menggunakan alamat email aktif.
 2. **Tahap 2 — Pilih Ruang & Cek Jadwal:** Buka menu kalender ketersediaan interaktif untuk memastikan tanggal dan rentang jam penggunaan berstatus kosong (*tersedia*).
-3. **Tahap 3 — Isi Formulir & Unggah Surat Permohonan:** Lengkapi form permohonan (nama acara, estimasi peserta, penanggung jawab) serta unggah berkas surat permohonan atau proposal resmi dalam format PDF (maks. 2 MB).
-4. **Tahap 4 — Verifikasi Petugas & Tiket Digital:** Petugas admin memverifikasi kelayakan agenda. Setelah permohonan disetujui (*Approved*), pemohon langsung dapat mengunduh bukti tiket reservasi PDF ber-barcode resmi.
+3. **Tahap 3 (Isi Formulir & Unggah Lampiran):** Lengkapi form permohonan (tanggal mulai hari ini atau mendatang, durasi, estimasi peserta, keperluan) serta unggah surat permohonan atau proposal jika ada (**opsional**, format PDF/JPG/PNG maksimal **10 MB**).
+4. **Tahap 4 (Verifikasi Petugas & Bukti Resmi):** Petugas admin memverifikasi kelayakan dan ketersediaan jadwal. Setelah disetujui, pemohon dapat mencetak **Surat Bukti Reservasi Resmi** bernomor registrasi unik (`BKG-YYYYMMDD-XXX`).
 
 #### C. Matriks Jadwal Jam Operasional & Layanan Ruangan
 * **Senin – Kamis (08:00 – 15:00 WIB):** Seluruh ruangan (`AUD-01`, `LOB-01`, `RMM-01`, `RRP-01`) dibuka penuh untuk peminjaman.
@@ -134,8 +134,8 @@ Sisi belakang dirancang sebagai **Panduan Prosedural & Ketentuan Operasional (*S
 
 #### D. Checklist Tata Tertib & Ketentuan Peminjaman
 * **Bebas Biaya (Gratis):** Seluruh fasilitas gedung dipinjamkan tanpa pungutan retribusi uang sewa bagi kepentingan publik dan non-komersial.
-* **Batas Waktu Pengajuan:** Permohonan reservasi wajib disubmit paling lambat **H-7** sebelum hari pelaksanaan kegiatan untuk memberikan waktu verifikasi berkas dan disposisi pimpinan.
-* **Dokumen Wajib:** Wajib melampirkan surat permohonan resmi atau proposal berkop lembaga/komunitas yang dibubuhi tanda tangan penanggung jawab.
+* **Waktu Pengajuan:** Pemohon dapat memilih tanggal mulai hari ini atau tanggal mendatang sesuai slot yang masih kosong (disarankan mengajukan lebih awal agar proses verifikasi petugas berjalan lancar).
+* **Dokumen Pendukung:** Unggah surat permohonan atau proposal bersifat **opsional** di sistem (format `PDF`, `JPG`, atau `PNG` maksimal **10 MB**), namun sangat disarankan untuk mempercepat verifikasi kedinasan.
 * **Ketertiban & Kawasan Tanpa Rokok (KTR):** Dilarang keras merokok atau menghisap rokok elektrik (*vaping*) di seluruh area gedung, dilarang membawa makanan berbau tajam ke dalam ruang multimedia/auditorium, serta wajib menjaga kebersihan dan keutuhan sarana prasarana.
 
 #### E. Fitur Bantuan Langsung: Live Chat Real-Time
@@ -144,18 +144,18 @@ Sisi belakang dirancang sebagai **Panduan Prosedural & Ketentuan Operasional (*S
 #### F. Direktori Kontak & Identitas Lembaga
 * **Nama Kantor:** Dinas Kearsipan dan Perpustakaan Kota Bogor.
 * **Alamat Fisik:** Jl. Kapten Muslihat No. 21, Kel. Pabaton, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121.
-* **Portal Web:** `https://perpus-galeri.kotabogor.go.id`
+* **Portal Resmi Instansi:** `perpus.kotabogor.go.id` *(aplikasi reservasi saat ini masih dalam tahap pengembangan lokal / pre-deployment)*
 * **Email:** `perpustakaan@kotabogor.go.id`
 * **Telepon:** `(0251) 8321075`
-* **Sitasi Akademik:** Makalah Proyek Perancangan Sistem Informasi (PSI) Semester 5 — Program Studi Sistem Informasi, Universitas Bina Sarana Informatika (UBSI).
+* **Sitasi Akademik:** Makalah Proyek Sistem Informasi (Kode MK: 0691) Semester 5, Program Studi Sistem Informasi, Fakultas Teknik dan Informatika, Universitas Bina Sarana Informatika (UBSI).
 
 ---
 
-## 4. Keterkaitan Materi Flyer dengan Bab-Bab Makalah PSI
+## 4. Keterkaitan Materi Flyer dengan Bab-Bab Makalah Proyek Sistem Informasi
 
 | Bab / Subbab Makalah | Elemen Flyer yang Merepresentasikan |
 | :--- | :--- |
-| **Bab 2 (Subbab 2.2 Alat & Teknologi)** | Fitur Google OAuth 2.0, verifikasi tiket digital PDF, serta arsitektur Laravel yang menghubungkan pengguna dengan database MySQL. |
-| **Bab 2 (Subbab 2.3 Skema Relasi 3NF)** | Penyebutan 4 kode fasilitas unik (`AUD-01`, `LOB-01`, `RMM-01`, `RRP-01`) dengan kapasitas valid tanpa redundansi data, serta eliminasi entitas non-ruangan (videotron). |
-| **Bab 2 (Subbab 2.4 Hasil Pengembangan)** | Menampilkan hasil antarmuka formulir pengajuan, kalender ketersediaan jadwal, integrasi live chat real-time, dan status verifikasi admin. |
-| **Bab 3 (Pengujian PHPUnit 79 Tests)** | Keandalan validasi anti-bentrok jadwal, aturan jam operasional (hari kerja vs akhir pekan vs hari Jumat libur), dan pembatasan hak akses tamu/pelanggan. |
+| **Bab I (1.4 Deskripsi Produk)** | Profil layanan empat fasilitas resmi (`AUD-01`, `LOB-01`, `RMM-01`, `RRP-01`), layanan bebas biaya (Rp 0), dan eliminasi videotron dari lingkup reservasi. |
+| **Bab II (2.2.2 Desain Sistem)** | Login Google OAuth 2.0, kode registrasi unik `BKG-YYYYMMDD-XXX`, normalisasi basis data `booking_perpus`, dan kebijakan hari/jam operasional. |
+| **Bab II (2.2.3 Implementasi)** | Formulir pengajuan dengan lampiran opsional maks. 10 MB, kalender slot real-time, Live Chat dua arah, dan cetak Surat Bukti Resmi. |
+| **Bab II (2.2.4 Pengujian STLC)** | Validasi anti-bentrok jadwal, libur hari Jumat, aturan akhir pekan `RMM-01`/`RRP-01`, dan pembatasan akses RBAC (79 test/330 assertions acuan; 64 test/211 assertions workspace). |

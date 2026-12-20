@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makalah Proyek Sistem Informasi (0691) | Reservasi Fasilitas Perpustakaan &amp; Galeri Kota Bogor</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --ink: #111827;
+    --muted: #4b5563;
+    --line: #cbd5e1;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --bg-screen: #e5e7eb;
+    --paper: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg-screen);
+    color: var(--ink);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* Toolbar khusus layar */
+  .doc-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #334155;
+  }
+
+  .toolbar-title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .toolbar-sub {
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tool-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #f8fafc;
+    text-decoration: none;
+    cursor: pointer;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .tool-btn:hover, .tool-btn:focus-visible {
+    background: #334155;
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+  }
+
+  .tool-btn-primary {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  .tool-btn-primary:hover, .tool-btn-primary:focus-visible {
+    background: #1e40af;
+  }
+
+  /* Lembar A4 */
+  .paper-shell {
+    max-width: 210mm;
+    margin: 24px auto 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sheet {
+    background: var(--paper);
+    padding: 25mm 25mm 25mm 32mm;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Halaman Cover */
+  .cover-sheet {
+    min-height: 277mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .cover-kicker {
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin: 0 0 14px;
+  }
+
+  .cover-title {
+    font-size: 15.5pt;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 18px;
+  }
+
+  .cover-subtitle {
+    font-size: 12pt;
+    margin: 0 auto 24px;
+    max-width: 90%;
+  }
+
+  .logo-placeholder {
+    width: 112px;
+    height: 112px;
+    margin: 10px auto 20px;
+    border: 2px dashed #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.3;
+    padding: 8px;
+  }
+
+  .cover-meta {
+    margin: 14px auto;
+    font-size: 12pt;
+  }
+
+  .cover-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px auto 16px;
+    font-size: 11pt;
+    text-align: left;
+  }
+
+  .cover-table th, .cover-table td {
+    border: 1px solid #111827;
+    padding: 6px 8px;
+  }
+
+  .cover-table th {
+    background: #f1f5f9;
+    text-align: center;
+  }
+
+  .cover-footer {
+    font-size: 13pt;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  /* Heading akademik */
+  h1.bab-heading {
+    font-size: 14pt;
+    font-weight: 700;
+    text-align: center;
+    margin: 8px 0 16px;
+    line-height: 1.35;
+  }
+
+  h2.sub-heading {
+    font-size: 12.5pt;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: #000000;
+  }
+
+  h3.sub-sub-heading {
+    font-size: 12pt;
+    font-weight: 700;
+    margin: 14px 0 6px;
+  }
+
+  h4.item-heading {
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin: 12px 0 4px;
+  }
+
+  p {
+    margin: 0 0 10px;
+    text-align: justify;
+    text-indent: 1cm;
+  }
+
+  p.no-indent, .note-box p, .caption, .toc-item, .sig-block p {
+    text-indent: 0;
+  }
+
+  ol, ul {
+    margin: 0 0 12px 24px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 5px;
+    text-align: justify;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* Daftar Isi */
+  .toc-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+
+  .toc-list li {
+    margin-bottom: 4px;
+    text-align: left;
+  }
+
+  .toc-list a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .toc-list a:hover {
+    text-decoration: underline;
+    color: var(--accent);
+  }
+
+  .toc-l2 { padding-left: 20px; }
+  .toc-l3 { padding-left: 42px; font-size: 11pt; }
+
+  /* Tabel akademik */
+  .table-caption {
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin: 14px 0 6px;
+    text-align: left;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 14px;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  table.data-table th, table.data-table td {
+    border: 1px solid #334155;
+    padding: 6px 7px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.data-table th {
+    background: #eef2f6;
+    font-weight: 700;
+  }
+
+  table.data-table .num { text-align: right; white-space: nowrap; }
+  table.data-table .center { text-align: center; }
+
+  /* Catatan penting */
+  .note-box {
+    border: 1px solid #93c5fd;
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    margin: 12px 0 16px;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .note-box strong { color: var(--accent); }
+
+  /* Gambar */
+  figure {
+    margin: 14px 0 18px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    font-size: 10pt;
+    font-style: italic;
+    margin-top: 6px;
+    color: #1f2937;
+    text-align: center;
+  }
+
+  /* Baris tanda tangan */
+  .sig-right {
+    width: 48%;
+    margin-left: auto;
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  .sig-space { height: 64px; }
+
+  .bib-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bib-list li {
+    padding-left: 1cm;
+    text-indent: -1cm;
+    margin-bottom: 9px;
+    font-size: 11pt;
+    text-align: left;
+  }
+
+  .page-break { page-break-before: always; break-before: page; }
+
+  /* Cetak A4 */
+  @page {
+    size: A4 portrait;
+    margin: 25mm 25mm 25mm 32mm;
+  }
+
+  @media print {
+    body { background: #ffffff; }
+    .doc-toolbar { display: none !important; }
+    .paper-shell { max-width: 100%; margin: 0; gap: 0; }
+    .sheet { padding: 0; box-shadow: none; }
+    .cover-sheet { min-height: 240mm; }
+    table.data-table { page-break-inside: auto; }
+    table.data-table tr { page-break-inside: avoid; }
+    h1.bab-heading, h2.sub-heading, h3.sub-sub-heading { page-break-after: avoid; }
+    a { color: #000000; text-decoration: none; }
+  }
+
+  /* Responsif layar kecil */
+  @media (max-width: 820px) {
+    .paper-shell { margin: 12px; gap: 12px; }
+    .sheet { padding: 20px 16px; }
+    .cover-sheet { min-height: auto; }
+    table.data-table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="doc-toolbar" aria-label="Navigasi Dokumen Proyek">
+  <div>
+    <div class="toolbar-title">Makalah Proyek Sistem Informasi (0691)</div>
+    <div class="toolbar-sub">Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor</div>
+  </div>
+  <div class="toolbar-actions">
+    <a class="tool-btn" href="MANUAL_BOOK.html">Manual Book</a>
+    <a class="tool-btn" href="../presentation/PRESENTASI_HARVEST_MOON.html">Presentasi Game</a>
+    <a class="tool-btn" href="PRESENTASI_PSI.html">Slide Formal</a>
+    <a class="tool-btn" href="POSTER_DAN_FLYER.html">Poster &amp; Flyer</a>
+    <button type="button" class="tool-btn tool-btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+</nav>
+
+<main class="paper-shell">
+
+  <!-- HALAMAN COVER -->
+  <section class="sheet cover-sheet" aria-label="Halaman Judul">
+    <div>
+      <p class="cover-kicker no-indent">MAKALAH<br>PROYEK SISTEM INFORMASI</p>
+      <h1 class="cover-title">SISTEM INFORMASI PELAYANAN DAN RESERVASI FASILITAS GEDUNG PERPUSTAKAAN DAN GALERI KOTA BOGOR BERBASIS WEB</h1>
+      <p class="cover-subtitle no-indent">Diajukan untuk memenuhi tugas akhir (<em>Capstone Project</em>)<br>Mata Kuliah Proyek Sistem Informasi (Kode MK: 0691), Semester 5</p>
+    </div>
+
+    <div>
+      <div class="logo-placeholder" aria-label="Placeholder Logo UBSI">[LOGO<br>UBSI]</div>
+      <p class="cover-meta no-indent"><strong>Disusun oleh: Kelompok [NAMA KELOMPOK]</strong></p>
+      <table class="cover-table">
+        <thead>
+          <tr>
+            <th style="width: 44px;">No</th>
+            <th>Nama Anggota</th>
+            <th style="width: 145px;">NIM</th>
+            <th>Peran dalam Tim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center">1</td>
+            <td>Adam Bayu Saputra</td>
+            <td>19232307</td>
+            <td>[Peran]</td>
+          </tr>
+          <tr>
+            <td class="center">2</td>
+            <td>Azriel Fikri Saputra</td>
+            <td>19230873</td>
+            <td>[Peran]</td>
+          </tr>
+          <tr>
+            <td class="center">3</td>
+            <td>Muhammad Alif Riswandi</td>
+            <td>19240451</td>
+            <td>[Peran]</td>
+          </tr>
+          <tr>
+            <td class="center">4</td>
+            <td>Muhammad Nabil Indrawan</td>
+            <td>19240440</td>
+            <td>[Peran]</td>
+          </tr>
+          <tr>
+            <td class="center">5</td>
+            <td>Muhammad Zahran Sanjaya</td>
+            <td>19240482</td>
+            <td>[Peran]</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cover-meta no-indent">Kelas: <strong>[KELAS]</strong> &nbsp;|&nbsp; Dosen Pembimbing: <strong>Fuad Nur Hasan</strong></p>
+    </div>
+
+    <div class="cover-footer">
+      PROGRAM STUDI SISTEM INFORMASI (D3) KAMPUS KOTA BOGOR<br>
+      FAKULTAS TEKNIK DAN INFORMATIKA<br>
+      UNIVERSITAS BINA SARANA INFORMATIKA<br>
+      BOGOR<br>
+      2026
+    </div>
+  </section>
+
+  <!-- KATA PENGANTAR -->
+  <section class="sheet page-break" id="kata-pengantar">
+    <h1 class="bab-heading">KATA PENGANTAR</h1>
+    <p>Puji syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa karena atas rahmat dan karunia-Nya, makalah <em>Capstone Project</em> mata kuliah Proyek Sistem Informasi (kode mata kuliah 0691) berjudul <strong>"Sistem Informasi Pelayanan dan Reservasi Fasilitas Gedung Perpustakaan dan Galeri Kota Bogor Berbasis Web"</strong> dapat diselesaikan.</p>
+    <p>Makalah ini disusun mengikuti sistematika resmi Program Studi Sistem Informasi, Fakultas Teknik dan Informatika, Universitas Bina Sarana Informatika, yang terdiri atas <em>Project Charter</em> (Bab I), <em>Project Report</em> beserta penerapan <em>Software Testing Life Cycle</em> (Bab II), dan Penutup (Bab III). Dokumen ini dilengkapi pula dengan <em>Manual Book</em>, materi presentasi berkonsep <em>Content, Visual, Delivery</em> (COVID) bergaya <em>Hybrid Academic-Professional</em>, serta media publikasi poster dan flyer.</p>
+    <p class="no-indent">Penulis menyampaikan terima kasih kepada:</p>
+    <ol>
+      <li>Bapak Fuad Nur Hasan, selaku dosen pembimbing mata kuliah Proyek Sistem Informasi atas arahan metodologis dan teknis selama bimbingan.</li>
+      <li>Pengelola Perpustakaan dan Galeri Kota Bogor, Dinas Kearsipan dan Perpustakaan Kota Bogor, atas informasi layanan dan kebijakan fasilitas gedung yang menjadi studi kasus proyek ini.</li>
+      <li>Seluruh anggota tim atas kerja sama selama tahap analisis, perancangan, pengembangan aplikasi, pengujian, dan penyusunan dokumentasi.</li>
+    </ol>
+    <p>Aplikasi yang dibahas dalam laporan ini saat ini masih berada pada tahap pengembangan lokal (<em>pre-deployment</em>) sehingga masih memerlukan tahap penyatuan repositori, pengujian lanjutan, dan uji penerimaan pengguna sebelum dioperasikan secara resmi. Masukan yang membangun sangat penulis harapkan untuk penyempurnaan di masa mendatang.</p>
+
+    <div class="sig-right">
+      <p>Bogor, [TANGGAL PENYUSUNAN]</p>
+      <div class="sig-space"></div>
+      <p><strong>Tim Penyusun</strong></p>
+    </div>
+  </section>
+
+  <!-- DAFTAR ISI, TABEL, GAMBAR -->
+  <section class="sheet page-break" id="daftar-isi">
+    <h1 class="bab-heading">DAFTAR ISI</h1>
+    <ul class="toc-list">
+      <li><a href="#kata-pengantar">KATA PENGANTAR</a></li>
+      <li><a href="#daftar-isi">DAFTAR ISI, DAFTAR TABEL, DAN DAFTAR GAMBAR</a></li>
+      <li><a href="#bab-1"><strong>BAB I PROJECT CHARTER</strong></a></li>
+      <li class="toc-l2"><a href="#s1-1">1.1 Latar Belakang</a></li>
+      <li class="toc-l2"><a href="#s1-2">1.2 Permasalahan</a></li>
+      <li class="toc-l2"><a href="#s1-3">1.3 Tujuan dan Manfaat Aplikasi</a></li>
+      <li class="toc-l2"><a href="#s1-4">1.4 Deskripsi Produk</a></li>
+      <li class="toc-l2"><a href="#s1-5">1.5 Keuntungan yang Diharapkan</a></li>
+      <li class="toc-l2"><a href="#s1-6">1.6 Perencanaan Aktivitas Secara Umum</a></li>
+      <li><a href="#bab-2"><strong>BAB II PROJECT REPORT</strong></a></li>
+      <li class="toc-l2"><a href="#s2-1">2.1 Metode Pengembangan Perangkat Lunak</a></li>
+      <li class="toc-l2"><a href="#s2-2">2.2 Tahap Pengembangan Perangkat Lunak</a></li>
+      <li class="toc-l3"><a href="#s2-2-1">2.2.1 Analisis Kebutuhan</a></li>
+      <li class="toc-l3"><a href="#s2-2-2">2.2.2 Desain Sistem</a></li>
+      <li class="toc-l3"><a href="#s2-2-3">2.2.3 Implementasi</a></li>
+      <li class="toc-l3"><a href="#s2-2-4">2.2.4 Pengujian (Testing) dengan Pendekatan STLC</a></li>
+      <li class="toc-l3"><a href="#s2-2-5">2.2.5 Evaluasi dan Revisi</a></li>
+      <li class="toc-l3"><a href="#s2-2-6">2.2.6 Dokumentasi</a></li>
+      <li><a href="#bab-3"><strong>BAB III PENUTUP</strong></a></li>
+      <li class="toc-l2"><a href="#s3-1">3.1 Kesimpulan</a></li>
+      <li class="toc-l2"><a href="#s3-2">3.2 Saran</a></li>
+      <li><a href="#daftar-pustaka">DAFTAR PUSTAKA</a></li>
+      <li><a href="#lampiran">LAMPIRAN</a></li>
+    </ul>
+
+    <h2 class="sub-heading">DAFTAR TABEL</h2>
+    <ul class="toc-list" style="font-size: 11pt;">
+      <li>Tabel 1.1 Rencana Aktivitas Proyek Selama 15 Minggu</li>
+      <li>Tabel 1.2 Pembagian Peran Anggota Kelompok</li>
+      <li>Tabel 2.1 Kebutuhan Fungsional Sistem</li>
+      <li>Tabel 2.2 Kebutuhan Non-Fungsional Sistem</li>
+      <li>Tabel 2.3 Spesifikasi Teknologi dan Tools Pengembangan</li>
+      <li>Tabel 2.4 Standar Kode Primary Key Terstruktur (<code>booking_perpus</code>)</li>
+      <li>Tabel 2.5 Struktur 10 Tabel Inti Basis Data <code>booking_perpus</code> (1NF hingga 3NF/BCNF)</li>
+      <li>Tabel 2.6 Perbandingan Skema <code>booking_perpus</code> dan Snapshot Workspace <code>db_booking_ruangan_perpus</code></li>
+      <li>Tabel 2.7 Kebijakan Hari dan Jam Operasional per Fasilitas</li>
+      <li>Tabel 2.8 Matriks Hak Akses Pengguna Sistem (RBAC)</li>
+      <li>Tabel 2.9 Rencana Pengujian Sistem (Test Plan STLC)</li>
+      <li>Tabel 2.10 Hasil Unit Testing PHPUnit (Acuan <code>booking_perpus</code>)</li>
+      <li>Tabel 2.11 Hasil Feature Testing PHPUnit (Acuan <code>booking_perpus</code>)</li>
+      <li>Tabel 2.12 Rekapitulasi Eksekusi Pengujian Otomatis PHPUnit</li>
+      <li>Tabel 2.13 Status Capaian Pengembangan Sistem (Pre-Deployment)</li>
+      <li>Tabel 2.14 Daftar Evaluasi dan Tindak Lanjut Revisi Sistem</li>
+      <li>Tabel 2.15 Artefak Dokumentasi Proyek Sistem Informasi</li>
+    </ul>
+
+    <h2 class="sub-heading">DAFTAR GAMBAR</h2>
+    <ul class="toc-list" style="font-size: 11pt;">
+      <li>Gambar 2.1 Flowchart Alur Reservasi Fasilitas</li>
+      <li>Gambar 2.2 Activity Diagram Proses Reservasi Fasilitas</li>
+      <li>Gambar 2.3 Use Case Diagram Sistem Informasi Reservasi Fasilitas</li>
+      <li>Gambar 2.4 Entity Relationship Diagram (ERD) Notasi Chen Basis Data <code>booking_perpus</code></li>
+      <li>Gambar 2.5 Antarmuka Halaman Utama (<code>/beranda</code>)</li>
+      <li>Gambar 2.6 Antarmuka Katalog dan Informasi Fasilitas (<code>#fasilitas</code>)</li>
+      <li>Gambar 2.7a &amp; 2.7b Antarmuka Login dan Registrasi Pelanggan</li>
+      <li>Gambar 2.8 Antarmuka Formulir Modal Reservasi Fasilitas</li>
+      <li>Gambar 2.9 Antarmuka Pemeriksaan Jadwal dan Ketersediaan Slot</li>
+      <li>Gambar 2.10 Antarmuka Kelola dan Verifikasi Reservasi Admin (<code>/admin/bookings</code>)</li>
+      <li>Gambar 2.11 Antarmuka Layanan Live Chat Admin (<code>/admin/chats</code>)</li>
+      <li>Gambar 2.12 Antarmuka Dashboard Admin (<code>/admin/dashboard</code>)</li>
+      <li>Gambar 2.13a &amp; 2.13b Antarmuka Dashboard Super Admin dan Kelola Anggota (<code>/admin/users</code>)</li>
+      <li>Gambar 2.14 Antarmuka Statistik dan Laporan Rekapitulasi (<code>/admin/reports</code>)</li>
+      <li>Gambar L.1 &amp; L.2 Ringkasan dan Rincian Eksekusi PHPUnit Suite <code>booking_perpus</code></li>
+    </ul>
+  </section>
+
+  <!-- BAB I -->
+  <section class="sheet page-break" id="bab-1">
+    <h1 class="bab-heading">BAB I<br>PROJECT CHARTER</h1>
+
+    <h2 class="sub-heading" id="s1-1">1.1 Latar Belakang</h2>
+    <p>Gedung Perpustakaan dan Galeri Kota Bogor yang beralamat di Jl. Kapten Muslihat No. 21, Kelurahan Pabaton, Kecamatan Bogor Tengah, Kota Bogor, berada di bawah pengelolaan Dinas Arsip dan Perpustakaan Kota Bogor serta diresmikan pada 17 Desember 2022 (Pemerintah Kota Bogor, 2022). Digitalisasi layanan ini sejalan dengan kebijakan Sistem Pemerintahan Berbasis Elektronik (SPBE) dalam Peraturan Presiden Nomor 95 Tahun 2018 (Pemerintah Republik Indonesia, 2018). Selain koleksi baca dan galeri, gedung ini memiliki empat fasilitas ruangan dan area kegiatan untuk kegiatan non-komersial masyarakat, komunitas literasi, lembaga pendidikan, dan instansi.</p>
+    <p>Perpustakaan dan Galeri Kota Bogor sebelumnya telah memiliki layanan reservasi berbasis web bernama SIANCEU; penelitian Putri dan Irfaniah (2025) terhadap 54 responden menggunakan metode <em>End User Computing Satisfaction</em> (EUCS) mencatat skor rata-rata 3,28. Berdasarkan informasi awal dari anggota tim yang melaksanakan magang di lokasi, sebagian pengajuan masih dilakukan melalui WhatsApp atau tatap muka lalu dicatat manual pada Microsoft Excel, sehingga sejalan dengan temuan Pangestu et al. (2024) berpotensi menurunkan efisiensi dan akurasi jadwal serta memicu bentrok waktu (Kurnia &amp; Maslihah, 2025).</p>
+    <p>Dalam kerangka mata kuliah Proyek Sistem Informasi (kode 0691) sebagai <em>Capstone Project</em> Semester 5 Program Studi Sistem Informasi, Fakultas Teknik dan Informatika, Universitas Bina Sarana Informatika, tim mengembangkan sistem reservasi berbasis web untuk menjawab kebutuhan tersebut. Merujuk PMBOK Guide (Project Management Institute, 2021), proyek ini merupakan usaha sementara dengan tujuan, batasan waktu satu semester, pembagian peran tim, dan keluaran perangkat lunak beserta dokumentasi ilmiah.</p>
+
+    <h2 class="sub-heading" id="s1-2">1.2 Permasalahan</h2>
+    <p class="no-indent">Permasalahan utama pada proses peminjaman ruangan konvensional meliputi:</p>
+    <ol>
+      <li><strong>Pengajuan belum terstruktur:</strong> Permohonan melalui tatap muka atau pesan instan tidak memiliki format seragam sehingga data pemohon, jumlah peserta, waktu, dan berkas pendukung mudah tercecer.</li>
+      <li><strong>Keterbatasan akses informasi jadwal:</strong> Masyarakat tidak dapat melihat slot jam kosong secara mandiri di luar jam layanan karena data tersimpan di agenda internal petugas.</li>
+      <li><strong>Risiko bentrok jadwal (<em>double booking</em>):</strong> Pemeriksaan manual pada ruangan, tanggal, dan jam beririsan rawan memunculkan persetujuan ganda.</li>
+      <li><strong>Minimnya transparansi status dan jejak audit:</strong> Pemohon sulit melacak perkembangan pengajuan dan riwayat petugas yang mengubah status belum terekam rapi.</li>
+      <li><strong>Rekapitulasi laporan memakan waktu:</strong> Laporan harian, mingguan, bulanan, dan tahunan memerlukan penggabungan ulang arsip pengajuan secara manual.</li>
+    </ol>
+    <p>Tanpa sistem terpusat, kondisi tersebut dapat memicu ketidakpastian jadwal bagi masyarakat, menambah beban administratif petugas, melemahkan akuntabilitas verifikasi, serta memperlambat penyusunan laporan pemanfaatan gedung.</p>
+
+    <h2 class="sub-heading" id="s1-3">1.3 Tujuan dan Manfaat Aplikasi</h2>
+    <h3 class="sub-sub-heading">1.3.1 Tujuan Proyek</h3>
+    <ol>
+      <li>Membangun aplikasi web reservasi fasilitas Perpustakaan dan Galeri Kota Bogor berbasis Laravel dan MySQL dengan katalog empat ruangan aktif dan pengecekan slot jam <em>real-time</em>.</li>
+      <li>Menerapkan validasi terpusat atas hari Jumat libur layanan, pembatasan akhir pekan per ruangan, jam operasional 08:00-15:00 WIB, jeda istirahat 12:00-13:00 WIB, dan pencegahan bentrok otomatis.</li>
+      <li>Menerapkan autentikasi multi-peran (RBAC) bagi Tamu, Pelanggan, Admin/Petugas, dan Super Admin, disertai Google OAuth 2.0, Google reCAPTCHA, dan verifikasi OTP email 6 digit.</li>
+      <li>Menyediakan verifikasi anti-bentrok, <em>Live Chat</em> dua arah, laporan rekapitulasi siap cetak PDF, dan cetak Surat Bukti Reservasi bernomor registrasi unik.</li>
+      <li>Menerapkan pendekatan <em>Software Testing Life Cycle</em> (STLC) menggunakan pengujian otomatis PHPUnit serta menyusun dokumentasi lengkap sesuai standar Proyek Sistem Informasi.</li>
+    </ol>
+
+    <h3 class="sub-sub-heading">1.3.2 Manfaat Aplikasi</h3>
+    <ul>
+      <li><strong>Bagi masyarakat dan pemohon:</strong> Memeriksa jadwal kosong secara mandiri, mengajukan peminjaman bebas biaya dengan alur jelas, berkonsultasi via <em>Live Chat</em>, melacak status, dan mencetak bukti reservasi.</li>
+      <li><strong>Bagi petugas dan pengelola:</strong> Memusatkan antrean verifikasi, menekan risiko bentrok jadwal, merekam identitas verifikator pada skema log audit, dan mempermudah cetak laporan periodik.</li>
+      <li><strong>Bagi tim mahasiswa:</strong> Mempraktikkan integrasi analisis kebutuhan, desain basis data, pemrograman MVC, pengujian perangkat lunak, manajemen proyek TI, dan penyampaian presentasi proyek akhir.</li>
+    </ul>
+
+    <h2 class="sub-heading" id="s1-4">1.4 Deskripsi Produk</h2>
+    <p>Produk berupa aplikasi web menggunakan kerangka kerja Laravel 10 (PHP 8.3 pada lingkungan lokal), basis data MySQL 8.0, serta antarmuka HTML5, CSS3, Laravel Blade, dan JavaScript ES6+. Sistem mengelola empat fasilitas aktif secara gratis (Rp 0) untuk kegiatan literasi, edukasi, komunitas, dan kedinasan non-komersial:</p>
+    <ol>
+      <li><strong>Auditorium (<code>AUD-01</code>):</strong> Lantai 2, kapasitas 72 orang, kategori Ruangan Pertemuan.</li>
+      <li><strong>Ruang Multimedia (<code>RMM-01</code>):</strong> Lantai 2, kapasitas 30 orang, kategori Ruangan Pertemuan.</li>
+      <li><strong>Ruang Rapat (<code>RRP-01</code>):</strong> Lantai 1, kapasitas 16 orang, kategori Ruangan Pertemuan.</li>
+      <li><strong>Lobi Luar (<code>LOB-01</code>):</strong> Lantai 1, kapasitas 50 orang, kategori Area Terbuka / Event.</li>
+    </ol>
+    <p>Fasilitas non-ruangan seperti videotron tidak dimasukkan ke dalam ruang lingkup reservasi antarmuka publik. Fitur inti meliputi katalog dan galeri ruangan, pengecekan slot via <code>/api/room-slots</code>, autentikasi pelanggan (email, Google OAuth 2.0, OTP reset dan ubah sandi), modal pengajuan reservasi dengan lampiran opsional (PDF/JPG/PNG maks. 10 MB), cek status dan riwayat (terhubung <code>localStorage</code>), notifikasi status, cetak surat bukti (<code>/booking/cetak/{code}</code>), <em>Live Chat</em> dua arah, dashboard KPI admin, laporan siap cetak PDF, dan manajemen anggota khusus Super Admin (<code>/admin/users</code>).</p>
+
+    <h2 class="sub-heading" id="s1-5">1.5 Keuntungan yang Diharapkan</h2>
+    <p class="no-indent">Setelah melalui tahap <em>deployment</em> dan uji penerimaan pengguna (UAT), sistem diharapkan memberikan manfaat kualitatif berikut (besaran persentase efisiensi belum dicantumkan karena belum diukur di operasional resmi):</p>
+    <ol>
+      <li>Keterbukaan informasi jadwal dan kapasitas empat ruangan bagi publik.</li>
+      <li>Penurunan kesalahan penjadwalan akibat validasi otomatis di sisi server.</li>
+      <li>Kerapian arsip permohonan, lampiran, catatan admin, dan log verifikasi pada satu basis data.</li>
+      <li>Kemudahan penyusunan laporan periodik resmi tanpa rekapitulasi ulang dari berkas kertas.</li>
+      <li>Komunikasi konsultasi lebih terarah karena terhubung ke akun pelanggan di inbox <em>Live Chat</em>.</li>
+    </ol>
+
+    <h2 class="sub-heading" id="s1-6">1.6 Perencanaan Aktivitas Secara Umum</h2>
+    <div class="table-caption">Tabel 1.1 Rencana Aktivitas Proyek Selama 15 Minggu</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 58px;" class="center">Minggu</th>
+          <th style="width: 175px;">Agenda Perkuliahan</th>
+          <th>Aktivitas Utama Tim</th>
+          <th style="width: 165px;">Luaran</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Pengantar PSI</td><td>Memahami konsep proyek, SDLC, manajemen proyek TI, dan membentuk tim.</td><td>Susunan tim &amp; peran</td></tr>
+        <tr><td class="center">2</td><td>Capstone Project</td><td>Menelaah pedoman, sistematika, rubrik nilai, dan studi kasus gedung perpus.</td><td>Judul &amp; studi kasus</td></tr>
+        <tr><td class="center">3</td><td>Bimbingan Bab I</td><td>Menyusun <em>Project Charter</em> (1.1 sampai 1.6).</td><td>Draf Bab I</td></tr>
+        <tr><td class="center">4</td><td>Review Tahap 1</td><td>Presentasi awal Bab I dan pencatatan revisi dosen.</td><td>Revisi Bab I</td></tr>
+        <tr><td class="center">5</td><td>Bimbingan Tahap 2</td><td>Menetapkan metode Waterfall, analisis kebutuhan, desain arsitektur &amp; DB.</td><td>Draf Bab II (desain)</td></tr>
+        <tr><td class="center">6</td><td>Bimbingan Tahap 3</td><td>Menyusun diagram alur dan mengembangkan modul inti web.</td><td>Diagram &amp; modul inti</td></tr>
+        <tr><td class="center">7</td><td>Bimbingan Tahap 4</td><td>Integrasi autentikasi, reservasi, panel admin, <em>Live Chat</em>, dan laporan.</td><td>Aplikasi lokal lengkap</td></tr>
+        <tr><td class="center">8</td><td>Belajar Mandiri</td><td>Evaluasi Bab I dan II serta pelaporan progres melalui tautan tugas.</td><td>Laporan progres</td></tr>
+        <tr><td class="center">9</td><td>Bimbingan Tahap 5</td><td>STLC tahap 1 dan 2: perencanaan pengujian &amp; desain kasus uji.</td><td>Test plan &amp; kasus uji</td></tr>
+        <tr><td class="center">10</td><td>Bimbingan Tahap 6</td><td>STLC tahap 3 dan 4: eksekusi PHPUnit &amp; pencatatan hasil uji.</td><td>Laporan hasil uji</td></tr>
+        <tr><td class="center">11</td><td>Pra Presentasi</td><td>Menyusun slide berkonsep COVID serta media poster dan flyer.</td><td>Slide, poster, flyer</td></tr>
+        <tr><td class="center">12-15</td><td>Presentasi Akhir</td><td>Presentasi <em>Hybrid Academic-Professional</em>, demo langsung, dan tanya jawab.</td><td>Makalah, Manual Book, demo</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 1.2 Pembagian Peran Anggota Kelompok</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 155px;">Peran</th>
+          <th style="width: 165px;">Penanggung Jawab</th>
+          <th>Tanggung Jawab Utama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Adam Bayu Saputra (19232307)</td><td>[System Analyst / Programmer / UI/UX / QA]</td></tr>
+        <tr><td>2</td><td>Azriel Fikri Saputra (19230873)</td><td>[System Analyst / Programmer / UI/UX / QA]</td></tr>
+        <tr><td>3</td><td>Muhammad Alif Riswandi (19240451)</td><td>[System Analyst / Programmer / UI/UX / QA]</td></tr>
+        <tr><td>4</td><td>Muhammad Nabil Indrawan (19240440)</td><td>[System Analyst / Programmer / UI/UX / QA]</td></tr>
+        <tr><td>5</td><td>Muhammad Zahran Sanjaya (19240482)</td><td>[System Analyst / Programmer / UI/UX / QA]</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BAB II -->
+  <section class="sheet page-break" id="bab-2">
+    <h1 class="bab-heading">BAB II<br>PROJECT REPORT</h1>
+
+    <h2 class="sub-heading" id="s2-1">2.1 Metode Pengembangan Perangkat Lunak</h2>
+    <p>Proyek ini menerapkan <strong>Model <em>Waterfall</em></strong> dalam kerangka SDLC. Metode ini dipilih karena ruang lingkup empat ruangan, pembagian empat peran pengguna, alur verifikasi, dan aturan hari serta jam layanan sudah jelas sejak tahap awal. Urutan kerja yang linear menghasilkan dokumen terukur di setiap tahap (analisis, desain, implementasi, pengujian STLC, evaluasi, dan dokumentasi), selaras dengan jadwal bimbingan mingguan mata kuliah Proyek Sistem Informasi.</p>
+
+    <h2 class="sub-heading" id="s2-2">2.2 Tahap Pengembangan Perangkat Lunak</h2>
+
+    <h3 class="sub-sub-heading" id="s2-2-1">2.2.1 Analisis Kebutuhan</h3>
+    <p>Kebutuhan sistem diidentifikasi berdasarkan observasi alur layanan peminjaman ruangan publik Perpustakaan dan Galeri Kota Bogor serta kebijakan operasional gedung. Pemangku kepentingan mencakup masyarakat/komunitas peminjam, petugas fasilitas (Admin/Petugas), Super Admin, dan dosen pembimbing.</p>
+
+    <div class="table-caption">Tabel 2.1 Kebutuhan Fungsional Sistem</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 64px;" class="center">Kode</th>
+          <th>Deskripsi Kebutuhan Fungsional</th>
+          <th style="width: 140px;">Aktor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">KF-01</td><td>Menampilkan katalog 4 fasilitas aktif lengkap dengan foto, lantai, kapasitas, dan daftar perlengkapan.</td><td>Tamu, Pelanggan</td></tr>
+        <tr><td class="center">KF-02</td><td>Menampilkan ketersediaan slot jam <em>real-time</em> (08:00-15:00 WIB) per ruangan dan tanggal.</td><td>Tamu, Pelanggan</td></tr>
+        <tr><td class="center">KF-03</td><td>Registrasi pelanggan, login email/sandi, Google OAuth 2.0, serta reset dan ubah sandi OTP 6 digit.</td><td>Pelanggan, Admin</td></tr>
+        <tr><td class="center">KF-04</td><td>Pengajuan reservasi dengan validasi Jumat libur, akhir pekan ruangan tertentu, jeda istirahat, anti-bentrok, dan lampiran opsional (PDF/JPG/PNG maks. 10 MB).</td><td>Pelanggan</td></tr>
+        <tr><td class="center">KF-05</td><td>Cek status via kode reservasi, riwayat pemesanan, notifikasi status, dan cetak Surat Bukti Reservasi Resmi.</td><td>Tamu, Pelanggan</td></tr>
+        <tr><td class="center">KF-06</td><td><em>Live Chat</em> dua arah dengan status baca (<code>is_read</code>) dan fitur mulai chat baru oleh admin.</td><td>Pelanggan, Admin</td></tr>
+        <tr><td class="center">KF-07</td><td>Dashboard KPI, verifikasi persetujuan/penolakan anti-bentrok, penandaan selesai/batal, dan catatan admin.</td><td>Admin, Super Admin</td></tr>
+        <tr><td class="center">KF-08</td><td>Pemantauan okupansi ruangan dan laporan periodik (harian, mingguan, bulanan, tahunan, kustom) siap cetak PDF.</td><td>Admin, Super Admin</td></tr>
+        <tr><td class="center">KF-09</td><td>Manajemen akun anggota admin dan peran RBAC dengan proteksi anti-hapus diri sendiri serta Super Admin terakhir.</td><td>Super Admin</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.2 Kebutuhan Non-Fungsional Sistem</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 68px;" class="center">Kode</th>
+          <th style="width: 135px;">Aspek</th>
+          <th>Spesifikasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">KNF-01</td><td>Keamanan</td><td>Hash kata sandi Bcrypt, proteksi CSRF Laravel, middleware RBAC (<code>auth</code> dan <code>EnsureAdmin</code>), Google reCAPTCHA, dan OTP 6 digit (10 menit).</td></tr>
+        <tr><td class="center">KNF-02</td><td>Integritas Data</td><td>Relasi <em>Foreign Key</em> MySQL mode <em>strict</em> (<code>utf8mb4_unicode_ci</code>) dan query terparameterisasi Eloquent ORM.</td></tr>
+        <tr><td class="center">KNF-03</td><td>Kemudahan Pakai</td><td>Antarmuka responsif desktop dan seluler, mode terang/gelap, serta pesan validasi jelas.</td></tr>
+        <tr><td class="center">KNF-04</td><td>Keterpeliharaan</td><td>Arsitektur MVC, kendali versi Git/GitHub (<code>Rykina/booking-perpus</code>), dan uji otomatis PHPUnit.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-sub-heading" id="s2-2-2">2.2.2 Desain Sistem</h3>
+    <h4 class="item-heading">a. Teknologi, Tools, dan Arsitektur Sistem</h4>
+    <p>Sistem memakai pola arsitektur <strong>MVC (<em>Model-View-Controller</em>)</strong> pada Laravel 10. Lapisan klien dibangun dengan Blade, CSS3, dan JavaScript ES6+ yang berkomunikasi via Fetch API; lapisan logika menangani routing, middleware RBAC, controller, validasi jadwal, dan autentikasi; lapisan data menggunakan MySQL melalui Eloquent ORM serta direktori <code>storage/app/public/attachments</code> untuk lampiran.</p>
+
+    <div class="table-caption">Tabel 2.3 Spesifikasi Teknologi dan Tools Pengembangan</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 36px;" class="center">No</th>
+          <th style="width: 130px;">Kategori</th>
+          <th>Teknologi dan Spesifikasi</th>
+          <th>Fungsi Utama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Frontend (UI)</td><td>HTML5, CSS3 (<code>style.css</code>), Blade, Plus Jakarta Sans</td><td>Struktur halaman, formulir, tata letak responsif, tema terang/gelap.</td></tr>
+        <tr><td class="center">2</td><td>Frontend (Interaktif)</td><td>JavaScript ES6+ (<code>app.js</code>), Fetch API, <code>localStorage</code></td><td>Modal dinamis, cek slot <code>/api/room-slots</code>, sinkronisasi riwayat.</td></tr>
+        <tr><td class="center">3</td><td>Backend</td><td>PHP 8.3.11 (lokal), Laravel 10.50.3</td><td>MVC, routing, autentikasi, RBAC, API JSON, Eloquent ORM.</td></tr>
+        <tr><td class="center">4</td><td>Keamanan &amp; Integrasi</td><td><code>laravel/socialite</code>, Guzzle <code>^7.2</code>, reCAPTCHA, OTP</td><td>Google OAuth 2.0, anti-bot form login, OTP email 6 digit.</td></tr>
+        <tr><td class="center">5</td><td>DBMS</td><td>MySQL 8.0 (<code>pdo_mysql</code>, <code>utf8mb4_unicode_ci</code>)</td><td>Penyimpanan data relasional mode <em>strict</em>.</td></tr>
+        <tr><td class="center">6</td><td>Code Editor</td><td>Antigravity</td><td>Pengkodean dan eksekusi terminal Artisan/Git/PHPUnit.</td></tr>
+        <tr><td class="center">7</td><td>Version Control</td><td>Git &amp; GitHub (<code>Rykina/booking-perpus</code>)</td><td>Riwayat perubahan kode dan kolaborasi tim.</td></tr>
+        <tr><td class="center">8</td><td>Desain UI</td><td>Code-First UI Design</td><td>Perancangan langsung di kode Blade, CSS3, dan JS.</td></tr>
+      </tbody>
+    </table>
+
+    <h4 class="item-heading">b. Perancangan Alur Sistem</h4>
+    <figure>
+      <img src="diagrams/gambar_2_1_flowchart_reservasi.png" alt="Gambar 2.1 Flowchart Alur Reservasi Fasilitas">
+      <figcaption>Gambar 2.1 Flowchart Alur Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor.</figcaption>
+    </figure>
+    <p>Pengunjung membuka <code>/beranda</code>, memilih fasilitas, dan mengecek slot melalui <code>/api/room-slots</code>. Sesuai rancangan acuan terautentikasi, pengguna masuk sebagai pelanggan sebelum mengisi formulir reservasi. Sistem memvalidasi hari Jumat libur, aturan akhir pekan <code>RMM-01</code>/<code>RRP-01</code>, rentang jam 08:00-15:00 WIB, jeda istirahat 12:00-13:00 WIB (mode kustom), dan bentrok jadwal terhadap pengajuan berstatus <code>menunggu</code> atau <code>disetujui</code> sebelum menyimpan transaksi untuk diverifikasi Admin/Petugas.</p>
+
+    <figure>
+      <img src="diagrams/gambar_2_2_activity_diagram.png" alt="Gambar 2.2 Activity Diagram Proses Reservasi">
+      <figcaption>Gambar 2.2 Activity Diagram Proses Reservasi Fasilitas.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="diagrams/gambar_2_3_use_case_diagram.png" alt="Gambar 2.3 Use Case Diagram Sistem">
+      <figcaption>Gambar 2.3 Use Case Diagram Sistem Informasi Reservasi Fasilitas.</figcaption>
+    </figure>
+
+    <h4 class="item-heading">c. Perancangan Basis Data</h4>
+    <p>Basis data acuan dokumentasi (<code>booking_perpus</code>, tersedia pada MySQL 8.0 lokal) telah dinormalisasi memenuhi <strong>1NF, 2NF, 3NF hingga BCNF</strong> dalam 10 tabel inti menggunakan <em>Primary Key</em> terstruktur non-<em>auto-increment</em>. Atribut multi-nilai perlengkapan ruangan dipisah ke <code>facilities</code> dan tabel relasi M:N <code>room_facilities</code>, sedangkan histori perubahan status dicatat pada <code>booking_status_logs</code>.</p>
+
+    <figure>
+      <img src="diagrams/gambar_2_4_erd.png" alt="Gambar 2.4 ERD Notasi Chen basis data booking_perpus">
+      <figcaption>Gambar 2.4 Entity Relationship Diagram (ERD) Notasi Chen Basis Data <code>booking_perpus</code>.</figcaption>
+    </figure>
+
+    <div class="table-caption">Tabel 2.4 Standar Kode Primary Key Terstruktur (<code>booking_perpus</code>)</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tabel</th>
+          <th>Kolom PK</th>
+          <th>Tipe Data</th>
+          <th>Format Kode</th>
+          <th>Contoh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>users</code></td><td><code>user_id</code></td><td><code>varchar(16)</code></td><td><code>SAD/ADM/USR-XXXX</code></td><td><code>SAD-0001</code>, <code>USR-0001</code></td></tr>
+        <tr><td><code>facility_categories</code></td><td><code>category_code</code></td><td><code>varchar(15)</code></td><td><code>KAT-XXX</code></td><td><code>KAT-RNG</code>, <code>KAT-OUT</code></td></tr>
+        <tr><td><code>rooms</code></td><td><code>room_code</code></td><td><code>varchar(15)</code></td><td>Kode fasilitas</td><td><code>AUD-01</code>, <code>LOB-01</code></td></tr>
+        <tr><td><code>facilities</code></td><td><code>facility_code</code></td><td><code>varchar(15)</code></td><td><code>FSL-XXX</code></td><td><code>FSL-001</code></td></tr>
+        <tr><td><code>room_facilities</code></td><td><code>room_facility_id</code></td><td><code>varchar(20)</code></td><td><code>RFS-XXXX</code></td><td><code>RFS-0001</code></td></tr>
+        <tr><td><code>bookings</code></td><td><code>booking_code</code></td><td><code>varchar(25)</code></td><td><code>BKG-YYYYMMDD-XXX</code></td><td><code>BKG-20261110-001</code></td></tr>
+        <tr><td><code>booking_status_logs</code></td><td><code>status_log_id</code></td><td><code>varchar(20)</code></td><td><code>LOG-YYYYMMDD-XXXX</code></td><td><code>LOG-20261110-0001</code></td></tr>
+        <tr><td><code>chat_conversations</code></td><td><code>conversation_id</code></td><td><code>varchar(16)</code></td><td><code>CHT-XXXX</code></td><td><code>CHT-0001</code></td></tr>
+        <tr><td><code>chat_messages</code></td><td><code>message_id</code></td><td><code>varchar(20)</code></td><td><code>MSG-XXXXX</code></td><td><code>MSG-00001</code></td></tr>
+        <tr><td><code>password_reset_tokens</code></td><td><code>email</code></td><td><code>varchar(120)</code></td><td>FK ke <code>users.email</code></td><td><code>budi.pratama@gmail.com</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.5 Struktur 10 Tabel Inti Basis Data <code>booking_perpus</code> (1NF hingga 3NF/BCNF)</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 34px;" class="center">No</th>
+          <th>Tabel</th>
+          <th>Primary Key</th>
+          <th>Foreign Keys</th>
+          <th>Kolom Inti Lainnya</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td><code>users</code></td><td><code>user_id</code></td><td>-</td><td><code>name</code>, <code>email</code>, <code>google_id</code>, <code>identity_number</code>, <code>phone_number</code>, <code>avatar</code>, <code>role</code>, <code>email_verified_at</code>, <code>password</code>, <code>remember_token</code>, timestamps</td></tr>
+        <tr><td class="center">2</td><td><code>facility_categories</code></td><td><code>category_code</code></td><td>-</td><td><code>slug</code>, <code>name</code>, <code>description</code>, timestamps</td></tr>
+        <tr><td class="center">3</td><td><code>rooms</code></td><td><code>room_code</code></td><td><code>category_code</code></td><td><code>name</code>, <code>floor</code>, <code>capacity</code>, <code>description</code>, <code>image</code>, <code>status</code>, timestamps</td></tr>
+        <tr><td class="center">4</td><td><code>facilities</code></td><td><code>facility_code</code></td><td>-</td><td><code>facility_name</code> (Unique), timestamps</td></tr>
+        <tr><td class="center">5</td><td><code>room_facilities</code></td><td><code>room_facility_id</code></td><td><code>room_code</code>, <code>facility_code</code></td><td>timestamps (unik pasangan FK)</td></tr>
+        <tr><td class="center">6</td><td><code>bookings</code></td><td><code>booking_code</code></td><td><code>user_id</code>, <code>room_code</code>, <code>verified_by_user_id</code></td><td><code>booking_date</code>, <code>end_date</code>, <code>start_time</code>, <code>end_time</code>, <code>participant_count</code>, <code>purpose</code>, <code>attachment</code>, <code>status</code>, <code>admin_notes</code>, <code>verified_at</code>, timestamps</td></tr>
+        <tr><td class="center">7</td><td><code>booking_status_logs</code></td><td><code>status_log_id</code></td><td><code>booking_code</code>, <code>actor_user_id</code></td><td><code>previous_status</code>, <code>new_status</code>, <code>notes</code>, <code>created_at</code></td></tr>
+        <tr><td class="center">8</td><td><code>chat_conversations</code></td><td><code>conversation_id</code></td><td><code>user_id</code></td><td><code>status</code>, <code>last_message_at</code>, timestamps</td></tr>
+        <tr><td class="center">9</td><td><code>chat_messages</code></td><td><code>message_id</code></td><td><code>conversation_id</code>, <code>sender_user_id</code></td><td><code>message</code>, <code>is_read</code>, timestamps</td></tr>
+        <tr><td class="center">10</td><td><code>password_reset_tokens</code></td><td><code>email</code></td><td><code>email</code></td><td><code>token</code>, <code>created_at</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <p><strong>Catatan Keselarasan Basis Kode dan Lingkungan Lokal:</strong> Pada peladen MySQL 8.0 lokal terdapat dua basis data berdampingan. Basis data <strong><code>booking_perpus</code></strong> (10 tabel inti 1NF-3NF/BCNF, berisi 5 akun sampel, 2 kategori, 4 ruangan, 23 item perlengkapan, dan 24 relasi <code>room_facilities</code>) menjadi acuan diagram dan dokumentasi makalah ini. Sementara itu, workspace aktif <strong><code>Booking Ruangan Perpus (2)</code></strong> terhubung ke <strong><code>db_booking_ruangan_perpus</code></strong> yang telah dimigrasi dan di-<em>seed</em> (8 berkas migrasi, 5 akun sampel, 4 ruangan ber-PK UUID <code>char(36)</code>). Perbedaannya dirangkum pada Tabel 2.6.</p>
+    </div>
+
+    <div class="table-caption">Tabel 2.6 Perbandingan Skema <code>booking_perpus</code> dan Snapshot Workspace <code>db_booking_ruangan_perpus</code></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 165px;">Aspek</th>
+          <th>Acuan <code>booking_perpus</code></th>
+          <th>Snapshot <code>db_booking_ruangan_perpus</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Jumlah Tabel Inti</td><td>10 tabel inti + 3 utilitas Laravel</td><td>6 tabel domain/auth + 3 utilitas Laravel (total 9 tabel)</td></tr>
+        <tr><td>Format Primary Key</td><td>Kode terstruktur (<code>SAD-0001</code>, <code>BKG-YYYYMMDD-001</code>)</td><td>UUID <code>char(36)</code> + kolom unik <code>booking_code</code></td></tr>
+        <tr><td>Perlengkapan Ruangan</td><td>Dipisah ke <code>facilities</code> &amp; <code>room_facilities</code></td><td>Kolom teks <code>rooms.facilities</code></td></tr>
+        <tr><td>Audit Log Status</td><td>Tabel <code>booking_status_logs</code> &amp; <code>verified_by_user_id</code></td><td>Catatan disimpan di <code>bookings.admin_notes</code></td></tr>
+        <tr><td>Middleware <code>POST /booking</code></td><td>Wajib login (<code>auth</code>) sesuai diagram</td><td>Belum memakai middleware <code>auth</code> pada <code>routes/web.php</code></td></tr>
+        <tr><td>Hasil PHPUnit</td><td>79 test, 330 assertions (bukti gambar)</td><td>64 test, 211 assertions (eksekusi langsung PHP 8.3.11)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.7 Kebijakan Hari dan Jam Operasional per Fasilitas</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Fasilitas</th>
+          <th class="center">Kapasitas</th>
+          <th>Senin-Kamis</th>
+          <th class="center">Jumat</th>
+          <th>Sabtu-Minggu</th>
+          <th>Istirahat (Kustom)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>AUD-01</code></td><td>Auditorium</td><td class="center">72 org</td><td>08:00-15:00 WIB</td><td class="center">Libur</td><td>08:00-15:00 WIB</td><td>12:00-13:00 WIB</td></tr>
+        <tr><td><code>LOB-01</code></td><td>Lobi Luar</td><td class="center">50 org</td><td>08:00-15:00 WIB</td><td class="center">Libur</td><td>08:00-15:00 WIB</td><td>12:00-13:00 WIB</td></tr>
+        <tr><td><code>RMM-01</code></td><td>Ruang Multimedia</td><td class="center">30 org</td><td>08:00-15:00 WIB</td><td class="center">Libur</td><td>Tutup</td><td>12:00-13:00 WIB</td></tr>
+        <tr><td><code>RRP-01</code></td><td>Ruang Rapat</td><td class="center">16 org</td><td>08:00-15:00 WIB</td><td class="center">Libur</td><td>Tutup</td><td>12:00-13:00 WIB</td></tr>
+      </tbody>
+    </table>
+
+    <h4 class="item-heading">d. Matriks Hak Akses Pengguna (RBAC)</h4>
+    <div class="table-caption">Tabel 2.8 Matriks Hak Akses Pengguna Sistem</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 34px;" class="center">No</th>
+          <th>Modul / Endpoint</th>
+          <th class="center">Tamu</th>
+          <th class="center">Pelanggan</th>
+          <th class="center">Admin/Petugas</th>
+          <th class="center">Super Admin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Beranda &amp; katalog fasilitas (<code>/beranda</code>)</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">2</td><td>Cek slot jadwal <em>real-time</em> (<code>/api/room-slots</code>)</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">3</td><td>Pengajuan reservasi (<code>POST /booking</code>)</td><td class="center">Tidak*</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">4</td><td>Cek status, riwayat &amp; cetak bukti</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">5</td><td>Notifikasi status (<code>/api/customer-notifications</code>)</td><td class="center">Terbatas**</td><td class="center">Ya</td><td class="center">Tidak</td><td class="center">Tidak</td></tr>
+        <tr><td class="center">6</td><td>Registrasi, login pelanggan &amp; Google OAuth</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Dialihkan</td><td class="center">Dialihkan</td></tr>
+        <tr><td class="center">7</td><td>Lupa &amp; reset sandi OTP email</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">8</td><td>Portal pelanggan, profil OTP &amp; Live Chat</td><td class="center">Tidak</td><td class="center">Ya</td><td class="center">Via Inbox</td><td class="center">Via Inbox</td></tr>
+        <tr><td class="center">9</td><td>Login panel pegawai (<code>/admin/login</code> + reCAPTCHA)</td><td class="center">Tidak</td><td class="center">Ditolak</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">10</td><td>Dashboard, verifikasi, chat, ruangan, laporan PDF</td><td class="center">Tidak</td><td class="center">Tidak</td><td class="center">Ya</td><td class="center">Ya</td></tr>
+        <tr><td class="center">11</td><td>Kelola anggota admin &amp; RBAC (<code>/admin/users</code>)</td><td class="center">Tidak</td><td class="center">Tidak</td><td class="center">Tidak</td><td class="center"><strong>Ya</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="no-indent" style="font-size: 9.5pt; color: var(--muted);">*Sesuai rancangan acuan <code>booking_perpus</code>. Pada snapshot repositori ini rute <code>POST /booking</code> belum memakai middleware <code>auth</code>. **Tamu terbatas pada kode yang tersimpan di <code>localStorage</code> peramban.</p>
+
+    <h3 class="sub-sub-heading" id="s2-2-3">2.2.3 Implementasi</h3>
+    <p>Seluruh modul antarmuka dan alur transaksi inti telah dibangun pada lingkungan pengembangan lokal (<em>pre-deployment</em>). Dokumentasi tangkapan layar utama disajikan pada Gambar 2.5 sampai Gambar 2.14.</p>
+
+    <figure><img src="screenshots/gambar_2_5_halaman_utama.png" alt="Halaman Utama"><figcaption>Gambar 2.5 Antarmuka Halaman Utama Sistem (<code>/beranda</code>).</figcaption></figure>
+    <figure><img src="screenshots/hasil_informasi_fasilitas.png" alt="Informasi Fasilitas"><figcaption>Gambar 2.6 Antarmuka Katalog dan Informasi Fasilitas (<code>#fasilitas</code>).</figcaption></figure>
+    <figure><img src="screenshots/hasil_login_pelanggan.png" alt="Login Pelanggan"><figcaption>Gambar 2.7a Antarmuka Login Pelanggan (<code>/pelanggan/login</code>).</figcaption></figure>
+    <figure><img src="screenshots/hasil_registrasi_pelanggan.png" alt="Registrasi Pelanggan"><figcaption>Gambar 2.7b Antarmuka Registrasi Pelanggan (<code>/pelanggan/daftar</code>).</figcaption></figure>
+    <figure><img src="screenshots/gambar_2_6_formulir_reservasi.png" alt="Formulir Reservasi"><figcaption>Gambar 2.8 Antarmuka Formulir Modal Reservasi Fasilitas.</figcaption></figure>
+    <figure><img src="screenshots/hasil_ketersediaan_jadwal.png" alt="Ketersediaan Jadwal"><figcaption>Gambar 2.9 Antarmuka Pemeriksaan Jadwal dan Ketersediaan Slot.</figcaption></figure>
+    <figure><img src="screenshots/hasil_verifikasi_admin.png" alt="Verifikasi Admin"><figcaption>Gambar 2.10 Antarmuka Kelola dan Verifikasi Reservasi Admin (<code>/admin/bookings</code>).</figcaption></figure>
+    <figure><img src="screenshots/hasil_live_chat.png" alt="Live Chat"><figcaption>Gambar 2.11 Antarmuka Layanan Live Chat Admin (<code>/admin/chats</code>).</figcaption></figure>
+    <figure><img src="screenshots/gambar_2_7_dashboard_admin.png" alt="Dashboard Admin"><figcaption>Gambar 2.12 Antarmuka Dashboard Admin (<code>/admin/dashboard</code>).</figcaption></figure>
+    <figure><img src="screenshots/gambar_2_8_dashboard_super_admin.png" alt="Dashboard Super Admin"><figcaption>Gambar 2.13a Antarmuka Dashboard Super Admin (<code>/admin/dashboard</code>).</figcaption></figure>
+    <figure><img src="screenshots/gambar_2_8b_kelola_admin_super_admin.png" alt="Kelola Admin"><figcaption>Gambar 2.13b Antarmuka Manajemen Anggota Admin Khusus Super Admin (<code>/admin/users</code>).</figcaption></figure>
+    <figure><img src="screenshots/hasil_statistik_laporan.png" alt="Statistik Laporan"><figcaption>Gambar 2.14 Antarmuka Statistik dan Laporan Rekapitulasi (<code>/admin/reports</code>).</figcaption></figure>
+
+    <h3 class="sub-sub-heading" id="s2-2-4">2.2.4 Pengujian (Testing) dengan Pendekatan STLC</h3>
+    <p>Pengujian mengikuti empat tahap <em>Software Testing Life Cycle</em> (STLC) sesuai materi minggu ke-9 dan ke-10 (<code>0691-P09.pdf</code> dan <code>0691-P10.pdf</code>): (1) perencanaan pengujian, (2) desain skenario dan kasus uji, (3) pelaksanaan pengujian dengan PHPUnit 10, dan (4) pencatatan hasil uji beserta batasan cakupannya.</p>
+
+    <div class="table-caption">Tabel 2.9 Rencana Pengujian Sistem (Test Plan STLC)</div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width: 34px;" class="center">No</th><th>Area Pengujian</th><th style="width: 75px;" class="center">Lapisan</th><th>Tujuan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Aturan jadwal &amp; deteksi bentrok</td><td class="center">Unit</td><td>Validasi hari Jumat, akhir pekan, jam 08:00-15:00, istirahat, dan irisan jam.</td></tr>
+        <tr><td class="center">2</td><td>Validasi reCAPTCHA</td><td class="center">Unit</td><td>Uji rule <code>Recaptcha</code> via <code>Http::fake()</code> dan tampilan widget form login.</td></tr>
+        <tr><td class="center">3</td><td>Autentikasi, OAuth &amp; OTP profil</td><td class="center">Feature</td><td>Registrasi, login, callback Google OAuth, dan ganti kata sandi OTP.</td></tr>
+        <tr><td class="center">4</td><td>Reservasi, slot API &amp; verifikasi</td><td class="center">Feature</td><td>Pengajuan valid/invalid, slot <code>/api/room-slots</code>, tolak bentrok final.</td></tr>
+        <tr><td class="center">5</td><td>RBAC, Live Chat, KPI &amp; laporan</td><td class="center">Feature</td><td>Pembatasan 4 peran, pesan <code>is_read</code>, statistik dashboard, cetak bukti/laporan.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.10 Hasil Unit Testing PHPUnit (Acuan <code>booking_perpus</code>)</div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width: 34px;" class="center">No</th><th>Fungsi / Aturan</th><th>Skenario</th><th>Hasil Diharapkan</th><th style="width: 60px;" class="center">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Libur Jumat</td><td>Hari Jumat pada seluruh fasilitas</td><td><code>is_open = false</code>, error <code>booking_date</code></td><td class="center">Lulus</td></tr>
+        <tr><td class="center">2</td><td>Tutup akhir pekan</td><td>Sabtu/Minggu RMM/RRP vs AUD/LOB</td><td>RMM/RRP ditolak; AUD/LOB lolos</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">3</td><td>Batas jam</td><td>Jam &lt; 08:00, &gt; 15:00, selesai &lt;= mulai</td><td>Ditolak pada <code>end_time</code> / <code>start_time</code></td><td class="center">Lulus</td></tr>
+        <tr><td class="center">4</td><td>Jeda istirahat</td><td>Kustom 11:00-13:00 vs sesi terpisah &amp; Full Day</td><td>Kustom bentrok ditolak; lainnya valid</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">5</td><td><code>hasTimeOverlap()</code></td><td>Jam beririsan vs bersebelahan</td><td>Beririsan <code>true</code>; bersebelahan <code>false</code></td><td class="center">Lulus</td></tr>
+        <tr><td class="center">6</td><td>reCAPTCHA</td><td><code>Http::fake()</code> valid/invalid &amp; widget login</td><td>Valid lolos; invalid ditolak; tampil</td><td class="center">Lulus</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.11 Hasil Feature Testing PHPUnit (Acuan <code>booking_perpus</code>)</div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width: 34px;" class="center">No</th><th>Modul / Fitur</th><th>Skenario</th><th>Hasil Diharapkan</th><th style="width: 60px;" class="center">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Registrasi &amp; Login</td><td>Daftar, login email, ubah sandi OTP profil</td><td>Berhasil masuk; kredensial salah ditolak</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">2</td><td>Google OAuth</td><td>Redirect &amp; callback akun baru/lama</td><td>Akun tersinkron tanpa duplikasi</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">3</td><td>Reservasi</td><td>Data valid, invalid, dan akses tanpa login</td><td>Valid terbit <code>BKG-*</code>; invalid/tamu ditolak</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">4</td><td>Ketersediaan Jadwal</td><td><code>/api/room-slots</code> &amp; bentrok</td><td>Status akurat; bentrok ditolak (422)</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">5</td><td>Jam Operasional</td><td>Jumat, akhir pekan, jam layanan, istirahat</td><td>Pelanggaran ditolak; valid diterima</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">6</td><td>Verifikasi</td><td>Setujui/tolak &amp; cegah setujui bentrok</td><td>Status &amp; log tercatat; bentrok ditolak</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">7</td><td>RBAC</td><td>Akses lintas 4 peran pengguna</td><td>Hanya rute sesuai peran yang diizinkan</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">8</td><td>Live Chat</td><td>Kirim, balas, <code>is_read</code>, pesan kosong</td><td>Tersimpan &amp; terbaca; kosong ditolak</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">9</td><td>Dashboard</td><td>Akurasi angka KPI &amp; jadwal hari ini</td><td>Cocok dengan isi basis data</td><td class="center">Lulus</td></tr>
+        <tr><td class="center">10</td><td>Laporan &amp; Bukti</td><td>Filter periode, cetak laporan &amp; surat bukti</td><td>Tampil lengkap beserta lampiran</td><td class="center">Lulus</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.12 Rekapitulasi Eksekusi Pengujian Otomatis PHPUnit</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Lingkungan / Suite</th>
+          <th>Unit Test</th>
+          <th>Feature Test</th>
+          <th>Total</th>
+          <th class="center">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Acuan <code>booking_perpus</code> (PHP 8.1.10, bukti gambar)</td>
+          <td>12 test (53 assertions, 0,72 dtk)</td>
+          <td>67 test (277 assertions, 6,67 dtk)</td>
+          <td><strong>79 test (330 assertions, 6,25 dtk)</strong></td>
+          <td class="center">Lulus</td>
+        </tr>
+        <tr>
+          <td>Workspace <code>db_booking_ruangan_perpus</code> (PHP 8.3.11)</td>
+          <td>6 test (11 assertions, 0,77 dtk)</td>
+          <td>58 test (200 assertions)</td>
+          <td><strong>64 test (211 assertions, 40,74 dtk)</strong></td>
+          <td class="center">Lulus</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Batasan Cakupan Pengujian:</strong> Layanan eksternal disimulasikan (<code>Mockery</code> untuk Socialite, <code>Http::fake()</code> untuk reCAPTCHA, dan driver <code>MAIL_MAILER=array</code>); belum ada pengukuran persentase <em>code coverage</em>; alur lupa sandi OTP publik (<code>PasswordResetController</code>) belum tercakup <em>feature test</em> khusus; interaksi JavaScript sisi klien memerlukan uji browser; serta konkurensi (<em>race condition</em>) pengajuan simultan belum disimulasikan.</p>
+
+    <h3 class="sub-sub-heading" id="s2-2-5">2.2.5 Evaluasi dan Revisi</h3>
+    <div class="table-caption">Tabel 2.13 Status Capaian Pengembangan Sistem (Pre-Deployment)</div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width: 34px;" class="center">No</th><th>Aspek</th><th style="width: 140px;">Status</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Antarmuka Web</td><td>Selesai (Lokal)</td><td>Halaman publik, portal pelanggan, Live Chat, dan panel admin berfungsi.</td></tr>
+        <tr><td class="center">2</td><td>Basis Data &amp; Logika</td><td>Selesai (Lokal)</td><td><code>booking_perpus</code> (10 tabel) tersedia; <code>db_booking_ruangan_perpus</code> (8 migrasi) telah dimigrasi dan di-<em>seed</em>.</td></tr>
+        <tr><td class="center">3</td><td>Pengujian PHPUnit</td><td>Lulus</td><td>79/330 (acuan) dan 64/211 (verifikasi langsung workspace).</td></tr>
+        <tr><td class="center">4</td><td>Deployment Produksi</td><td>Belum Dilaksanakan</td><td>Belum dipasang pada server produksi maupun digunakan resmi oleh instansi.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-caption">Tabel 2.14 Daftar Evaluasi dan Tindak Lanjut Revisi Sistem</div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width: 34px;" class="center">No</th><th>Temuan Evaluasi</th><th>Tindak Lanjut / Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Materi promosi lama memuat klaim "Wajib H-7", "PDF maks. 2 MB", "tiket ber-barcode", dan URL <code>perpus-galeri.kotabogor.go.id</code> yang tidak sesuai kode aktual.</td><td>Sudah diselaraskan pada Flyer, Poster, Deskripsi Konten, Manual Book, dan Presentasi.</td></tr>
+        <tr><td class="center">2</td><td>Dokumentasi lama memakai judul "Proyek Perancangan Sistem Informasi" dan struktur Bab 2 lepas.</td><td>Sudah diselaraskan ke mata kuliah Proyek Sistem Informasi (0691) sesuai <code>0691-P02.pdf</code>.</td></tr>
+        <tr><td class="center">3</td><td>Pada snapshot UUID ini, <code>AdminController.php</code> memakai <code>is_numeric($roomId)</code> dan cast <code>(int) Auth::id()</code>.</td><td>Dicatat untuk disatukan ke cabang <code>booking_perpus</code> atau diperbaiki pada iterasi kode berikutnya.</td></tr>
+        <tr><td class="center">4</td><td><code>phpunit.xml</code> menonaktifkan SQLite <code>:memory:</code> sehingga <code>CustomerProfileOtpTest</code> sempat meninggalkan data uji di MySQL lokal.</td><td><code>db_booking_ruangan_perpus</code> sudah di-<em>reset</em> ke seed bersih (5 user, 4 ruang); sarankan DB uji terpisah.</td></tr>
+        <tr><td class="center">5</td><td>Belum ada feature test OTP publik, <em>code coverage</em>, uji konkurensi, dan UAT instansi.</td><td>Menjadi agenda prioritas sebelum peluncuran produksi.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-sub-heading" id="s2-2-6">2.2.6 Dokumentasi</h3>
+    <div class="table-caption">Tabel 2.15 Artefak Dokumentasi Proyek Sistem Informasi</div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width: 34px;" class="center">No</th><th>Artefak</th><th>Lokasi Berkas</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Makalah Capstone</td><td><code>docs/MAKALAH_PROYEK_SISTEM_INFORMASI.md</code> &amp; <code>.html</code></td><td>Sistematika resmi <code>0691-P02.pdf</code> (Bab I-III + Lampiran).</td></tr>
+        <tr><td class="center">2</td><td>Manual Book</td><td><code>docs/MANUAL_BOOK.md</code> &amp; <code>.html</code></td><td>Versi 4.0 selaras dengan makalah Proyek Sistem Informasi.</td></tr>
+        <tr><td class="center">3</td><td>Materi Presentasi</td><td><code>presentation/PRESENTASI_HARVEST_MOON.html</code> &amp; <code>docs/PRESENTASI_PSI.html</code></td><td>Presentasi interaktif Harvest Moon (12 warga) dan slide 16:9 konsep COVID / <em>Hybrid Academic-Professional</em>.</td></tr>
+        <tr><td class="center">4</td><td>Poster &amp; Flyer</td><td><code>POSTER.html</code>, <code>FLYER.html</code>, <code>POSTER_DAN_FLYER.html</code>, <code>DESKRIPSI_KONTEN_FLYER.md</code></td><td>Media publikasi (bobot penilaian 10%), telah diselaraskan dengan fakta kode.</td></tr>
+        <tr><td class="center">5</td><td>Diagram &amp; Screenshot</td><td><code>docs/diagrams/</code>, <code>docs/screenshots/</code></td><td>Flowchart, Activity, Use Case, ERD Chen, bukti PHPUnit, antarmuka.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BAB III -->
+  <section class="sheet page-break" id="bab-3">
+    <h1 class="bab-heading">BAB III<br>PENUTUP</h1>
+
+    <h2 class="sub-heading" id="s3-1">3.1 Kesimpulan</h2>
+    <ol>
+      <li>Sistem Informasi Pelayanan dan Reservasi Fasilitas Gedung Perpustakaan dan Galeri Kota Bogor berbasis web telah dibangun pada lingkungan lokal menggunakan Laravel 10, MySQL, Blade, CSS3, dan JavaScript untuk mengelola empat fasilitas aktif (<code>AUD-01</code>, <code>RMM-01</code>, <code>RRP-01</code>, dan <code>LOB-01</code>).</li>
+      <li>Sistem menyediakan pengecekan slot jam <em>real-time</em>, validasi hari Jumat libur, aturan akhir pekan per ruangan, jam operasional 08:00-15:00 WIB, jeda istirahat 12:00-13:00 WIB, serta pencegahan bentrok jadwal otomatis.</li>
+      <li>Pembagian hak akses RBAC memisahkan Tamu, Pelanggan, Admin/Petugas, dan Super Admin, disertai Google OAuth 2.0, reCAPTCHA, OTP email 6 digit, <em>Live Chat</em> dua arah, laporan siap cetak PDF, dan Surat Bukti Reservasi bernomor registrasi unik.</li>
+      <li>Pengujian otomatis PHPUnit dengan pendekatan STLC lulus pada seluruh kasus uji yang didefinisikan: 79 test (330 assertions) pada basis data acuan <code>booking_perpus</code> dan 64 test (211 assertions) pada verifikasi langsung workspace <code>db_booking_ruangan_perpus</code>.</li>
+      <li>Aplikasi masih berstatus prototipe tahap lokal (<em>pre-deployment</em>), sedangkan seluruh klaim pada <em>Manual Book</em>, materi presentasi, poster, dan flyer telah diselaraskan dengan perilaku sistem serta sistematika resmi Proyek Sistem Informasi UBSI.</li>
+    </ol>
+
+    <h2 class="sub-heading" id="s3-2">3.2 Saran</h2>
+    <ol>
+      <li>Menyatukan repositori kerja ke cabang <code>booking_perpus</code> (10 tabel 1NF-3NF/BCNF) atau memperbaiki pengecekan <code>is_numeric()</code>/cast <code>(int)</code> dan menambahkan middleware <code>auth</code> pada <code>POST /booking</code> bila tetap menggunakan cabang UUID.</li>
+      <li>Menyiapkan lingkungan produksi lengkap (VPS/cloud hosting, domain resmi, HTTPS/SSL, SMTP Gmail produksi, callback Google OAuth produksi, dan kunci produksi reCAPTCHA).</li>
+      <li>Mengisolasi <code>phpunit.xml</code> ke basis data pengujian terpisah, menambahkan <em>feature test</em> untuk <code>PasswordResetController</code>, mengukur <em>code coverage</em>, serta menguji konkurensi pengajuan jadwal bersamaan.</li>
+      <li>Melakukan uji penerimaan pengguna (UAT) bersama petugas Perpustakaan dan Galeri Kota Bogor serta mempertimbangkan kode QR verifikasi nyata pada bukti cetak, notifikasi email/WhatsApp otomatis, dan aturan batas pengajuan (misalnya H-7) apabila ditetapkan oleh instansi.</li>
+    </ol>
+  </section>
+
+  <!-- DAFTAR PUSTAKA -->
+  <section class="sheet page-break" id="daftar-pustaka">
+    <h1 class="bab-heading">DAFTAR PUSTAKA</h1>
+    <ul class="bib-list">
+      <li>Kurnia, A., &amp; Maslihah, M. (2025). Website-Based Room Reservation System in UNESA Library. <em>Melek IT Information Technology Journal</em>, 11(2), 169-178. https://doi.org/10.30742/melekitjournal.v11i2.442</li>
+      <li>Laravel. (2024). <em>Laravel 10.x Documentation</em>. https://laravel.com/docs/10.x</li>
+      <li>MySQL. (2024). <em>MySQL 8.0 Reference Manual</em>. Oracle Corporation. https://dev.mysql.com/doc/refman/8.0/en/</li>
+      <li>Pangestu, F. A., Athallah, F., Sofwan, A., &amp; Christyono, Y. (2024). Pengembangan Aplikasi Sistem Informasi Reservasi Ruangan Berbasis Website. <em>Transient: Jurnal Ilmiah Teknik Elektro</em>, 13(3), 115-124. https://doi.org/10.14710/transient.v13i3.115-124</li>
+      <li>Pemerintah Kota Bogor. (2022). <em>Peresmian Gedung Perpustakaan dan Galeri Kota Bogor</em>. Pemerintah Kota Bogor. [Lengkapi judul berita dan URL resmi yang dirujuk]</li>
+      <li>Pemerintah Republik Indonesia. (2018). <em>Peraturan Presiden Republik Indonesia Nomor 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik</em>. Jakarta: Sekretariat Negara.</li>
+      <li>PHPUnit. (2024). <em>PHPUnit 10.x Manual</em>. https://docs.phpunit.de/en/10.5/</li>
+      <li>PHP Documentation Group. (2024). <em>PHP Manual (Version 8.3)</em>. https://www.php.net/manual/en/</li>
+      <li>Pratiwi, A., Mubarak, M. R., Nugroho, R. F., Sriyadi, &amp; Walim. (2023). Integrasi sistem inventory melalui pendekatan metode waterfall. <em>Jurnal Inovasi dan Sistem Informasi</em>, 2(1), 1257. https://jurnal.bsi.ac.id/index.php/jinsan/article/view/2012/1257</li>
+      <li>Project Management Institute. (2021). <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em> (7th ed.). Project Management Institute.</li>
+      <li>Putri, D., &amp; Irfaniah, H. (2025). User Satisfaction with the Web-Based Room Reservation System (SIANCEU) at Library and Gallery of Bogor. <em>Tibanndaru: Jurnal Ilmu Perpustakaan dan Informasi</em>, 9(1), 27-36. https://doi.org/10.30742/tb.v9i1.4256</li>
+      <li>Susila, M. N., Ruzki, K. S., Praba, A. D., Sriyadi, Mulyadi, &amp; Fridayanthie, E. W. (2022). E-Absensi berbasis QR-Code dengan Extreme Programming. <em>Jurnal Sistem Informasi</em>, 3(2), 494. https://ejournal.antarbangsa.ac.id/jsi/article/view/494</li>
+      <li>Universitas Bina Sarana Informatika. (2026). <em>Materi Perkuliahan Proyek Sistem Informasi (Kode MK: 0691), Pertemuan 1 sampai 15</em>. Fakultas Teknik dan Informatika, Program Studi Sistem Informasi.</li>
+    </ul>
+  </section>
+
+  <!-- LAMPIRAN -->
+  <section class="sheet page-break" id="lampiran">
+    <h1 class="bab-heading">LAMPIRAN</h1>
+
+    <h2 class="sub-heading">Lampiran A: Template Lembar Bimbingan Proyek Sistem Informasi</h2>
+    <p class="no-indent" style="font-size: 10.5pt;"><em>Format disesuaikan dari materi resmi <code>0691-P02.pdf</code> halaman 8.</em></p>
+    <p class="no-indent">Nama Kelompok: [NAMA KELOMPOK]<br>Judul Proyek: Sistem Informasi Pelayanan dan Reservasi Fasilitas Gedung Perpustakaan dan Galeri Kota Bogor Berbasis Web<br>Dosen Pembimbing: Fuad Nur Hasan</p>
+
+    <table class="data-table">
+      <thead><tr><th style="width: 36px;" class="center">No</th><th style="width: 150px;">NIM</th><th>Nama</th></tr></thead>
+      <tbody>
+        <tr><td class="center">1</td><td>19232307</td><td>Adam Bayu Saputra</td></tr>
+        <tr><td class="center">2</td><td>19230873</td><td>Azriel Fikri Saputra</td></tr>
+        <tr><td class="center">3</td><td>19240451</td><td>Muhammad Alif Riswandi</td></tr>
+        <tr><td class="center">4</td><td>19240440</td><td>Muhammad Nabil Indrawan</td></tr>
+        <tr><td class="center">5</td><td>19240482</td><td>Muhammad Zahran Sanjaya</td></tr>
+      </tbody>
+    </table>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 34px;" class="center">No</th>
+          <th style="width: 115px;">Tanggal</th>
+          <th style="width: 72px;" class="center">Minggu Ke</th>
+          <th>Pokok Bahasan</th>
+          <th style="width: 115px;" class="center">Paraf</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>[TANGGAL]</td><td class="center">3</td><td>Bab I Project Charter</td><td></td></tr>
+        <tr><td class="center">2</td><td>[TANGGAL]</td><td class="center">4</td><td>Review dan Presentasi Tahap 1</td><td></td></tr>
+        <tr><td class="center">3</td><td>[TANGGAL]</td><td class="center">5</td><td>Bab II Project Report (Metode &amp; Desain)</td><td></td></tr>
+        <tr><td class="center">4</td><td>[TANGGAL]</td><td class="center">6</td><td>Bab II (Diagram Alur &amp; Implementasi)</td><td></td></tr>
+        <tr><td class="center">5</td><td>[TANGGAL]</td><td class="center">7</td><td>Bab II (Integrasi Fitur Utama)</td><td></td></tr>
+        <tr><td class="center">6</td><td>[TANGGAL]</td><td class="center">9</td><td>Pengujian Aplikasi (STLC Tahap 1-2)</td><td></td></tr>
+        <tr><td class="center">7</td><td>[TANGGAL]</td><td class="center">10</td><td>Pengujian Aplikasi (STLC Tahap 3-4)</td><td></td></tr>
+        <tr><td class="center">8</td><td>[TANGGAL]</td><td class="center">11</td><td>Bimbingan Pra Presentasi (Konsep COVID)</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sub-heading">Lampiran B: Template Lembar Penilaian Kelompok (Form Pengukuran CPL)</h2>
+    <p class="no-indent" style="font-size: 10.5pt;"><em>Format disesuaikan dari materi resmi <code>0691-P02.pdf</code> halaman 9. Penilaian anggota oleh Ketua Tim; Ketua Tim dinilai dosen.</em></p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 34px;" class="center">No</th>
+          <th style="width: 130px;">NIM</th>
+          <th>Nama</th>
+          <th style="width: 120px;" class="center">Tanggung Jawab (0-100)</th>
+          <th style="width: 110px;" class="center">Kerjasama (0-100)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>19232307</td><td>Adam Bayu Saputra</td><td class="center">[NILAI]</td><td class="center">[NILAI]</td></tr>
+        <tr><td class="center">2</td><td>19230873</td><td>Azriel Fikri Saputra</td><td class="center">[NILAI]</td><td class="center">[NILAI]</td></tr>
+        <tr><td class="center">3</td><td>19240451</td><td>Muhammad Alif Riswandi</td><td class="center">[NILAI]</td><td class="center">[NILAI]</td></tr>
+        <tr><td class="center">4</td><td>19240440</td><td>Muhammad Nabil Indrawan</td><td class="center">[NILAI]</td><td class="center">[NILAI]</td></tr>
+        <tr><td class="center">5</td><td>19240482</td><td>Muhammad Zahran Sanjaya</td><td class="center">[NILAI]</td><td class="center">[NILAI]</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sig-right">
+      <p>Bogor, [TANGGAL]<br>Ketua TIM</p>
+      <div class="sig-space"></div>
+      <p>([NAMA KETUA])</p>
+    </div>
+
+    <h2 class="sub-heading page-break">Lampiran C: Bukti Visual Eksekusi Pengujian Otomatis PHPUnit</h2>
+    <figure>
+      <img src="diagrams/phpunit_summary.png" alt="Ringkasan Eksekusi PHPUnit">
+      <figcaption>Gambar L.1 Ringkasan Eksekusi PHPUnit Suite <code>booking_perpus</code> (79 Test, 330 Assertions).</figcaption>
+    </figure>
+    <figure>
+      <img src="diagrams/phpunit_detailed.png" alt="Rincian Eksekusi PHPUnit">
+      <figcaption>Gambar L.2 Rincian Kasus Uji PHPUnit Suite <code>booking_perpus</code>.</figcaption>
+    </figure>
+  </section>
+
+</main>
+</body>
+</html>

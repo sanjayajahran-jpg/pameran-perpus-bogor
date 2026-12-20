@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentasi Proyek Sistem Informasi (0691) | Reservasi Fasilitas Perpustakaan &amp; Galeri Kota Bogor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet identitas Perpustakaan & Galeri Kota Bogor:
+     - Navy (#0b1f3a): wibawa layanan publik Pemkot Bogor & slide pembuka/penutup
+     - Royal Blue (#1d4ed8): warna utama antarmuka aplikasi web
+     - Warm Amber (#b45309): aksen tunggal untuk penekanan status/angka penting
+     - Neutral Canvas (#ffffff / #f1f5f9): keterbacaan proyektor ruang sidang
+     Typography: Plus Jakarta Sans untuk keterbacaan layar jarak jauh,
+     IBM Plex Mono khusus kode entitas (AUD-01, BKG-YYYYMMDD-XXX) dan perintah CLI. */
+  :root {
+    --navy: #0b1f3a;
+    --navy-mid: #132f55;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --surface: #f8fafc;
+    --canvas: #ffffff;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--sans);
+    background: #0f172a;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Toolbar kontrol presentasi */
+  .deck-bar {
+    height: 54px;
+    background: #091526;
+    color: #f1f5f9;
+    border-bottom: 1px solid #1e3a5f;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    z-index: 40;
+  }
+
+  .deck-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .deck-label {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .deck-phase {
+    font-size: 11px;
+    font-weight: 600;
+    color: #bfdbfe;
+    background: #172554;
+    border: 1px solid #1e40af;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .deck-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .ctrl-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    min-height: 34px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #13253f;
+    color: #f1f5f9;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ctrl-btn:hover, .ctrl-btn:focus-visible {
+    background: #1e3a5f;
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+  }
+
+  .ctrl-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .ctrl-count {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #e2e8f0;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  /* Progress strip */
+  .progress-track {
+    height: 3px;
+    background: #1e293b;
+    flex-shrink: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--amber);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Area panggung slide */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    width: min(1240px, 100%);
+    aspect-ratio: 16 / 9;
+    background: var(--canvas);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 40px 52px 34px;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+
+  .slide.is-active {
+    display: flex;
+  }
+
+  /* Tema slide pembuka / penutup */
+  .slide-dark {
+    background: var(--navy);
+    color: #f8fafc;
+  }
+
+  .slide-dark .slide-footer {
+    color: #cbd5e1;
+    border-top-color: #244068;
+  }
+
+  .slide-dark .kicker {
+    color: #fcd34d;
+  }
+
+  .slide-head {
+    margin-bottom: 16px;
+  }
+
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .slide-title {
+    font-size: clamp(24px, 2.7vw, 34px);
+    font-weight: 800;
+    line-height: 1.18;
+    color: inherit;
+    letter-spacing: -0.4px;
+  }
+
+  .slide-subtitle {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 78ch;
+  }
+
+  .slide-dark .slide-subtitle { color: #cbd5e1; }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* Grid & layout helpers */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .cols-2-wide {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .cols-2-media {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .cols-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .room-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--canvas);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .room-card img {
+    width: 100%;
+    height: 142px;
+    object-fit: cover;
+    display: block;
+    background: #e2e8f0;
+  }
+
+  .room-card-body {
+    padding: 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .room-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .room-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 2px 0 4px;
+  }
+
+  .room-cap {
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  /* Cover layout */
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .cover-title {
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+    margin-bottom: 14px;
+  }
+
+  .cover-desc {
+    font-size: 15px;
+    color: #dbeafe;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  .cover-team {
+    border-top: 1px solid #2b4c7e;
+    padding-top: 14px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+
+  .cover-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #2b4c7e;
+    display: block;
+  }
+
+  /* Lists */
+  .clean-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .clean-list li {
+    font-size: 14px;
+    line-height: 1.45;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .clean-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 8px;
+  }
+
+  .clean-list.amber li::before { background: var(--amber); }
+
+  .code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: #eef2f6;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* Boxes */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+
+  .callout-amber {
+    background: var(--amber-soft);
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    color: #78350f;
+    line-height: 1.45;
+    margin-top: 12px;
+  }
+
+  /* Tables */
+  .slide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .slide-table th, .slide-table td {
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .slide-table th {
+    background: var(--navy);
+    color: #f8fafc;
+    font-weight: 700;
+  }
+
+  .slide-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .slide-table .center { text-align: center; }
+
+  /* Diagram / Screenshot frame */
+  .img-frame {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+  }
+
+  .img-frame img {
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+  }
+
+  .img-cap {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 6px 10px;
+    text-align: center;
+  }
+
+  /* Input - Process - Output strip (0691-P11.pdf) */
+  .ipo-row {
+    display: grid;
+    grid-template-columns: 1fr 28px 1fr 28px 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .ipo-box {
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 16px;
+    background: var(--surface);
+  }
+
+  .ipo-box.process { border-top-color: var(--amber); }
+  .ipo-box.output { border-top-color: var(--ok); }
+
+  .ipo-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .ipo-step {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .ipo-box h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+
+  .ipo-box p, .ipo-box li {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  /* Timeline strip (Waterfall / 15 minggu) */
+  .stage-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .stage-item {
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 6px;
+    padding: 10px 9px;
+    background: var(--surface);
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .stage-num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .stage-item strong { display: block; font-size: 12.5px; margin-bottom: 3px; color: var(--navy); }
+
+  /* Bar chart visualisasi data PHPUnit */
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bar-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .bar-track {
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-val {
+    height: 100%;
+    background: var(--blue);
+  }
+
+  .bar-val.amber { background: var(--amber); }
+  .bar-val.ok { background: var(--ok); }
+
+  /* Speaker notes (Delivery - COVID) */
+  .notes-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #091526;
+    color: #f1f5f9;
+    border-top: 2px solid var(--amber);
+    padding: 14px 24px 18px;
+    z-index: 60;
+    display: none;
+    max-height: 36vh;
+    overflow-y: auto;
+  }
+
+  .notes-drawer.is-open { display: block; }
+
+  .notes-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fcd34d;
+  }
+
+  .notes-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    max-width: 1100px;
+  }
+
+  /* Overview modal */
+  .overview-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 21, 38, 0.94);
+    z-index: 80;
+    display: none;
+    flex-direction: column;
+    padding: 20px 28px;
+    overflow-y: auto;
+  }
+
+  .overview-modal.is-open { display: flex; }
+
+  .overview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f8fafc;
+    margin-bottom: 16px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .ov-card {
+    background: #ffffff;
+    color: var(--ink);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .ov-card:hover, .ov-card:focus-visible {
+    border-color: #93c5fd;
+    outline: none;
+  }
+
+  .ov-card.is-current { border-color: var(--amber); background: #fffbeb; }
+
+  .ov-num { font-family: var(--mono); font-size: 11px; color: var(--blue); font-weight: 600; }
+  .ov-title { font-size: 13px; font-weight: 700; margin-top: 3px; line-height: 1.3; }
+  .ov-phase { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* Bottom touch/nav bar for small screens */
+  .mobile-nav {
+    display: none;
+    background: #091526;
+    border-top: 1px solid #1e3a5f;
+    padding: 8px 14px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  @media (max-width: 960px) {
+    .stage { padding: 10px; align-items: flex-start; overflow-y: auto; }
+    .slide {
+      aspect-ratio: auto;
+      min-height: calc(100vh - 130px);
+      padding: 22px 18px 20px;
+    }
+    .cover-grid, .cols-2, .cols-2-wide, .cols-2-media, .cols-3, .cols-4, .ipo-row, .stage-strip {
+      grid-template-columns: 1fr;
+    }
+    .ipo-arrow { transform: rotate(90deg); height: 22px; }
+    .deck-phase, .deck-links-desktop { display: none; }
+    .mobile-nav { display: flex; }
+  }
+
+  /* Cetak PDF Landscape 16:9 */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  @media print {
+    html, body { background: #ffffff; height: auto; overflow: visible; }
+    .deck-bar, .progress-track, .notes-drawer, .overview-modal, .mobile-nav { display: none !important; }
+    .stage { padding: 0; display: block; overflow: visible; }
+    .slide {
+      display: flex !important;
+      width: 297mm;
+      height: 210mm;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-bar">
+  <div class="deck-meta">
+    <span class="deck-label">Presentasi Proyek Sistem Informasi (0691)</span>
+    <span class="deck-phase" id="phaseBadge">Hybrid Academic-Professional</span>
+  </div>
+  <div class="deck-actions">
+    <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Slide sebelumnya">&larr; Prev</button>
+    <span class="ctrl-count" id="slideCounter">1 / 14</span>
+    <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Slide berikutnya">Next &rarr;</button>
+    <button type="button" class="ctrl-btn" id="notesBtn" title="Tombol N">Catatan (N)</button>
+    <button type="button" class="ctrl-btn" id="overviewBtn" title="Tombol O">Daftar (O)</button>
+    <button type="button" class="ctrl-btn" id="fsBtn" title="Tombol F">Layar Penuh</button>
+    <button type="button" class="ctrl-btn" onclick="window.print()">Cetak PDF</button>
+    <a class="ctrl-btn deck-links-desktop" href="MAKALAH_PROYEK_SISTEM_INFORMASI.html">Makalah</a>
+    <a class="ctrl-btn deck-links-desktop" href="MANUAL_BOOK.html">Manual Book</a>
+  </div>
+</header>
+
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="stage" id="stage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-dark is-active" data-phase="Pembuka" data-title="Judul Proyek" data-note="Buka presentasi dengan salam, perkenalkan nama kelompok dan peran masing-masing anggota (System Analyst, Programmer, UI/UX Designer), lalu sampaikan bahwa presentasi menggunakan model Hybrid Academic-Professional (bagian awal akademis sesuai Makalah PSI, bagian kedua demo sistem dan nilai praktis).">
+    <div class="cover-grid">
+      <div>
+        <div class="kicker">CAPSTONE PROJECT &bull; PROYEK SISTEM INFORMASI (0691) &bull; SEMESTER 5 UBSI</div>
+        <h1 class="cover-title">Sistem Informasi Pelayanan dan Reservasi Fasilitas Gedung Perpustakaan dan Galeri Kota Bogor Berbasis Web</h1>
+        <p class="cover-desc">Digitalisasi alur pengajuan, pengecekan jadwal real-time, verifikasi anti-bentrok, layanan Live Chat, dan pelaporan fasilitas publik Dinas Kearsipan dan Perpustakaan Kota Bogor.</p>
+        <div class="cover-team">
+          <strong>Prodi Sistem Informasi (D3) Kampus Kota Bogor</strong> &nbsp;|&nbsp; Kelas: [KELAS] &nbsp;|&nbsp; Pembimbing: Fuad Nur Hasan<br>
+          Adam Bayu Saputra (19232307) &bull; Azriel Fikri Saputra (19230873) &bull; Muhammad Alif Riswandi (19240451) &bull; Muhammad Nabil Indrawan (19240440) &bull; Muhammad Zahran Sanjaya (19240482)
+        </div>
+      </div>
+      <div>
+        <img class="cover-photo" src="../public/images/gedung-perpus-bogor-real.jpg" alt="Gedung Perpustakaan dan Galeri Kota Bogor">
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Program Studi Sistem Informasi, Fakultas Teknik dan Informatika, UBSI</span>
+      <span>Model Presentasi: Hybrid Academic-Professional &bull; Konsep COVID (0691-P11)</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: AGENDA & KONSEP COVID -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Agenda & Konsep COVID" data-note="Jelaskan secara singkat alur presentasi yang terbagi dua: Bagian Akademis (Bab I Project Charter, Bab II Metode Waterfall, Arsitektur, ERD, dan Pengujian STLC) lalu Bagian Profesional (Pitch nilai layanan, Demo Walkthrough Input-Process-Output, status pre-deployment, dan tanya jawab).">
+    <div class="slide-head">
+      <div class="kicker">STRUKTUR PRESENTASI</div>
+      <h2 class="slide-title">Alur Hybrid Academic-Professional</h2>
+      <p class="slide-subtitle">Disusun mengacu pada materi 0691-P11 (Konsep Content, Visual, Delivery) dan 0691-P12-15.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="panel">
+          <div class="panel-title">Bagian 1: Aspek Akademis (Slide 3 sampai 9)</div>
+          <ul class="clean-list">
+            <li>Latar belakang, permasalahan, dan tujuan (Bab I Project Charter)</li>
+            <li>Ruang lingkup empat fasilitas dan kebijakan jadwal</li>
+            <li>Metode pengembangan Waterfall dan rencana 15 minggu</li>
+            <li>Arsitektur MVC, diagram alur, ERD 10 tabel 3NF, dan RBAC</li>
+            <li>Pengujian otomatis PHPUnit dengan 4 tahap STLC</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Bagian 2: Pitch &amp; Demo Sistem (Slide 10 sampai 14)</div>
+          <ul class="clean-list amber">
+            <li>Simulasi alur nyata Input &rarr; Process &rarr; Output</li>
+            <li>Pratinjau antarmuka publik, pelanggan, dan panel pegawai</li>
+            <li>Status pengembangan lokal (pre-deployment) dan temuan evaluasi</li>
+            <li>Rencana penyempurnaan menuju UAT dan produksi</li>
+            <li>Kesimpulan, saran, dan sesi tanya jawab penguji</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-amber">
+        <strong>Catatan Konsep COVID (0691-P11):</strong> <em>Content</em> diselaraskan langsung dengan Makalah PSI, <em>Visual</em> menampilkan diagram, foto ruangan asli, dan grafik hasil uji yang terbaca dari jauh, serta <em>Delivery</em> dilengkapi catatan pembawaan di tombol <strong>Catatan (N)</strong>.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Makalah Bab I &amp; II &bull; Perpustakaan dan Galeri Kota Bogor</span>
+      <span>Slide 2 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: LATAR BELAKANG & PERMASALAHAN -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Latar Belakang & Masalah" data-note="Tekankan konteks lokasi nyata: Jl. Kapten Muslihat No. 21, Kota Bogor. Hindari melebih-lebihkan angka. Sampaikan 5 masalah konkret pada proses peminjaman manual yang menjadi alasan proyek dibangun.">
+    <div class="slide-head">
+      <div class="kicker">BAB I &bull; PROJECT CHARTER (1.1 &amp; 1.2)</div>
+      <h2 class="slide-title">Masalah Utama Layanan Peminjaman Konvensional</h2>
+      <p class="slide-subtitle">Studi kasus: Gedung Perpustakaan dan Galeri Kota Bogor, Jl. Kapten Muslihat No. 21, Bogor Tengah.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div>
+          <h3 class="panel-title" style="margin-bottom: 10px;">Kondisi Saat Ini (Permasalahan)</h3>
+          <ul class="clean-list amber">
+            <li>Pengajuan tatap muka atau pesan instan belum memiliki format data yang seragam.</li>
+            <li>Masyarakat tidak dapat mengecek slot jam kosong secara mandiri di luar jam layanan.</li>
+            <li>Pengecekan jadwal manual berisiko menimbulkan persetujuan ganda (<em>double booking</em>).</li>
+            <li>Status permohonan dan identitas petugas verifikator belum terekam dalam jejak audit rapi.</li>
+            <li>Penyusunan laporan harian sampai tahunan memerlukan rekapitulasi ulang dari arsip.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Dampak Jika Tidak Ditangani</div>
+          <ul class="clean-list">
+            <li>Ketidakpastian jadwal bagi komunitas, sekolah, mahasiswa, dan instansi peminjam.</li>
+            <li>Beban koordinasi petugas meningkat akibat tanya-jawab jadwal berulang.</li>
+            <li>Akuntabilitas riwayat persetujuan dan penolakan sulit ditelusuri kembali.</li>
+            <li>Pelaporan kinerja pemanfaatan gedung menjadi lambat.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Bab I Subbab 1.1 dan 1.2</span>
+      <span>Slide 3 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: TUJUAN & RUANG LINGKUP 4 FASILITAS -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Tujuan & 4 Fasilitas" data-note="Sebutkan bahwa seluruh fasilitas dipinjamkan gratis (Rp 0) untuk kegiatan non-komersial. Tunjukkan foto asli gedung dan ruangan dari repositori. Tekankan videotron di luar lingkup antarmuka reservasi.">
+    <div class="slide-head">
+      <div class="kicker">BAB I &bull; PROJECT CHARTER (1.3 &amp; 1.4)</div>
+      <h2 class="slide-title">Empat Fasilitas Resmi dalam Ruang Lingkup Sistem</h2>
+      <p class="slide-subtitle">Seluruh fasilitas dipinjamkan gratis (Rp 0) untuk kegiatan literasi, edukasi, komunitas, dan kedinasan non-komersial.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-4">
+        <article class="room-card">
+          <img src="../public/images/rooms/auditorium/auditorium1.jpg" alt="Auditorium">
+          <div class="room-card-body">
+            <div class="room-code">AUD-01 &bull; Lantai 2</div>
+            <div class="room-name">Auditorium</div>
+            <div class="room-cap">72 Orang</div>
+            <p>Seminar, bedah buku, workshop. Buka Sen-Kam &amp; Sab-Min.</p>
+          </div>
+        </article>
+        <article class="room-card">
+          <img src="../public/images/rooms/lobyluar/lobyluar.jpeg" alt="Lobi Luar">
+          <div class="room-card-body">
+            <div class="room-code">LOB-01 &bull; Lantai 1</div>
+            <div class="room-name">Lobi Luar</div>
+            <div class="room-cap">50 Orang</div>
+            <p>Area terbuka/event, pameran, bazar. Buka Sen-Kam &amp; Sab-Min.</p>
+          </div>
+        </article>
+        <article class="room-card">
+          <img src="../public/images/rooms/multimedia/multimedia1new.jpeg" alt="Ruang Multimedia">
+          <div class="room-card-body">
+            <div class="room-code">RMM-01 &bull; Lantai 2</div>
+            <div class="room-name">Ruang Multimedia</div>
+            <div class="room-cap">30 Orang</div>
+            <p>Pelatihan literasi digital, riset. Hanya buka Sen-Kam.</p>
+          </div>
+        </article>
+        <article class="room-card">
+          <img src="../public/images/rooms/rapat/ruangrapat1.jpg" alt="Ruang Rapat">
+          <div class="room-card-body">
+            <div class="room-code">RRP-01 &bull; Lantai 1</div>
+            <div class="room-name">Ruang Rapat</div>
+            <div class="room-cap">16 Orang</div>
+            <p>Koordinasi instansi dan diskusi. Hanya buka Sen-Kam.</p>
+          </div>
+        </article>
+      </div>
+      <div class="callout-amber">
+        <strong>Aturan Jam Layanan:</strong> 08:00-15:00 WIB &bull; Jeda istirahat kustom 12:00-13:00 WIB &bull; Hari <strong>Jumat libur</strong> untuk seluruh fasilitas &bull; <strong>Sabtu-Minggu</strong> khusus <span class="code">AUD-01</span> dan <span class="code">LOB-01</span> &bull; Lampiran opsional PDF/JPG/PNG maks. 10 MB.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Bab I Subbab 1.4 &amp; Tabel 2.7</span>
+      <span>Slide 4 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: METODOLOGI WATERFALL & TIMELINE -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Metodologi Waterfall" data-note="Jelaskan alasan memilih Waterfall: kebutuhan 4 ruangan, 4 peran RBAC, dan aturan jam layanan sudah jelas sejak awal sehingga tahap sekuensial mudah dikontrol pada sesi bimbingan mingguan 1 sampai 15.">
+    <div class="slide-head">
+      <div class="kicker">BAB II &bull; PROJECT REPORT (2.1 &amp; 1.6)</div>
+      <h2 class="slide-title">Metode Waterfall &amp; Linimasa Proyek 15 Minggu</h2>
+      <p class="slide-subtitle">Dipilih karena ruang lingkup empat fasilitas, peran RBAC, dan aturan jam layanan sudah jelas sejak awal perancangan.</p>
+    </div>
+    <div class="slide-body">
+      <div class="stage-strip">
+        <div class="stage-item"><div class="stage-num">TAHAP 1</div><strong>Analisis Kebutuhan</strong>Minggu 1-4: Project Charter, observasi, KF &amp; KNF.</div>
+        <div class="stage-item"><div class="stage-num">TAHAP 2</div><strong>Desain Sistem</strong>Minggu 5-6: MVC, diagram alur, ERD 10 tabel, RBAC.</div>
+        <div class="stage-item"><div class="stage-num">TAHAP 3</div><strong>Implementasi</strong>Minggu 6-7: Laravel 10, MySQL, OAuth, OTP, Live Chat.</div>
+        <div class="stage-item"><div class="stage-num">TAHAP 4</div><strong>Pengujian STLC</strong>Minggu 9-10: Rencana, kasus uji, PHPUnit, pelaporan.</div>
+        <div class="stage-item"><div class="stage-num">TAHAP 5</div><strong>Evaluasi &amp; Revisi</strong>Audit dokumen, perbaikan teks promosi &amp; catatan bug.</div>
+        <div class="stage-item"><div class="stage-num">TAHAP 6</div><strong>Dokumentasi</strong>Minggu 11-15: Makalah, Manual Book, slide, poster/flyer.</div>
+      </div>
+      <table class="slide-table">
+        <thead>
+          <tr><th>Peran Anggota</th><th>Tanggung Jawab Utama</th><th>Keluaran Utama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>System Analyst &amp; Ketua</strong></td><td>Analisis kebutuhan, diagram alur, ERD, koordinasi bimbingan, penilaian tim</td><td>Bab I, diagram UML/ERD, lembar bimbingan</td></tr>
+          <tr><td><strong>Programmer</strong></td><td>Pengembangan backend Laravel, migrasi MySQL, API slot, OAuth/OTP, PHPUnit</td><td>Kode aplikasi, basis data, hasil uji otomatis</td></tr>
+          <tr><td><strong>UI/UX Designer</strong></td><td>Antarmuka Code-First (Blade, CSS3, JS responsif), poster, flyer, slide</td><td>Tampilan web, media publikasi, dek presentasi</td></tr>
+          <tr><td><strong>Seluruh Anggota</strong></td><td>Penyusunan makalah akhir, Manual Book, pengujian, dan presentasi sidang</td><td>Paket dokumentasi &amp; demo aplikasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Tabel 1.1, Tabel 1.2 &amp; Subbab 2.1</span>
+      <span>Slide 5 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ARSITEKTUR & TEKNOLOGI -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Teknologi & Arsitektur" data-note="Sampaikan alur tiga lapisan (Presentasi -> Logika -> Data). Tekankan Code-First UI (langsung dibangun pada Blade, CSS3, JS tanpa Figma terpisah) dan version control Git/GitHub Rykina/booking-perpus.">
+    <div class="slide-head">
+      <div class="kicker">BAB II &bull; DESAIN SISTEM (2.2.2)</div>
+      <h2 class="slide-title">Arsitektur MVC Laravel &amp; Stack Teknologi</h2>
+      <p class="slide-subtitle">Pemisahan lapisan klien, logika bisnis, dan penyimpanan data untuk memudahkan pemeliharaan dan pengujian.</p>
+    </div>
+    <div class="slide-body">
+      <div class="ipo-row">
+        <div class="ipo-box">
+          <div class="ipo-step">LAPISAN 1 &bull; CLIENT</div>
+          <h3>Antarmuka Web</h3>
+          <ul class="clean-list">
+            <li>HTML5 &amp; Laravel Blade</li>
+            <li>CSS3 responsif (<span class="code">style.css</span>), mode terang/gelap</li>
+            <li>JavaScript ES6+, Fetch API ke <span class="code">/api/room-slots</span></li>
+            <li>Pendekatan <em>Code-First UI Design</em></li>
+          </ul>
+        </div>
+        <div class="ipo-arrow">&rarr;</div>
+        <div class="ipo-box process">
+          <div class="ipo-step">LAPISAN 2 &bull; BACKEND</div>
+          <h3>Logika &amp; Keamanan</h3>
+          <ul class="clean-list amber">
+            <li>PHP 8.3.11 &amp; Laravel 10.50.3 (MVC)</li>
+            <li>Middleware RBAC (<span class="code">auth</span>, <span class="code">EnsureAdmin</span>)</li>
+            <li>Google OAuth 2.0 (<span class="code">socialite</span>) &amp; reCAPTCHA</li>
+            <li>OTP email 6 digit (berlaku 10 menit)</li>
+          </ul>
+        </div>
+        <div class="ipo-arrow">&rarr;</div>
+        <div class="ipo-box output">
+          <div class="ipo-step">LAPISAN 3 &bull; DATA</div>
+          <h3>Basis Data &amp; Berkas</h3>
+          <ul class="clean-list">
+            <li>MySQL 8.0 (<span class="code">utf8mb4_unicode_ci</span>, strict mode)</li>
+            <li>Eloquent ORM &amp; query terparameterisasi</li>
+            <li>Lampiran opsional di <span class="code">storage/app/public</span></li>
+            <li>Git &amp; GitHub (<span class="code">Rykina/booking-perpus</span>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Tabel 2.3 &amp; Subbab 2.2.2</span>
+      <span>Slide 6 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: PERANCANGAN ALUR & USE CASE -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Use Case & Alur Sistem" data-note="Tunjukkan 4 aktor: Tamu (publik), Pelanggan Terdaftar (pewarisan dari Tamu), Admin/Petugas, dan Super Admin (pewarisan dari Admin/Petugas). Jelaskan include validasi jadwal dan extend cetak bukti serta reset OTP.">
+    <div class="slide-head">
+      <div class="kicker">BAB II &bull; PERANCANGAN ALUR (2.2.2.b)</div>
+      <h2 class="slide-title">Use Case Diagram &amp; Pembagian Hak Akses</h2>
+      <p class="slide-subtitle">Empat peran pengguna dipisahkan menggunakan middleware autentikasi dan pengecekan otorisasi peran.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2-media">
+        <div>
+          <table class="slide-table">
+            <thead><tr><th>Peran</th><th>Akses Utama</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tamu</strong></td><td>Katalog, cek slot real-time, lacak kode, cetak bukti</td></tr>
+              <tr><td><strong>Pelanggan</strong></td><td>Login/OAuth, ajukan booking, profil OTP, Live Chat</td></tr>
+              <tr><td><strong>Admin / Petugas</strong></td><td>Dashboard KPI, verifikasi anti-bentrok, inbox chat, laporan PDF</td></tr>
+              <tr><td><strong>Super Admin</strong></td><td>Seluruh akses Admin ditambah CRUD akun &amp; peran (<span class="code">/admin/users</span>)</td></tr>
+            </tbody>
+          </table>
+          <div class="callout-amber">
+            <strong>Proteksi Keamanan:</strong> Halaman <span class="code">/admin/login</span> menolak pelanggan; Super Admin dicegah menghapus akun sendiri atau Super Admin terakhir.
+          </div>
+        </div>
+        <div class="img-frame">
+          <img src="diagrams/gambar_2_3_use_case_diagram.png" alt="Use Case Diagram">
+          <div class="img-cap">Gambar 2.3 Use Case Diagram Sistem Informasi Reservasi Fasilitas</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Gambar 2.3 &amp; Tabel 2.8</span>
+      <span>Slide 7 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: ERD 10 TABEL & CATATAN TRANSPARANSI -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="ERD & Normalisasi 3NF" data-note="Jelaskan mengapa tabel dipisah menjadi 10 tabel inti pada booking_perpus: perlengkapan ruangan yang tadinya multi-nilai dipisah ke facilities dan room_facilities (1NF/3NF), dan histori perubahan status dipisah ke booking_status_logs. Sebutkan secara jujur catatan snapshot workspace db_booking_ruangan_perpus (8 migrasi UUID).">
+    <div class="slide-head">
+      <div class="kicker">BAB II &bull; PERANCANGAN BASIS DATA (2.2.2.c)</div>
+      <h2 class="slide-title">ERD Notasi Chen: 10 Tabel Ternormalisasi (1NF sampai BCNF)</h2>
+      <p class="slide-subtitle">Basis data acuan <span class="code">booking_perpus</span> dengan kode Primary Key terstruktur non-auto-increment.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2-media">
+        <div>
+          <ul class="clean-list">
+            <li><strong>Normalisasi 1NF/3NF:</strong> Perlengkapan ruangan dipisah ke <span class="code">facilities</span> &amp; <span class="code">room_facilities</span>.</li>
+            <li><strong>Jejak Audit:</strong> Perubahan status &amp; pelaku terekam di <span class="code">booking_status_logs</span> (<span class="code">LOG-YYYYMMDD-XXXX</span>).</li>
+            <li><strong>Kode Terstruktur:</strong> <span class="code">SAD-0001</span>, <span class="code">ADM-0001</span>, <span class="code">USR-0001</span>, <span class="code">AUD-01</span>, <span class="code">BKG-YYYYMMDD-001</span>.</li>
+          </ul>
+          <div class="callout-amber">
+            <strong>Transparansi Lingkungan Lokal:</strong> Database <span class="code">booking_perpus</span> (10 tabel) menjadi acuan seluruh diagram ini. Workspace kerja <span class="code">Booking Ruangan Perpus (2)</span> memakai <span class="code">db_booking_ruangan_perpus</span> (8 migrasi UUID, sudah dimigrasi &amp; di-seed bersih).
+          </div>
+        </div>
+        <div class="img-frame">
+          <img src="diagrams/gambar_2_4_erd.png" alt="ERD Notasi Chen booking_perpus">
+          <div class="img-cap">Gambar 2.4 ERD Notasi Chen Basis Data booking_perpus</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Gambar 2.4, Tabel 2.4, 2.5 &amp; 2.6</span>
+      <span>Slide 8 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: PENGUJIAN STLC & PHPUNIT -->
+  <section class="slide" data-phase="Bagian 1: Akademis" data-title="Pengujian STLC & PHPUnit" data-note="Sampaikan bahwa pengujian mengikuti 4 langkah STLC (0691-P09 & P10). Paparkan DUA angka secara jujur: 79 test / 330 assertions dari bukti suite booking_perpus, dan 64 test / 211 assertions hasil eksekusi langsung pada workspace ini. Jangan mengklaim 100% bebas bug.">
+    <div class="slide-head">
+      <div class="kicker">BAB II &bull; PENGUJIAN STLC (2.2.4)</div>
+      <h2 class="slide-title">Hasil Pengujian Otomatis PHPUnit (4 Tahap STLC)</h2>
+      <p class="slide-subtitle">Perencanaan &rarr; Desain Kasus Uji &rarr; Pelaksanaan PHPUnit 10 &rarr; Pencatatan Hasil &amp; Batasan.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div>
+          <h3 class="panel-title" style="margin-bottom: 12px;">Perbandingan Hasil Suite Uji</h3>
+          <div class="bar-group">
+            <div class="bar-item">
+              <label><span>Acuan <span class="code">booking_perpus</span> (PHP 8.1.10)</span><span>79 test / 330 assertions</span></label>
+              <div class="bar-track"><div class="bar-val ok" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-item">
+              <label><span>&bull; Unit Test (jadwal &amp; reCAPTCHA)</span><span>12 test / 53 assertions</span></label>
+              <div class="bar-track"><div class="bar-val" style="width: 15.2%;"></div></div>
+            </div>
+            <div class="bar-item">
+              <label><span>&bull; Feature Test (alur end-to-end)</span><span>67 test / 277 assertions</span></label>
+              <div class="bar-track"><div class="bar-val" style="width: 84.8%;"></div></div>
+            </div>
+            <div class="bar-item" style="margin-top: 8px;">
+              <label><span>Workspace <span class="code">db_booking_ruangan_perpus</span> (PHP 8.3.11)</span><span>64 test / 211 assertions</span></label>
+              <div class="bar-track"><div class="bar-val amber" style="width: 81%;"></div></div>
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.45;">
+            <strong>Batasan uji:</strong> Google OAuth di-mock (<span class="code">Mockery</span>), reCAPTCHA memakai <span class="code">Http::fake()</span>, email memakai driver <span class="code">array</span>; belum mengukur <em>code coverage</em>, OTP publik (<span class="code">PasswordResetController</span>), dan uji konkurensi.
+          </p>
+        </div>
+        <div class="img-frame">
+          <img src="diagrams/phpunit_summary.png" alt="Ringkasan PHPUnit 79 test 330 assertions">
+          <div class="img-cap">Gambar L.1 Bukti Eksekusi PHPUnit Suite booking_perpus (79 Passed, 330 Assertions)</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Subbab 2.2.4 &amp; Tabel 2.9 sampai 2.12</span>
+      <span>Slide 9 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: SIMULASI ALUR DEMO (INPUT - PROCESS - OUTPUT) -->
+  <section class="slide" data-phase="Bagian 2: Demo &amp; Pitch" data-title="Alur Demo Sistem" data-note="Ini bagian transisi ke Demo-Centric / Professional Pitch sesuai 0691-P11 (Input-Process-Output) dan 0691-P12-15. Jika koneksi server lokal aktif (php artisan serve), lakukan demo langsung mengikuti 3 langkah ini; jika tidak, lanjutkan menggunakan screenshot pada Slide 11 dan 12.">
+    <div class="slide-head">
+      <div class="kicker">BAGIAN 2 &bull; SKENARIO DEMO (INPUT &rarr; PROCESS &rarr; OUTPUT)</div>
+      <h2 class="slide-title">Alur Kerja Nyata dari Pengajuan hingga Bukti Resmi</h2>
+      <p class="slide-subtitle">Skenario yang dapat didemokan langsung di peramban saat sesi uji praktik.</p>
+    </div>
+    <div class="slide-body">
+      <div class="ipo-row">
+        <div class="ipo-box">
+          <div class="ipo-step">INPUT</div>
+          <h3>Pengajuan Pelanggan</h3>
+          <ol style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;">
+            <li>Login pelanggan (email/sandi atau Google OAuth).</li>
+            <li>Pilih fasilitas &amp; cek slot real-time (<span class="code">/api/room-slots</span>).</li>
+            <li>Isi tanggal, durasi (kustom/<em>full day</em>), peserta, keperluan, dan lampiran opsional (maks. 10 MB).</li>
+          </ol>
+        </div>
+        <div class="ipo-arrow">&rarr;</div>
+        <div class="ipo-box process">
+          <div class="ipo-step">PROCESS</div>
+          <h3>Validasi &amp; Verifikasi</h3>
+          <ol style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;">
+            <li>Sistem menolak hari Jumat, akhir pekan <span class="code">RMM</span>/<span class="code">RRP</span>, jam istirahat kustom, &amp; bentrok.</li>
+            <li>Admin memeriksa pengajuan &amp; lampiran di <span class="code">/admin/bookings</span>.</li>
+            <li>Cek bentrok final sebelum mengesahkan status <strong>Disetujui</strong> atau <strong>Ditolak</strong>.</li>
+          </ol>
+        </div>
+        <div class="ipo-arrow">&rarr;</div>
+        <div class="ipo-box output">
+          <div class="ipo-step">OUTPUT</div>
+          <h3>Bukti &amp; Laporan</h3>
+          <ol style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;">
+            <li>Kode unik <span class="code">BKG-YYYYMMDD-XXX</span> &amp; pembaruan notifikasi status.</li>
+            <li>Surat Bukti Reservasi Resmi siap cetak (<span class="code">/booking/cetak/{code}</span>).</li>
+            <li>Rekapitulasi laporan PDF periodik (<span class="code">/admin/reports/print</span>).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Skenario uji praktik langsung &bull; Akun demo lokal tersedia di DatabaseSeeder.php</span>
+      <span>Slide 10 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: ANTARMUKA PUBLIK & PELANGGAN -->
+  <section class="slide" data-phase="Bagian 2: Demo &amp; Pitch" data-title="Antarmuka Pelanggan" data-note="Tunjukkan tampilan nyata halaman utama dan pengecekan slot jam real-time. Soroti kemudahan indikator warna (Kosong, Menunggu, Penuh, Istirahat, Libur).">
+    <div class="slide-head">
+      <div class="kicker">HASIL IMPLEMENTASI &bull; SISI PENGGUNA</div>
+      <h2 class="slide-title">Antarmuka Publik &amp; Cek Ketersediaan Slot</h2>
+      <p class="slide-subtitle">Halaman utama responsif dilengkapi pemantauan jadwal harian tujuh hari ke depan.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="img-frame">
+          <img src="screenshots/gambar_2_5_halaman_utama.png" alt="Halaman Utama Sistem">
+          <div class="img-cap">Gambar 2.5 Halaman Utama (<span class="code">/beranda</span>)</div>
+        </div>
+        <div class="img-frame">
+          <img src="screenshots/hasil_ketersediaan_jadwal.png" alt="Jadwal dan Slot Real-Time">
+          <div class="img-cap">Gambar 2.9 Cek Jadwal &amp; Slot (<span class="code">/api/room-slots</span>)</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Tangkapan layar prototipe lokal (pre-deployment)</span>
+      <span>Slide 11 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: ANTARMUKA ADMIN & SUPER ADMIN -->
+  <section class="slide" data-phase="Bagian 2: Demo &amp; Pitch" data-title="Antarmuka Admin" data-note="Tunjukkan perbedaan hak akses: Admin/Petugas fokus pada verifikasi booking, Live Chat, ruangan, dan laporan PDF, sementara Super Admin memiliki akses tambahan Kelola Anggota Admin.">
+    <div class="slide-head">
+      <div class="kicker">HASIL IMPLEMENTASI &bull; PANEL PEGAWAI</div>
+      <h2 class="slide-title">Dashboard Super Admin, Live Chat &amp; Laporan</h2>
+      <p class="slide-subtitle">Satu ruang kerja pegawai untuk verifikasi permohonan, komunikasi pelanggan, dan pelaporan dinas.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="img-frame">
+          <img src="screenshots/gambar_2_8_dashboard_super_admin.png" alt="Dashboard Super Admin">
+          <div class="img-cap">Gambar 2.13a Dashboard Super Admin (<span class="code">/admin/dashboard</span>)</div>
+        </div>
+        <div class="img-frame">
+          <img src="screenshots/hasil_statistik_laporan.png" alt="Statistik dan Laporan">
+          <div class="img-cap">Gambar 2.14 Statistik &amp; Laporan Rekapitulasi (<span class="code">/admin/reports</span>)</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Tangkapan layar prototipe lokal (pre-deployment)</span>
+      <span>Slide 12 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: STATUS, EVALUASI & RENCANA LANJUT -->
+  <section class="slide" data-phase="Bagian 2: Demo &amp; Pitch" data-title="Status & Tindak Lanjut" data-note="Jujur adalah kekuatan dalam ujian sidang. Jelaskan status saat ini adalah pre-deployment lokal, sampaikan 3 temuan evaluasi yang sudah dan perlu diselesaikan, lalu paparkan langkah konkret menuju peluncuran resmi.">
+    <div class="slide-head">
+      <div class="kicker">BAB II &bull; EVALUASI &amp; REVISI (2.2.5)</div>
+      <h2 class="slide-title">Status Saat Ini &amp; Rencana Menuju Produksi</h2>
+      <p class="slide-subtitle">Aplikasi berstatus prototipe fungsional lokal (<em>pre-deployment</em>), belum diunggah ke peladen produksi.</p>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="panel">
+          <div class="panel-title">Yang Sudah Diselaraskan</div>
+          <ul class="clean-list">
+            <li>Basis data lokal <span class="code">db_booking_ruangan_perpus</span> sudah dimigrasi &amp; di-seed bersih.</li>
+            <li>Klaim lama ("wajib H-7", "PDF 2 MB", "tiket barcode") telah dihapus dari poster, flyer, dan Manual Book.</li>
+            <li>Makalah, Manual Book versi 4.0, dan presentasi mengikuti sistematika resmi Proyek Sistem Informasi (0691).</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Tindak Lanjut Sebelum Rilis Resmi</div>
+          <ul class="clean-list amber">
+            <li>Satukan cabang repositori ke skema 10 tabel <span class="code">booking_perpus</span> (atau perbaiki filter <span class="code">is_numeric</span> &amp; middleware <span class="code">auth</span> pada snapshot UUID).</li>
+            <li>Konfigurasi server produksi, domain resmi, HTTPS, SMTP, Google OAuth, dan kunci produksi reCAPTCHA.</li>
+            <li>Isolasi database testing di <span class="code">phpunit.xml</span>, tambah uji OTP publik, ukur <em>code coverage</em>, dan jalankan UAT bersama pihak dinas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Sumber: Makalah PSI Tabel 2.13, Tabel 2.14 &amp; Subbab 3.2</span>
+      <span>Slide 13 dari 14</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: PENUTUP & TANYA JAWAB -->
+  <section class="slide slide-dark" data-phase="Penutup" data-title="Kesimpulan & Q&A" data-note="Tutup dengan tiga poin kesimpulan singkat, sebutkan artefak yang siap dinilai (Makalah, Manual Book, Poster & Flyer), lalu undang dosen penguji mengajukan pertanyaan atau skenario demo tambahan.">
+    <div class="cover-grid">
+      <div>
+        <div class="kicker">BAB III &bull; PENUTUP</div>
+        <h2 class="cover-title" style="font-size: clamp(26px, 2.9vw, 38px);">Terima Kasih &amp; Sesi Tanya Jawab</h2>
+        <ul class="clean-list" style="margin-top: 16px;">
+          <li style="color: #e2e8f0;">Alur peminjaman empat fasilitas resmi terintegrasi dari cek slot real-time hingga cetak bukti registrasi unik.</li>
+          <li style="color: #e2e8f0;">Validasi hari libur, akhir pekan, jam istirahat, anti-bentrok, dan RBAC 4 peran berjalan sesuai aturan.</li>
+          <li style="color: #e2e8f0;">Pengujian PHPUnit (STLC) lulus: 79/330 pada acuan <span class="code" style="background:#1e3a5f;color:#f8fafc;">booking_perpus</span> dan 64/211 pada workspace ini.</li>
+        </ul>
+      </div>
+      <div class="panel" style="background: #132f55; border-color: #2b4c7e; color: #f8fafc;">
+        <div class="panel-title" style="color: #fcd34d;">Artefak Dokumentasi Proyek</div>
+        <ul class="clean-list" style="gap: 8px;">
+          <li style="color: #f1f5f9;">Makalah PSI (Bab I-III &amp; Lampiran)</li>
+          <li style="color: #f1f5f9;">Manual Book Versi 4.0</li>
+          <li style="color: #f1f5f9;">Poster &amp; Flyer Publikasi (Aspek 10%)</li>
+          <li style="color: #f1f5f9;">Repositori: GitHub <span class="code" style="background:#0b1f3a;color:#93c5fd;">Rykina/booking-perpus</span></li>
+        </ul>
+        <p style="font-size: 12px; color: #cbd5e1; margin-top: 14px; line-height: 1.5;">
+          Kontak studi kasus: Dinas Kearsipan dan Perpustakaan Kota Bogor &bull; Jl. Kapten Muslihat No. 21 &bull; (0251) 8321075
+        </p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Kelompok [NAMA KELOMPOK] &bull; Proyek Sistem Informasi (0691)</span>
+      <span>Slide 14 dari 14</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="mobile-nav">
+  <button type="button" class="ctrl-btn" id="mPrevBtn">&larr; Prev</button>
+  <span class="ctrl-count" id="mCounter">1 / 14</span>
+  <button type="button" class="ctrl-btn" id="mNextBtn">Next &rarr;</button>
+</div>
+
+<aside class="notes-drawer" id="notesDrawer" aria-label="Catatan Pembawaan Slide">
+  <div class="notes-head">
+    <span>PANDUAN DELIVERY (KONSEP COVID) &bull; <span id="notesSlideLabel">Slide 1</span></span>
+    <button type="button" class="ctrl-btn" id="closeNotesBtn">Tutup (Esc)</button>
+  </div>
+  <p class="notes-text" id="notesText"></p>
+</aside>
+
+<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Daftar Semua Slide">
+  <div class="overview-head">
+    <strong>Daftar Slide (Klik untuk Lompat)</strong>
+    <button type="button" class="ctrl-btn" id="closeOverviewBtn">Tutup (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counterEl = document.getElementById('slideCounter');
+  const mCounterEl = document.getElementById('mCounter');
+  const phaseBadge = document.getElementById('phaseBadge');
+  const progressFill = document.getElementById('progressFill');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesText = document.getElementById('notesText');
+  const notesSlideLabel = document.getElementById('notesSlideLabel');
+  const notesBtn = document.getElementById('notesBtn');
+  const overviewModal = document.getElementById('overviewModal');
+  const overviewGrid = document.getElementById('overviewGrid');
+
+  function renderOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ov-card' + (idx === current ? ' is-current' : '');
+      btn.innerHTML =
+        '<div class="ov-num">SLIDE ' + (idx + 1) + '</div>' +
+        '<div class="ov-title">' + (s.dataset.title || 'Slide ' + (idx + 1)) + '</div>' +
+        '<div class="ov-phase">' + (s.dataset.phase || '') + '</div>';
+      btn.addEventListener('click', () => {
+        showSlide(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(btn);
+    });
+  }
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, idx) => s.classList.toggle('is-active', idx === current));
+    const active = slides[current];
+    counterEl.textContent = (current + 1) + ' / ' + total;
+    mCounterEl.textContent = (current + 1) + ' / ' + total;
+    phaseBadge.textContent = active.dataset.phase || 'Presentasi';
+    progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+    notesSlideLabel.textContent = 'Slide ' + (current + 1) + ': ' + (active.dataset.title || '');
+    notesText.textContent = active.dataset.note || 'Tidak ada catatan pembawaan.';
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === total - 1;
+    document.getElementById('mPrevBtn').disabled = current === 0;
+    document.getElementById('mNextBtn').disabled = current === total - 1;
+    if (overviewModal.classList.contains('is-open')) renderOverview();
+  }
+
+  function toggleNotes(force) {
+    const next = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('is-open');
+    notesDrawer.classList.toggle('is-open', next);
+    notesBtn.classList.toggle('active', next);
+  }
+
+  function toggleOverview(force) {
+    const next = typeof force === 'boolean' ? force : !overviewModal.classList.contains('is-open');
+    overviewModal.classList.toggle('is-open', next);
+    if (next) renderOverview();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+  document.getElementById('mPrevBtn').addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('mNextBtn').addEventListener('click', () => showSlide(current + 1));
+  notesBtn.addEventListener('click', () => toggleNotes());
+  document.getElementById('closeNotesBtn').addEventListener('click', () => toggleNotes(false));
+  document.getElementById('overviewBtn').addEventListener('click', () => toggleOverview());
+  document.getElementById('closeOverviewBtn').addEventListener('click', () => toggleOverview(false));
+  document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea, select')) return;
+    if (e.key === 'Escape') {
+      toggleNotes(false);
+      toggleOverview(false);
+      return;
+    }
+    if (overviewModal.classList.contains('is-open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      showSlide(current - 1);
+    } else if (e.key === 'Home') {
+      showSlide(0);
+    } else if (e.key === 'End') {
+      showSlide(total - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>

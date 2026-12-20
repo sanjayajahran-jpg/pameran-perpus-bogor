@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi 2.4 Hasil Pengembangan — Makalah PSI</title>
+<style>
+  @page { size: A4; margin: 20mm 20mm 20mm 25mm; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 920px;
+    margin: 28px auto;
+    padding: 0 24px 60px 24px;
+    background: #ffffff;
+  }
+  .toolbar {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+  .toolbar button {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  h1 { font-size: 14.5pt; text-align: center; margin-bottom: 4px; text-transform: uppercase; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-weight: bold; margin-bottom: 20px; color: #1f2937; }
+  h2 { font-size: 13pt; margin-top: 24px; margin-bottom: 8px; border-bottom: 1.5px solid #1f2937; padding-bottom: 4px; }
+  h3 { font-size: 11.5pt; margin-top: 18px; margin-bottom: 6px; }
+  h4 { font-size: 11pt; margin-top: 14px; margin-bottom: 6px; }
+  p, li { text-align: justify; margin: 0 0 10px 0; }
+  ul, ol { padding-left: 22px; margin: 4px 0 12px 0; }
+  .fig-box {
+    margin: 10px 0 14px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .fig-box img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  .fig-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .fig-pair .fig-item { text-align: center; }
+  .fig-pair img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  .caption {
+    font-size: 10pt;
+    font-style: italic;
+    color: #1f2937;
+    margin-top: 6px;
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 4px 0 16px 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    color: #000000;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 4px 6px;
+    vertical-align: top;
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    line-height: 1.25;
+    background: #ffffff;
+    color: #000000;
+    overflow-wrap: break-word;
+  }
+  th { font-weight: bold; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  .table-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 4px 0; }
+  .table-caption { font-family: 'Times New Roman', Times, serif; font-size: 10pt; font-weight: bold; text-align: center; flex: 1; }
+  .copy-btn {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 3px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: #dbeafe; }
+  .note-file { font-size: 10pt; font-style: italic; color: #374151; margin: -8px 0 14px 0; text-align: left; }
+  @media print {
+    .toolbar, .no-print, .copy-btn { display: none !important; }
+    body { margin: 0; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <span><strong>Tip Makalah Word:</strong> Gambar bisa langsung klik kanan &rarr; <em>Copy image</em>, dan tabel dapat disalin memakai tombol <em>Salin Tabel</em> berformat <strong>Times New Roman 10 pt</strong>.</span>
+  <button onclick="window.print()">Cetak / Simpan PDF</button>
+</div>
+
+<h1>Bab II — Perancangan &amp; Hasil Sistem</h1>
+<div class="subtitle">Sistem Informasi Pelayanan &amp; Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor</div>
+
+<h2>2.4 Hasil Pengembangan</h2>
+<p>Subbab ini menyajikan gambaran nyata dari <strong>Sistem Informasi Pelayanan dan Reservasi Fasilitas Perpustakaan dan Galeri Kota Bogor Berbasis Web</strong> yang telah berhasil dibangun pada tahap pengembangan. Mengingat aplikasi saat ini berjalan pada lingkungan pengembangan lokal dan <strong>belum resmi dilakukan <em>deployment</em> ke peladen produksi</strong>, seluruh tangkapan layar serta rincian fungsional yang ditampilkan pada bagian ini diposisikan sebagai <strong>hasil pengembangan sementara</strong> (<em>pre-deployment</em>), bukan sistem yang telah beroperasi secara resmi di lingkungan instansi terkait.</p>
+
+<h3>2.4.1 Hasil Implementasi Antarmuka</h3>
+<p>Antarmuka sistem dirancang dengan tata letak modern, responsif, dan konsisten antara halaman publik, portal pelanggan, serta panel pegawai. Hasil implementasi antarmuka utama meliputi empat bagian berikut.</p>
+
+<h4>1. Halaman Utama</h4>
+<div class="fig-box">
+  <img src="screenshots/gambar_2_5_halaman_utama.png" alt="Halaman Utama Sistem">
+  <div class="caption">Gambar — Antarmuka Halaman Utama Sistem (<code>GET /beranda</code>).</div>
+</div>
+<p>Halaman utama menjadi gerbang informasi awal bagi pengunjung (<em>Tamu</em>) maupun pelanggan yang telah login. Bagian atas memuat bilah navigasi (<em>Beranda</em>, <em>Fasilitas</em>, <em>Jadwal &amp; Slot</em>, <em>Panduan</em>, riwayat, notifikasi, dan tombol <em>Booking</em> serta <em>Login</em>), diikuti <em>hero section</em> berisi profil singkat layanan Perpustakaan dan Galeri Kota Bogor beserta tombol aksi langsung (<em>Mulai Reservasi Sekarang</em>, <em>Cek Jam &amp; Hari Kosong</em>, dan <em>Lihat Ruangan</em>). Di bawahnya terdapat ringkasan keunggulan layanan dan pintasan menuju katalog fasilitas.</p>
+
+<h4>2. Halaman Informasi Fasilitas</h4>
+<div class="fig-box">
+  <img src="screenshots/hasil_informasi_fasilitas.png" alt="Informasi Fasilitas Pilihan Ruangan">
+  <div class="caption">Gambar — Antarmuka Seksi Informasi &amp; Katalog Fasilitas (<code>#fasilitas</code>).</div>
+</div>
+<p>Pada bagian informasi fasilitas, sistem menampilkan daftar empat fasilitas aktif yang dapat dipinjam, yaitu <strong>Auditorium</strong> (<code>AUD-01</code>, kapasitas 72 orang), <strong>Lobi Luar</strong> (<code>LOB-01</code>, area outdoor kapasitas 50 orang), <strong>Ruang Multimedia</strong> (<code>RMM-01</code>, kapasitas 30 orang), dan <strong>Ruang Rapat</strong> (<code>RRP-01</code>, kapasitas 16 orang). Setiap kartu menampilkan foto ruangan dengan navigasi galeri, label kategori (<em>Ruangan Pertemuan</em> / <em>Area Outdoor / Event</em>), deskripsi ringkas, rincian kapasitas serta perlengkapan utama, dan tombol <em>Lihat Detail</em> untuk melihat spesifikasi serta galeri lengkap fasilitas.</p>
+
+<h4>3. Halaman Login dan Registrasi</h4>
+<div class="fig-pair">
+  <div class="fig-item">
+    <img src="screenshots/hasil_login_pelanggan.png" alt="Halaman Login Pelanggan">
+    <div class="caption">Gambar — Antarmuka Halaman Login Pelanggan (<code>/pelanggan/login</code>).</div>
+  </div>
+  <div class="fig-item">
+    <img src="screenshots/hasil_registrasi_pelanggan.png" alt="Halaman Registrasi Pelanggan">
+    <div class="caption">Gambar — Antarmuka Halaman Registrasi Pelanggan (<code>/pelanggan/daftar</code>).</div>
+  </div>
+</div>
+<p>Sistem memisahkan akses pengguna publik (<em>Tamu</em>) dari pengguna terdaftar melalui mekanisme autentikasi wajib sebelum pengajuan reservasi. Halaman login pelanggan menyediakan autentikasi menggunakan alamat email dan kata sandi, tautan <em>Lupa Kata Sandi</em> berbasis OTP, serta tombol integrasi <em>Masuk dengan Google</em> (OAuth 2.0), dilengkapi tautan pemisah menuju <em>Panel Pegawai Dinas</em> (<code>/admin/login</code>). Sementara itu, halaman registrasi digunakan masyarakat/mahasiswa untuk membuat akun pelanggan berkode terstruktur (<code>USR-*</code>) dengan mengisikan nama lengkap, email aktif, NIM/NIP/No. KTP, nomor WhatsApp/HP, dan kata sandi.</p>
+
+<h4>4. Formulir Reservasi</h4>
+<div class="fig-box">
+  <img src="screenshots/gambar_2_6_formulir_reservasi.png" alt="Formulir Reservasi Fasilitas">
+  <div class="caption">Gambar — Antarmuka Modal Formulir Reservasi Fasilitas (diakses setelah login sebagai Pelanggan).</div>
+</div>
+<p>Formulir reservasi ditampilkan dalam bentuk jendela modal interaktif yang hanya dapat digunakan setelah pengguna masuk sebagai pelanggan terdaftar. Identitas pemohon (nama, NIM/NIP/No. Identitas, email, dan nomor WhatsApp/HP) disinkronkan secara otomatis dari profil akun aktif. Pengguna cukup memilih fasilitas, tanggal peminjaman, estimasi peserta, mode durasi (<em>Pilih Jam Sendiri</em> atau <em>Satu Hari Penuh 08:00–15:00 WIB</em>) yang disertai panduan ketersediaan jam harian secara langsung, menuliskan keperluan kegiatan, serta mengunggah surat permohonan atau proposal (PDF/JPG/PNG maksimal 10 MB).</p>
+
+<h3>2.4.2 Hasil Implementasi Fitur Sistem</h3>
+<p>Selain tampilan antarmuka, seluruh logika bisnis dan alur transaksi inti telah diimplementasikan ke dalam modul backend Laravel dan basis data MySQL <code>booking_perpus</code>. Hasil implementasi fitur utama meliputi lima bagian berikut.</p>
+
+<h4>1. Pengelolaan Jadwal dan Ketersediaan</h4>
+<div class="fig-box">
+  <img src="screenshots/hasil_ketersediaan_jadwal.png" alt="Pengelolaan Jadwal dan Ketersediaan Real-Time">
+  <div class="caption">Gambar — Antarmuka Pemeriksaan Jadwal dan Ketersediaan Slot Fasilitas (<code>#ketersediaan</code> / API <code>/api/room-slots</code>).</div>
+</div>
+<p>Fitur pemantauan jadwal bekerja secara <em>real-time</em> melalui endpoint <code>/api/room-slots</code> yang terhubung dengan layanan validasi terpusat <code>BookingScheduleService</code>. Pengguna dapat memilih tab fasilitas dan menavigasi kalender 7 hari maupun pemilih tanggal untuk melihat status setiap blok jam operasional (<code>08:00–15:00 WIB</code>). Sistem menampilkan indikator warna <strong>Kosong</strong> (hijau, siap dipesan), <strong>Menunggu</strong> (kuning, dalam verifikasi), <strong>Penuh</strong> (merah, telah disetujui beserta kode <code>BKG-*</code>), <strong>Jeda Istirahat</strong> (<code>12:00–13:00 WIB</code>), serta status <strong>Libur</strong> otomatis setiap hari Jumat dan akhir pekan (Sabtu–Minggu) khusus untuk Ruang Multimedia dan Ruang Rapat.</p>
+
+<h4>2. Pengajuan dan Verifikasi Reservasi</h4>
+<div class="fig-box">
+  <img src="screenshots/hasil_verifikasi_admin.png" alt="Kelola dan Verifikasi Reservasi Admin">
+  <div class="caption">Gambar — Antarmuka Kelola dan Verifikasi Permohonan Reservasi pada Panel Admin (<code>/admin/bookings</code>).</div>
+</div>
+<p>Setiap pengajuan reservasi yang lolos validasi tersimpan sebagai entri transaksi baru berkode terstruktur (<code>BKG-YYYYMMDD-XXX</code>) dengan status awal <code>menunggu</code> dan otomatis merekam jejak awal pada tabel <code>booking_status_logs</code>. Pada sisi pegawai (<code>/admin/bookings</code>), petugas dapat menyaring data berdasarkan tab status (<em>Semua Data</em>, <em>Menunggu Verifikasi</em>, <em>Disetujui</em>, <em>Ditolak</em>, <em>Selesai</em>), pencarian kata kunci, fasilitas, dan rentang tanggal. Saat petugas menekan tombol <strong>Setujui</strong>, sistem terlebih dahulu memvalidasi ulang potensi bentrok jadwal terhadap reservasi <code>disetujui</code> lain sebelum mengesahkan status serta menyimpan identitas verifikator (<code>verified_by_user_id</code>), waktu verifikasi, dan log audit perubahan.</p>
+
+<h4>3. Live Chat</h4>
+<div class="fig-box">
+  <img src="screenshots/hasil_live_chat.png" alt="Halaman Live Chat Konsultasi Pelanggan">
+  <div class="caption">Gambar — Antarmuka Layanan Live Chat Konsultasi Pelanggan dan Admin (<code>/admin/chats</code>).</div>
+</div>
+<p>Fitur <strong>Live Chat</strong> mendukung komunikasi dua arah antara pelanggan yang telah login dan administrator/petugas layanan. Pada sisi pelanggan, jendela chat mengapung di sudut layar memungkinkan pengiriman pertanyaan maupun konfirmasi kode reservasi (<code>MSG-*</code>). Pada sisi pegawai (<code>/admin/chats</code>), admin dapat memantau daftar percakapan, mencari pengguna, melihat indikator pesan belum dibaca (<code>is_read</code>), memulai percakapan proaktif melalui tombol <em>+ Chat Baru</em>, serta membalas pertanyaan pelanggan secara langsung dalam satu ruang kerja.</p>
+
+<h4>4. Dashboard Admin dan Super Admin</h4>
+<div class="fig-pair">
+  <div class="fig-item">
+    <img src="screenshots/gambar_2_7_dashboard_admin.png" alt="Dashboard Admin">
+    <div class="caption">Gambar — Antarmuka Dashboard Administrator Operasional (<code>/admin/dashboard</code>).</div>
+  </div>
+  <div class="fig-item">
+    <img src="screenshots/gambar_2_8_dashboard_super_admin.png" alt="Dashboard Super Admin">
+    <div class="caption">Gambar — Antarmuka Dashboard Super Admin (<code>/admin/dashboard</code>).</div>
+  </div>
+</div>
+<div class="fig-box">
+  <img src="screenshots/gambar_2_8b_kelola_admin_super_admin.png" alt="Kelola Anggota Admin Khusus Super Admin">
+  <div class="caption">Gambar — Antarmuka Manajemen Anggota Admin &amp; Peran Khusus Super Admin (<code>/admin/users</code>).</div>
+</div>
+<p>Panel dashboard pegawai menyajikan ringkasan indikator kinerja utama (<em>KPI</em>), meliputi jumlah permohonan menunggu verifikasi, jadwal disetujui/aktif, total pengajuan, jumlah percakapan chat baru, daftar pengajuan butuh verifikasi cepat, jadwal penggunaan hari ini, dan pratinjau pesan pelanggan. Sistem menerapkan pembatasan hak akses berbasis peran (<em>Role-Based Access Control</em>): peran <strong>Admin/Petugas</strong> difokuskan pada operasional harian (verifikasi reservasi, chat, laporan, pemantauan ruangan), sedangkan <strong>Super Admin</strong> memiliki akses eksklusif ke menu <strong>Kelola Admin</strong> (<code>/admin/users</code>) untuk menambah staf baru, mengubah peran, memperbarui kata sandi, maupun menghapus akun staf (dengan proteksi agar tidak menghapus akun sendiri).</p>
+
+<h4>5. Statistik dan Laporan</h4>
+<div class="fig-box">
+  <img src="screenshots/hasil_statistik_laporan.png" alt="Halaman Statistik dan Laporan Rekapitulasi">
+  <div class="caption">Gambar — Antarmuka Statistik Penggunaan Fasilitas dan Laporan Rekapitulasi (<code>/admin/reports</code>).</div>
+</div>
+<p>Modul pelaporan memungkinkan petugas menyusun rekapitulasi penggunaan fasilitas berdasarkan periode <strong>Harian</strong>, <strong>Mingguan</strong>, <strong>Bulanan</strong>, <strong>Tahunan</strong>, maupun <strong>Rentang Khusus (<em>Custom</em>)</strong> serta filter fasilitas dan status tertentu. Halaman menampilkan ringkasan statistik jumlah pengajuan, disetujui, selesai terlaksana, ditolak, akumulasi total peserta, tabel statistik penggunaan per fasilitas (<em>Auditorium</em>, <em>Lobi Luar</em>, <em>Ruang Multimedia</em>, <em>Ruang Rapat</em>), tabel rincian reservasi, serta tombol <strong>Cetak Laporan Resmi (PDF)</strong> (<code>/admin/reports/print</code>) yang menghasilkan dokumen siap cetak berkop dinas.</p>
+
+<h3>2.4.3 Status Pengembangan Sistem</h3>
+
+<h4>1. Kondisi Aplikasi Saat Ini</h4>
+<p>Secara teknis, seluruh modul inti aplikasi—mulai dari halaman katalog publik, autentikasi multi-peran dan Google OAuth, pengajuan reservasi dengan kunci primer terstruktur non-<em>auto-increment</em> (normalisasi 3NF pada skema MySQL <code>booking_perpus</code>), penegakan aturan jam operasional dan deteksi bentrok jadwal, verifikasi admin beserta log audit, live chat, hingga pelaporan dan cetak bukti resmi—telah selesai dibangun dan berjalan baik pada lingkungan pengembangan lokal (<code>PHP 8.3.11</code>, <code>Laravel 10.50.3</code>, dan <code>MySQL</code>).</p>
+<p>Meskipun demikian, aplikasi <strong>belum resmi di-<em>deployment</em> ke server produksi publik maupun digunakan secara operasional</strong> oleh Perpustakaan dan Galeri Kota Bogor. Oleh karena itu, seluruh hasil yang dipaparkan pada dokumen ini berstatus sebagai <strong>hasil pengembangan sementara</strong> (<em>prototipe fungsional siap uji</em>).</p>
+
+<h4>2. Hasil Pengujian</h4>
+<p>Untuk memastikan keandalan fungsi aplikasi selama tahap pengembangan, dilakukan pengujian otomatis menggunakan <strong>PHPUnit</strong> yang mencakup dua lapisan suite uji:</p>
+<ul>
+  <li><strong>Unit Testing (12 test, 53 assertions):</strong> Memvalidasi logika aturan jadwal terisolasi pada <code>BookingScheduleService</code> (hari Jumat libur, pembatasan akhir pekan <code>RMM-01</code>/<code>RRP-01</code> vs <code>AUD-01</code>/<code>LOB-01</code>, batas jam operasional <code>08:00–15:00 WIB</code>, jeda istirahat <code>12:00–13:00 WIB</code>, dan fungsi deteksi tumpang-tindih jam) serta aturan validasi <code>Recaptcha</code>.</li>
+  <li><strong>Feature Testing (67 test, 277 assertions):</strong> Menguji integrasi lengkap rute aplikasi, kontrol akses lintas peran (<em>Tamu</em>, <em>Pelanggan</em>, <em>Admin</em>, <em>Super Admin</em>), registrasi dan login (termasuk <em>mock</em> Google OAuth), pengajuan reservasi, API slot <code>/api/room-slots</code>, verifikasi penolakan bentrok, live chat, keakuratan angka statistik dashboard, serta cetak laporan dan surat bukti reservasi.</li>
+</ul>
+<p>Total <strong>79 skenario uji dengan 330 <em>assertions</em></strong> berhasil lulus pada eksekusi di lingkungan <em>testing</em>. Sebagai catatan metodologis, hasil pengujian otomatis tersebut membuktikan keberhasilan seluruh skenario yang didefinisikan pada kondisi simulasi (<em>mocking</em> Google OAuth via <code>Mockery</code>, verifikasi reCAPTCHA menggunakan <code>Http::fake()</code>, serta mailer driver <code>array</code> pada <code>phpunit.xml</code>), bukan klaim bahwa 100% seluruh kemungkinan kondisi produksi atau jalur interaksi peramban sisi klien telah tercakup.</p>
+
+<div class="tbl-wrap">
+  <div class="table-bar">
+    <div class="table-caption">Tabel Ringkasan Status Capaian Pengembangan Sistem</div>
+    <button type="button" class="copy-btn no-print" onclick="copyTbl(this)">Salin Tabel</button>
+  </div>
+  <table style="font-family:'Times New Roman', Times, serif; font-size:10pt; border-collapse:collapse; width:100%; table-layout:fixed;">
+    <thead>
+      <tr>
+        <th style="width:6%; font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">No</th>
+        <th style="width:27%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Aspek Pengembangan</th>
+        <th style="width:25%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Status Saat Ini</th>
+        <th style="width:42%; font-family:'Times New Roman', Times, serif; font-size:10pt;">Keterangan Teknis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">1</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Antarmuka Publik, Pelanggan, &amp; Admin</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Selesai (Tahap Lokal)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Halaman utama, katalog 4 fasilitas aktif, login/daftar, modal reservasi, &amp; panel admin responsif berfungsi.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">2</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Basis Data &amp; Logika Bisnis</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Selesai (Tahap Lokal)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Skema MySQL booking_perpus (10 tabel 1NF–3NF, PK terstruktur) &amp; aturan jadwal BookingScheduleService berjalan stabil.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">3</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Pengujian Otomatis (PHPUnit)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Lulus (79 Test / 330 Assertions)</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Terdiri atas 12 Unit Test dan 67 Feature Test pada lingkungan testing terisolasi.</td>
+      </tr>
+      <tr>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt; text-align:center;">4</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Deployment &amp; Operasional Resmi</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Belum Dilaksanakan</td>
+        <td style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Website belum diunggah ke server produksi/domain resmi dan belum beroperasi resmi di instansi.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note-file">Catatan penulisan: sesuaikan penomoran Gambar dan Tabel mengikuti urutan nomor pada naskah Bab II makalah Anda.</p>
+
+<h4>3. Rencana Penyempurnaan dan Penerapan</h4>
+<p>Agar aplikasi hasil pengembangan sementara ini dapat bertransformasi menjadi sistem yang siap beroperasi secara resmi, rencana tindak lanjut yang disiapkan meliputi:</p>
+<ol>
+  <li><strong>Deployment ke Lingkungan Produksi:</strong> Menyiapkan peladen produksi (<em>VPS/cloud hosting</em> Laravel dan MySQL), konfigurasi domain resmi, serta sertifikat keamanan <strong>HTTPS/SSL</strong>.</li>
+  <li><strong>Konfigurasi Kredensial Layanan Eksternal Aktif:</strong> Menghubungkan layanan <strong>SMTP Gmail</strong> produksi untuk pengiriman kode OTP lupa kata sandi, memperbarui <em>callback URL</em> <strong>Google OAuth 2.0</strong> ke domain produksi, serta mengaktifkan kunci produksi <strong>Google reCAPTCHA</strong>.</li>
+  <li><strong>Perluasan Pengujian Otomatis:</strong> Menambahkan skenario <em>Feature Test</em> khusus untuk alur lupa kata sandi publik (<code>PasswordResetController</code>), melakukan pengukuran cakupan kode (<em>code coverage</em>), serta pengujian konkurensi pada pengajuan jadwal bersamaan.</li>
+  <li><strong>Uji Penerimaan Pengguna (<em>User Acceptance Testing / UAT</em>):</strong> Melakukan uji coba langsung bersama pengelola dan petugas Perpustakaan dan Galeri Kota Bogor sebelum peluncuran dan pengoperasian sistem secara resmi.</li>
+</ol>
+
+<script>
+function copyTbl(btn) {
+  const wrap = btn.closest('.tbl-wrap');
+  const tbl = wrap ? wrap.querySelector('table') : null;
+  if (!tbl) return;
+  const range = document.createRange();
+  range.selectNode(tbl);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    document.execCommand('copy');
+    const orig = btn.textContent;
+    btn.textContent = 'Tersalin!';
+    setTimeout(() => { btn.textContent = orig; sel.removeAllRanges(); }, 1500);
+  } catch (e) {
+    alert('Silakan tekan Ctrl+C untuk menyalin tabel.');
+  }
+}
+</script>
+</body>
+</html>
+
